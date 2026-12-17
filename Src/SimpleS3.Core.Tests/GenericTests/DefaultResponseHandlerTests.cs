@@ -3,10 +3,13 @@ using Genbox.SimpleS3.Core.Abstracts;
 using Genbox.SimpleS3.Core.Abstracts.Factories;
 using Genbox.SimpleS3.Core.Abstracts.Request;
 using Genbox.SimpleS3.Core.Abstracts.Response;
+using Genbox.SimpleS3.Core.Internals.Marshallers.Responses.Multipart;
 using Genbox.SimpleS3.Core.Internals.Network;
+using Genbox.SimpleS3.Core.Network.Requests.Multipart;
 using Genbox.SimpleS3.Core.Network.Requests.Objects;
 using Genbox.SimpleS3.Core.Network.Responses;
 using Genbox.SimpleS3.Core.Network.Responses.Interfaces;
+using Genbox.SimpleS3.Core.Network.Responses.Multipart;
 using Genbox.SimpleS3.Core.Network.Responses.Objects;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
@@ -122,6 +125,23 @@ public class DefaultResponseHandlerTests
         await Assert.ThrowsAsync<InvalidOperationException>(() => handler.HandleResponseAsync<ListObjectsRequest, ListObjectsResponse>(new ListObjectsRequest("bucket"), "https://example.com", null, TestContext.Current.CancellationToken));
 
         Assert.True(innerStream.IsDisposed);
+    }
+
+    [Fact]
+    public async Task PartCopyRecognizesEmbeddedErrorWithSuccessfulStatus()
+    {
+        using ILoggerFactory loggerFactory = new LoggerFactory();
+        await using MemoryStream body = new MemoryStream("  <Error><Code>InternalError</Code><Message>Copy failed</Message></Error>"u8.ToArray());
+        await using ContentStream content = new ContentStream(body, body.Length);
+        var factory = new MarshalFactory([], [new UploadPartCopyResponseMarshal()]);
+        DefaultResponseHandler handler = CreateHandler(loggerFactory, factory, new StubNetworkDriver(content, 200));
+        var request = new UploadPartCopyRequest("source", "key", "destination", "key", "upload", 1);
+
+        UploadPartCopyResponse response = await handler.HandleResponseAsync<UploadPartCopyRequest, UploadPartCopyResponse>(request, "https://example.com", null, TestContext.Current.CancellationToken);
+
+        Assert.False(response.IsSuccess);
+        Assert.Equal(200, response.StatusCode);
+        Assert.Equal("Copy failed", response.Error?.Message);
     }
 
     [Theory]

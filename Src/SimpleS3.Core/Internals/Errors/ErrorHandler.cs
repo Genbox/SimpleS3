@@ -1,4 +1,5 @@
 using System.Xml;
+using Genbox.SimpleS3.Core.Abstracts.Response;
 using Genbox.SimpleS3.Core.Internals.Helpers;
 using Genbox.SimpleS3.Core.Network.Responses.Errors;
 
@@ -6,6 +7,16 @@ namespace Genbox.SimpleS3.Core.Internals.Errors;
 
 internal static class ErrorHandler
 {
+    internal static bool TryReadEmbeddedError(XmlReader reader, IResponse response)
+    {
+        if (reader.MoveToContent() != XmlNodeType.Element || reader.LocalName != "Error")
+            return false;
+
+        response.IsSuccess = false;
+        response.Error = Create(reader);
+        return true;
+    }
+
     internal static GenericError Create(XmlReader xmlReader)
     {
         Dictionary<string, string> lookup = new Dictionary<string, string>(StringComparer.Ordinal);

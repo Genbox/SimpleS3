@@ -35,13 +35,8 @@ internal sealed class CompleteMultipartUploadResponseMarshal : IResponseMarshal<
 
         using XmlReader xmlReader = XmlHelper.CreateReader(responseStream);
 
-        // S3-002: CompleteMultipartUpload can report an Error document with HTTP 200.
-        if (xmlReader.MoveToContent() == XmlNodeType.Element && xmlReader.LocalName == "Error")
-        {
-            response.IsSuccess = false;
-            response.Error = ErrorHandler.Create(xmlReader);
+        if (ErrorHandler.TryReadEmbeddedError(xmlReader, response))
             return;
-        }
 
         if (xmlReader.LocalName != "CompleteMultipartUploadResult" && !XmlHelper.ReadToDescendant(xmlReader, "CompleteMultipartUploadResult"))
             return;

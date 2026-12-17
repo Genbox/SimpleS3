@@ -40,13 +40,8 @@ internal sealed class CopyObjectResponseMarshal : IResponseMarshal<CopyObjectRes
         response.VersionId = headers.GetOptionalValue(AmzHeaders.XAmzVersionId);
         using XmlReader xmlReader = XmlHelper.CreateReader(responseStream);
 
-        // S3-002: CopyObject can report an Error document with HTTP 200.
-        if (xmlReader.MoveToContent() == XmlNodeType.Element && xmlReader.LocalName == "Error")
-        {
-            response.IsSuccess = false;
-            response.Error = ErrorHandler.Create(xmlReader);
+        if (ErrorHandler.TryReadEmbeddedError(xmlReader, response))
             return;
-        }
 
         if (xmlReader.LocalName != "CopyObjectResult")
             XmlHelper.ReadToDescendant(xmlReader, "CopyObjectResult");
