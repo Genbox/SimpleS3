@@ -10,6 +10,7 @@ using Genbox.SimpleS3.Core.Common.Pools;
 using Genbox.SimpleS3.Core.Common.Validation;
 using Genbox.SimpleS3.Core.Enums;
 using Genbox.SimpleS3.Core.Internals.Extensions;
+using Genbox.SimpleS3.Core.Internals.Helpers;
 using Genbox.SimpleS3.Core.Network.Requests.Interfaces;
 
 namespace Genbox.SimpleS3.Core.Internals.Authentication;
@@ -430,5 +431,5 @@ internal sealed class ChunkedStream : Stream
         return (checksum.ChecksumAlgorithm, checksumTrailer, ChecksumHashAlgorithm.Create(checksum.ChecksumAlgorithm));
     }
 
-    private static string GetChecksumTrailer(ChecksumAlgorithm algorithm) => AmzHeaders.XAmzChecksum + algorithm.ToString().ToLowerInvariant();
+    private static string GetChecksumTrailer(ChecksumAlgorithm algorithm) => ChecksumHelper.GetHeaderName(algorithm);
 }

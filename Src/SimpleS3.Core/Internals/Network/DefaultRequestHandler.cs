@@ -87,6 +87,7 @@ internal sealed partial class DefaultRequestHandler : IRequestHandler
                 request.SetHeader(AmzHeaders.XAmzSecurityToken, sessionCredentials.SessionToken);
 
             streams.WrapTransport(request, _requestStreamWrappers);
+            ChecksumHelper.ApplyContentChecksum(request, streams.Current);
 
             if (!request.Headers.TryGetValue(AmzHeaders.XAmzContentSha256, out string? contentHash))
             {

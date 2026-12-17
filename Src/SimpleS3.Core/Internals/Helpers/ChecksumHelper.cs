@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Security.Cryptography;
+using Genbox.SimpleS3.Core.Abstracts.Request;
 using Genbox.SimpleS3.Core.Common.Misc;
 using Genbox.SimpleS3.Core.Enums;
 using Genbox.SimpleS3.Core.Internals.Authentication;
@@ -40,6 +41,17 @@ internal static class ChecksumHelper
         return (ChecksumAlgorithm.Unknown, null);
     }
 
+    public static string GetHeaderName(ChecksumAlgorithm algorithm)
+    {
+        foreach ((ChecksumAlgorithm Algorithm, string Header) candidate in _algorithms)
+        {
+            if (candidate.Algorithm == algorithm)
+                return candidate.Header;
+        }
+
+        throw new ArgumentOutOfRangeException(nameof(algorithm), algorithm, "Unsupported checksum algorithm.");
+    }
+
     public static ChecksumAlgorithm GetXmlAlgorithm(string elementName) => elementName switch
     {
         "ChecksumCRC32" => ChecksumAlgorithm.Crc32,
@@ -57,6 +69,49 @@ internal static class ChecksumHelper
 
     public static byte[] ParseHash(string value) => Decode(value, out _);
 
+    public static void ApplyContentChecksum(IRequest request, Stream? content)
+    {
+        // Completion checksums describe the assembled object, not the XML completion body.
+        // Only requests carrying object/part content are eligible for automatic calculation here.
+        if (request is not IHasContent || request is not IHasChecksumProperties { ChecksumAlgorithm: not ChecksumAlgorithm.Unknown } checksum)
+            return;
+
+        string header = GetHeaderName(checksum.ChecksumAlgorithm);
+        if (request.Headers.ContainsKey(header))
+            return;
+
+        // A streaming wrapper already configured the on-wire checksum trailer.
+        if (request.Headers.TryGetValue(AmzHeaders.XAmzTrailer, out string? trailers) && trailers.Split(',').Any(x => x.Trim().Equals(header, StringComparison.OrdinalIgnoreCase)))
+            return;
+
+        byte[] value;
+        if (checksum.Checksum != null)
+            value = checksum.Checksum;
+        else
+        {
+            if (content != null && !content.CanSeek)
+                throw new NotSupportedException("Automatic content checksum calculation requires a seekable stream. Supply a precalculated Checksum, enable streaming signatures, or use a buffering stream wrapper.");
+
+            using HashAlgorithm algorithm = ChecksumHashAlgorithm.Create(checksum.ChecksumAlgorithm);
+            if (content == null)
+                value = algorithm.ComputeHash([]);
+            else
+            {
+                long position = content.Position;
+                try
+                {
+                    value = algorithm.ComputeHash(content);
+                }
+                finally
+                {
+                    content.Position = position;
+                }
+            }
+        }
+
+        SetHeaders(request, checksum.ChecksumAlgorithm, value);
+    }
+
     public static void ApplyRequest(BaseRequest request, IHasChecksumProperties checksum, byte[] body)
     {
         if (checksum.ChecksumAlgorithm == ChecksumAlgorithm.Unknown)
@@ -72,8 +127,13 @@ internal static class ChecksumHelper
         else
             value = checksum.Checksum;
 
-        request.SetHeader(AmzHeaders.XAmzSdkCheckumAlgorithm, checksum.ChecksumAlgorithm.GetDisplayName());
-        request.SetHeader(AmzHeaders.XAmzChecksum + checksum.ChecksumAlgorithm.ToString().ToLowerInvariant(), Convert.ToBase64String(value));
+        SetHeaders(request, checksum.ChecksumAlgorithm, value);
+    }
+
+    private static void SetHeaders(IRequest request, ChecksumAlgorithm algorithm, byte[] value)
+    {
+        request.SetHeader(AmzHeaders.XAmzSdkCheckumAlgorithm, algorithm.GetDisplayName());
+        request.SetHeader(GetHeaderName(algorithm), Convert.ToBase64String(value));
     }
 
     public static byte[] Decode(string value, out bool composite)

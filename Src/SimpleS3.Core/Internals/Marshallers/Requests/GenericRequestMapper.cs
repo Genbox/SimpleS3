@@ -5,6 +5,7 @@ using Genbox.SimpleS3.Core.Common.Misc;
 using Genbox.SimpleS3.Core.Enums;
 using Genbox.SimpleS3.Core.Internals.Enums;
 using Genbox.SimpleS3.Core.Internals.Extensions;
+using Genbox.SimpleS3.Core.Internals.Helpers;
 using Genbox.SimpleS3.Core.Network.Requests.Interfaces;
 
 namespace Genbox.SimpleS3.Core.Internals.Marshallers.Requests;
@@ -176,6 +177,6 @@ internal static class GenericRequestMapper
         }
 
         if (req is IHasChecksumProperties checksumProps && checksumProps.ChecksumAlgorithm != ChecksumAlgorithm.Unknown && checksumProps.Checksum != null)
-            req.SetHeader(AmzHeaders.XAmzChecksum + checksumProps.ChecksumAlgorithm.ToString().ToLowerInvariant(), Convert.ToBase64String(checksumProps.Checksum));
+            req.SetHeader(ChecksumHelper.GetHeaderName(checksumProps.ChecksumAlgorithm), Convert.ToBase64String(checksumProps.Checksum));
     }
 }

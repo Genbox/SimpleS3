@@ -9,6 +9,7 @@ using Genbox.SimpleS3.Core.Common.Validation;
 using Genbox.SimpleS3.Core.Enums;
 using Genbox.SimpleS3.Core.Internals.Authentication;
 using Genbox.SimpleS3.Core.Internals.Extensions;
+using Genbox.SimpleS3.Core.Internals.Helpers;
 using Genbox.SimpleS3.Core.Network.Requests.Interfaces;
 using Microsoft.Extensions.Options;
 
@@ -77,10 +78,11 @@ internal sealed class ChunkedContentRequestStreamWrapper : IRequestStreamWrapper
         if (requestTrailers == null || request is not IHasChecksumProperties { ChecksumAlgorithm: not ChecksumAlgorithm.Unknown } checksum)
             return ChecksumAlgorithm.Unknown;
 
-        string checksumHeader = AmzHeaders.XAmzChecksum + checksum.ChecksumAlgorithm.ToString().ToLowerInvariant();
-
         if (checksum.Checksum != null)
             return ChecksumAlgorithm.Unknown;
+
+        ChecksumHashAlgorithm.GetBase64Length(checksum.ChecksumAlgorithm);
+        string checksumHeader = ChecksumHelper.GetHeaderName(checksum.ChecksumAlgorithm);
 
         if (request.Headers.ContainsKey(checksumHeader))
             return ChecksumAlgorithm.Unknown;
@@ -88,7 +90,6 @@ internal sealed class ChunkedContentRequestStreamWrapper : IRequestStreamWrapper
         if (requestTrailers.Trailers.TryGetValue(checksumHeader, out string? value) && value.Length > 0)
             return ChecksumAlgorithm.Unknown;
 
-        ChecksumHashAlgorithm.GetBase64Length(checksum.ChecksumAlgorithm);
         requestTrailers.SetTrailer(checksumHeader, string.Empty);
         request.SetHeader(AmzHeaders.XAmzSdkCheckumAlgorithm, checksum.ChecksumAlgorithm.GetDisplayName());
         return checksum.ChecksumAlgorithm;

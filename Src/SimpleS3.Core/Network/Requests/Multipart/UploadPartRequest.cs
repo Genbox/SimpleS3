@@ -24,6 +24,7 @@ public class UploadPartRequest : BaseRequest, IHasSseCustomerKey, IHasContentMd5
     public string BucketName { get; set; } = null!;
 
     /// <summary>Provides the <c>ChecksumAlgorithm</c> API.</summary>
+    /// <remarks>If Checksum is omitted, the digest is calculated from the remaining content. Non-streaming requests require seekable or buffered content.</remarks>
     public ChecksumAlgorithm ChecksumAlgorithm { get; set; }
 
     /// <summary>Provides the <c>Checksum</c> API.</summary>

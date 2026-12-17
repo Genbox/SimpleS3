@@ -37,6 +37,7 @@ public sealed class PutObjectRequest : UploadRequest, IHasContent, ISupportStrea
     Func<bool> IContentMd5Config.ForceContentMd5 => () => CalculateContentMd5 || LockLegalHold == true || LockMode != LockMode.Unknown;
 
     /// <summary>Provides the <c>ChecksumAlgorithm</c> API.</summary>
+    /// <remarks>If Checksum is omitted, the digest is calculated from the remaining content. Non-streaming requests require seekable or buffered content.</remarks>
     public ChecksumAlgorithm ChecksumAlgorithm { get; set; }
 
     /// <summary>Provides the <c>Checksum</c> API.</summary>
