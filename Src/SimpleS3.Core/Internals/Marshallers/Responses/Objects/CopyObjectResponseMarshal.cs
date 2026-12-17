@@ -15,7 +15,7 @@ internal sealed class CopyObjectResponseMarshal : IResponseMarshal<CopyObjectRes
 {
     public void MarshalResponse(SimpleS3Config config, CopyObjectResponse response, IDictionary<string, string> headers, ContentStream responseStream)
     {
-        response.NewVersionId = headers.GetOptionalValue(AmzHeaders.XAmzCopySourceVersionId);
+        response.CopySourceVersionId = headers.GetOptionalValue(AmzHeaders.XAmzCopySourceVersionId);
 
         if (ParserHelper.TryParseExpiration(headers, out (DateTimeOffset expiresOn, string ruleId) data))
         {

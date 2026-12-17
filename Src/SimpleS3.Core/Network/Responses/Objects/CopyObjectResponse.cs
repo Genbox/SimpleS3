@@ -15,8 +15,15 @@ public class CopyObjectResponse : BaseResponse, IHasRequestCharged, IHasVersionI
     /// <summary>The decoded checksum of the copied object.</summary>
     public byte[]? Checksum { get; internal set; }
 
-    /// <summary>Provides the <c>NewVersionId</c> API.</summary>
-    public string? NewVersionId { get; internal set; }
+    /// <summary>The newly created destination version. This is an alias for <see cref="VersionId" />.</summary>
+    public string? NewVersionId
+    {
+        get => VersionId;
+        internal set => VersionId = value;
+    }
+
+    /// <summary>The version of the source object that was copied, when reported by the service.</summary>
+    public string? CopySourceVersionId { get; internal set; }
 
     /// <summary>Whether Amazon S3 used an S3 Bucket Key for SSE-KMS.</summary>
     public bool? BucketKeyEnabled { get; internal set; }
@@ -51,6 +58,6 @@ public class CopyObjectResponse : BaseResponse, IHasRequestCharged, IHasVersionI
     /// <summary>Provides the <c>SseCustomerKeyMd5</c> API.</summary>
     public byte[]? SseCustomerKeyMd5 { get; internal set; }
 
-    /// <summary>Provides the <c>VersionId</c> API.</summary>
+    /// <summary>The newly created destination object's version ID, when reported by the service.</summary>
     public string? VersionId { get; internal set; }
 }
