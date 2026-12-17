@@ -11,6 +11,7 @@ using Genbox.SimpleS3.Core.Common.Authentication;
 using Genbox.SimpleS3.Core.Common.Exceptions;
 using Genbox.SimpleS3.Core.Enums;
 using Genbox.SimpleS3.Core.Network.Requests.Multipart;
+using Genbox.SimpleS3.Core.Network.Responses.Multipart;
 using Genbox.SimpleS3.Extensions.GenericS3;
 using Genbox.SimpleS3.GenericS3;
 
@@ -19,6 +20,40 @@ namespace Genbox.SimpleS3.Core.Tests.GenericTests;
 public class MultipartUploadWireTests
 {
     private const int PartSize = 5 * 1024 * 1024;
+
+    [Theory]
+    [InlineData(false, false, ChecksumType.Composite)]
+    [InlineData(true, false, ChecksumType.FullObject)]
+    [InlineData(false, true, ChecksumType.FullObject)]
+    public async Task EmptyInputUploadsOneEmptyFinalPart(bool nonSeekable, bool atEnd, ChecksumType type)
+    {
+        RecordingDriver driver = new RecordingDriver();
+        using GenericS3Client client = CreateClient(driver);
+        byte[] bytes = atEnd ? [1] : [];
+        await using MemoryStream data = nonSeekable ? new NonSeekableMemoryStream(bytes) : new MemoryStream(bytes);
+        if (atEnd)
+            data.Position = data.Length;
+        ChecksumAlgorithm algorithm = type == ChecksumType.Composite ? ChecksumAlgorithm.Sha256 : ChecksumAlgorithm.Crc32;
+        string checksumHeader = type == ChecksumType.Composite ? "x-amz-checksum-sha256" : "x-amz-checksum-crc32";
+
+        CompleteMultipartUploadResponse response = await client.MultipartUploadAsync("bucket", "key", data, config: req =>
+        {
+            req.ChecksumAlgorithm = algorithm;
+            req.ChecksumType = type;
+        }, token: TestContext.Current.CancellationToken);
+
+        Assert.True(response.IsSuccess);
+        RecordedRequest part = Assert.Single(driver.Requests, x => x.Type == typeof(UploadPartRequest));
+        Assert.Equal(1, part.PartNumber);
+        Assert.Equal("0", part.Headers["x-amz-decoded-content-length"]);
+        Assert.Equal(Convert.ToBase64String(Hash(algorithm, [])), part.Headers[checksumHeader]);
+        RecordedRequest completion = Assert.Single(driver.Requests, x => x.Type == typeof(CompleteMultipartUploadRequest));
+        XElement completedPart = Assert.Single(XElement.Parse(completion.Body!).Elements("Part"));
+        Assert.Equal("1", completedPart.Element("PartNumber")!.Value);
+        if (type == ChecksumType.FullObject)
+            Assert.Equal(part.Headers[checksumHeader], completion.Headers[checksumHeader]);
+        Assert.DoesNotContain(driver.Requests, x => x.Type == typeof(AbortMultipartUploadRequest));
+    }
 
     [Theory]
     [InlineData(ChecksumAlgorithm.Sha256, ChecksumType.Composite, "sha256", "SHA256", "COMPOSITE")]

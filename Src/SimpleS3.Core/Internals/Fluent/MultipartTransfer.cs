@@ -421,7 +421,12 @@ internal class MultipartTransfer(IObjectClient objectClient, IMultipartClient mu
             int read = await data.ReadUpToAsync(chunkData, 0, chunkData.Length, token);
 
             if (read == 0)
+            {
+                // S3 requires at least one part, but permits an empty final part.
+                if (partNumber == 0)
+                    yield return (1, new ArraySegment<byte>(chunkData, 0, 0));
                 break;
+            }
 
             objectChecksum?.TransformBlock(chunkData, 0, read, null, 0);
             yield return (++partNumber, new ArraySegment<byte>(chunkData, 0, read));
