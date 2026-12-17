@@ -1,5 +1,4 @@
 using System.Diagnostics.CodeAnalysis;
-using System.Text;
 using Genbox.SimpleS3.Core.Abstracts;
 using Genbox.SimpleS3.Core.Abstracts.Authentication;
 using Genbox.SimpleS3.Core.Abstracts.Enums;
@@ -10,7 +9,6 @@ using Genbox.SimpleS3.Core.Abstracts.Response;
 using Genbox.SimpleS3.Core.Abstracts.Wrappers;
 using Genbox.SimpleS3.Core.Common.Helpers;
 using Genbox.SimpleS3.Core.Common.Misc;
-using Genbox.SimpleS3.Core.Common.Pools;
 using Genbox.SimpleS3.Core.Common.Validation;
 using Genbox.SimpleS3.Core.Internals.Authentication;
 using Genbox.SimpleS3.Core.Internals.Builders;
@@ -72,8 +70,11 @@ internal sealed partial class DefaultRequestHandler : IRequestHandler
 
         _requestValidator.ValidateAndThrow(request);
 
-        IEndpointData endpointData = _endpointBuilder.GetEndpoint(request);
-        request.SetHeader(HttpHeaders.Host, endpointData.Host);
+        (string host, string url, string canonicalPath) = RequestHelper.ResolveTarget(_endpointBuilder, _config, request);
+        request.SetHeader(HttpHeaders.Host, host);
+        if (request is BaseRequest preparedRequest)
+            preparedRequest.CanonicalPath = canonicalPath;
+
         request.SetHeader(AmzHeaders.XAmzDate, request.Timestamp, DateTimeFormat.Iso8601DateTime);
 
         if (_config.Credentials is ISessionAccessKey sessionCredentials)
@@ -104,11 +105,7 @@ internal sealed partial class DefaultRequestHandler : IRequestHandler
         if (_config.Credentials != null)
             _authBuilder.BuildAuthorization(request, SigningConstants.S3Service);
 
-        StringBuilder sb = StringBuilderPool.Shared.Rent(200);
-        sb.Append(endpointData.Endpoint);
-        RequestHelper.AppendPath(sb, _config, request);
-        RequestHelper.AppendQueryParameters(sb, request);
-        string url = StringBuilderPool.Shared.ReturnString(sb);
+        url = RequestHelper.AppendQueryParameters(url, request);
 
         return _responseHandler.HandleResponseAsync<TReq, TResp>(request, url, requestStream, token);
     }

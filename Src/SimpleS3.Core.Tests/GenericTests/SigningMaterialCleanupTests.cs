@@ -5,6 +5,7 @@ using Genbox.SimpleS3.Core.Common.Authentication;
 using Genbox.SimpleS3.Core.Common.Misc;
 using Genbox.SimpleS3.Core.Internals.Authentication;
 using Genbox.SimpleS3.Core.Internals.Builders;
+using Genbox.SimpleS3.Core.Internals.Network;
 using Genbox.SimpleS3.Core.Network.Requests.Objects;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
@@ -17,7 +18,8 @@ public class SigningMaterialCleanupTests
     public void SignatureBuilderClearsSigningKey()
     {
         TrackingSigningKeyBuilder keyBuilder = new TrackingSigningKeyBuilder();
-        SignatureBuilder builder = new SignatureBuilder(keyBuilder, new TestScopeBuilder(), Options.Create(CreateConfig()), NullLogger<SignatureBuilder>.Instance);
+        IOptions<SimpleS3Config> options = Options.Create(CreateConfig());
+        SignatureBuilder builder = new SignatureBuilder(keyBuilder, new TestScopeBuilder(), options, NullLogger<SignatureBuilder>.Instance, new EndpointBuilder(options));
 
         byte[] signature = builder.CreateSignature(DateTimeOffset.UtcNow, "string-to-sign", SigningConstants.S3Service);
 

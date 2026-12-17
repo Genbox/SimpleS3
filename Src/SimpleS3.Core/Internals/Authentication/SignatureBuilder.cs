@@ -1,9 +1,9 @@
-using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Text;
 using Genbox.SimpleS3.Core.Abstracts;
 using Genbox.SimpleS3.Core.Abstracts.Authentication;
 using Genbox.SimpleS3.Core.Abstracts.Enums;
+using Genbox.SimpleS3.Core.Abstracts.Provider;
 using Genbox.SimpleS3.Core.Abstracts.Request;
 using Genbox.SimpleS3.Core.Authentication;
 using Genbox.SimpleS3.Core.Common.Helpers;
@@ -12,12 +12,13 @@ using Genbox.SimpleS3.Core.Common.Pools;
 using Genbox.SimpleS3.Core.Internals.Extensions;
 using Genbox.SimpleS3.Core.Internals.Helpers;
 using Genbox.SimpleS3.Core.Internals.Misc;
+using Genbox.SimpleS3.Core.Network.Requests;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 
 namespace Genbox.SimpleS3.Core.Internals.Authentication;
 
-internal sealed partial class SignatureBuilder(ISigningKeyBuilder keyBuilder, IScopeBuilder scopeBuilder, IOptions<SimpleS3Config> options, ILogger<SignatureBuilder> logger) : ISignatureBuilder
+internal sealed partial class SignatureBuilder(ISigningKeyBuilder keyBuilder, IScopeBuilder scopeBuilder, IOptions<SimpleS3Config> options, ILogger<SignatureBuilder> logger, IEndpointBuilder endpointBuilder) : ISignatureBuilder
 {
     //https://docs.aws.amazon.com/AmazonS3/latest/API/sig-v4-authenticating-requests.html
 
@@ -45,14 +46,8 @@ internal sealed partial class SignatureBuilder(ISigningKeyBuilder keyBuilder, IS
     {
         CreatingSignature(request.RequestId);
 
-        StringBuilder sb = StringBuilderPool.Shared.Rent(200);
-
-        // S3-008: The canonical URI starts with any path configured on the endpoint.
-        string basePath = GetEndpointBasePath(_options.Endpoint);
-        if (basePath.Length > 0)
-            sb.Append(basePath);
-        RequestHelper.AppendPath(sb, _options, request);
-        string url = StringBuilderPool.Shared.ReturnString(sb);
+        // The request handlers set the path they resolved. Only standalone signing has to resolve it here.
+        string url = (request as BaseRequest)?.CanonicalPath ?? RequestHelper.ResolveTarget(endpointBuilder, _options, request).CanonicalPath;
 
         string payloadSignature = enablePayloadSignature ? request.Headers[AmzHeaders.XAmzContentSha256] : "UNSIGNED-PAYLOAD";
         string canonicalRequest = CreateCanonicalRequest(request.RequestId, url, request.Method, request.Headers, request.QueryParameters, payloadSignature);
@@ -65,25 +60,6 @@ internal sealed partial class SignatureBuilder(ISigningKeyBuilder keyBuilder, IS
             SignatureCreated();
 
         return signature;
-    }
-
-    [SuppressMessage("Usage", "S1075", Justification = "The dummy host is used only to escape a path with Uri; no request is sent to it.")]
-    private static string GetEndpointBasePath(string endpoint)
-    {
-        int authority = endpoint.IndexOf("://", StringComparison.Ordinal);
-        int pathStart = authority < 0 ? -1 : endpoint.IndexOf('/', authority + 3);
-
-        if (pathStart < 0)
-            return string.Empty;
-
-        string path = endpoint.Substring(pathStart);
-        int suffix = path.IndexOfAny(['?', '#']);
-
-        if (suffix >= 0)
-            path = path.Substring(0, suffix);
-
-        string escapedPath = new Uri("http://localhost" + path).GetComponents(UriComponents.Path, UriFormat.UriEscaped).TrimEnd('/');
-        return escapedPath.Length == 0 ? string.Empty : '/' + escapedPath;
     }
 
     /// <summary>See https://docs.aws.amazon.com/AmazonS3/latest/API/sig-v4-header-based-auth.html Consists of: Hmac-Sha256(SigningKey, StringToSign)</summary>

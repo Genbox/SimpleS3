@@ -1,6 +1,5 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
-using System.Text;
 using Genbox.SimpleS3.Core.Abstracts;
 using Genbox.SimpleS3.Core.Abstracts.Authentication;
 using Genbox.SimpleS3.Core.Abstracts.Enums;
@@ -11,7 +10,6 @@ using Genbox.SimpleS3.Core.Abstracts.Request;
 using Genbox.SimpleS3.Core.Abstracts.Response;
 using Genbox.SimpleS3.Core.Authentication;
 using Genbox.SimpleS3.Core.Common.Misc;
-using Genbox.SimpleS3.Core.Common.Pools;
 using Genbox.SimpleS3.Core.Common.Validation;
 using Genbox.SimpleS3.Core.Internals.Authentication;
 using Genbox.SimpleS3.Core.Internals.Builders;
@@ -66,8 +64,8 @@ internal sealed partial class DefaultSignedRequestHandler : ISignedRequestHandle
 
             HandlingRequest(typeof(TReq).Name, request.RequestId);
 
-            IEndpointData endpointData = _endpointBuilder.GetEndpoint(request);
-            request.SetHeader(HttpHeaders.Host, endpointData.Host);
+            (string host, string url, string canonicalPath) = RequestHelper.ResolveTarget(_endpointBuilder, _config, request);
+            request.SetHeader(HttpHeaders.Host, host);
 
             string scope = _scopeBuilder.CreateScope(SigningConstants.S3Service, request.Timestamp);
             request.SetQueryParameter(AmzParameters.XAmzAlgorithm, SigningConstants.AlgorithmTag);
@@ -77,6 +75,7 @@ internal sealed partial class DefaultSignedRequestHandler : ISignedRequestHandle
 
             if (request is BaseRequest baseRequest)
             {
+                baseRequest.CanonicalPath = canonicalPath;
                 baseRequest.RemoveQueryParameter(AmzParameters.XAmzSecurityToken);
                 baseRequest.RemoveQueryParameter(AmzParameters.XAmzSignature);
             }
@@ -96,11 +95,7 @@ internal sealed partial class DefaultSignedRequestHandler : ISignedRequestHandle
 
             _authBuilder.BuildAuthorization(request, SigningConstants.S3Service);
 
-            StringBuilder sb = StringBuilderPool.Shared.Rent(200);
-            sb.Append(endpointData.Endpoint);
-            RequestHelper.AppendPath(sb, _config, request);
-            RequestHelper.AppendQueryParameters(sb, request);
-            return StringBuilderPool.Shared.ReturnString(sb, true);
+            return RequestHelper.AppendQueryParameters(url, request);
         }
         finally
         {
