@@ -27,6 +27,7 @@
         <Project Path="Src/SimpleS3.Extensions.GenericS3/SimpleS3.Extensions.GenericS3.csproj"/>
         <Project Path="Src/SimpleS3.Extensions.GoogleCloudStorage.Tests/SimpleS3.Extensions.GoogleCloudStorage.Tests.csproj"/>
         <Project Path="Src/SimpleS3.Extensions.GoogleCloudStorage/SimpleS3.Extensions.GoogleCloudStorage.csproj"/>
+        <Project Path="Src/SimpleS3.Extensions.HttpClient.Tests/SimpleS3.Extensions.HttpClient.Tests.csproj"/>
         <Project Path="Src/SimpleS3.Extensions.HttpClient/SimpleS3.Extensions.HttpClient.csproj"/>
         <Project Path="Src/SimpleS3.Extensions.HttpClientFactory.Polly.Tests/SimpleS3.Extensions.HttpClientFactory.Polly.Tests.csproj"/>
         <Project Path="Src/SimpleS3.Extensions.HttpClientFactory.Polly/SimpleS3.Extensions.HttpClientFactory.Polly.csproj"/>

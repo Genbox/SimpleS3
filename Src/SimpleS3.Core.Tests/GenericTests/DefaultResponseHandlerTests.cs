@@ -124,20 +124,24 @@ public class DefaultResponseHandlerTests
         Assert.True(innerStream.IsDisposed);
     }
 
-    [Fact]
-    public async Task HandleResponseAsyncRecognizesConnectionClose()
+    [Theory]
+    [InlineData("close", true)]
+    [InlineData("keep-alive, Close", true)]
+    [InlineData("close, custom", true)]
+    [InlineData("x-close", false)]
+    public async Task HandleResponseAsyncRecognizesConnectionClose(string connection, bool expected)
     {
         using ILoggerFactory loggerFactory = new LoggerFactory();
         DefaultResponseHandler handler = new DefaultResponseHandler(Options.Create(new SimpleS3Config()),
             new NoopRequestValidatorFactory(),
             new SuccessMarshalFactory(),
             new NoopPostMapperFactory(),
-            new StubNetworkDriver(null, 200, new Dictionary<string, string>(StringComparer.Ordinal) { ["connection"] = "close" }),
+            new StubNetworkDriver(null, 200, new Dictionary<string, string>(StringComparer.Ordinal) { ["connection"] = connection }),
             loggerFactory.CreateLogger<DefaultResponseHandler>());
 
         ListObjectsResponse response = await handler.HandleResponseAsync<ListObjectsRequest, ListObjectsResponse>(new ListObjectsRequest("bucket"), "https://example.com", null, TestContext.Current.CancellationToken);
 
-        Assert.True(response.ConnectionClosed);
+        Assert.Equal(expected, response.ConnectionClosed);
     }
 
     private static DefaultResponseHandler CreateHandler(ILoggerFactory loggerFactory, IMarshalFactory marshalFactory, INetworkDriver networkDriver) => new DefaultResponseHandler(Options.Create(new SimpleS3Config()), new NoopRequestValidatorFactory(), marshalFactory, new NoopPostMapperFactory(), networkDriver, loggerFactory.CreateLogger<DefaultResponseHandler>());
