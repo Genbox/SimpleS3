@@ -1,6 +1,8 @@
 using Genbox.ProviderTests.Code;
 using Genbox.SimpleS3.Core.Abstracts;
+using Genbox.SimpleS3.Core.Abstracts.Enums;
 using Genbox.SimpleS3.Core.Extensions;
+using Genbox.SimpleS3.Core.Network.Requests.Objects;
 using Genbox.SimpleS3.Core.Network.Responses.Buckets;
 using Genbox.SimpleS3.Core.Network.Responses.Objects;
 using Genbox.SimpleS3.Utility.Shared;
@@ -9,6 +11,25 @@ namespace Genbox.ProviderTests.Issues;
 
 public class PresignedExpiryAndCopyVersionTests : TestBase
 {
+    [Theory(SkipTestWithoutData = true)]
+    [SingleProvider(S3Provider.AmazonS3)]
+    public async Task FractionalPresignedExpiryRoundTrip(S3Provider provider, string _, ISimpleClient client) => await CreateTempBucketAsync(provider, client, async bucket =>
+    {
+        CancellationToken token = TestContext.Current.CancellationToken;
+        PutObjectResponse put = await client.PutObjectStringAsync(bucket, "key", "payload", token: token);
+        Assert.True(put.IsSuccess, put.Error?.Message);
+
+        foreach (TimeSpan expiry in new[] { TimeSpan.FromSeconds(60), TimeSpan.FromSeconds(60.5) })
+        {
+            GetObjectRequest request = new GetObjectRequest(bucket, "key");
+            string url = client.SignRequest(request, expiry);
+            Assert.Equal("60", request.QueryParameters["X-Amz-Expires"]);
+            using GetObjectResponse response = await client.SendSignedRequestAsync<GetObjectResponse>(url, HttpMethodType.GET, token: token);
+            Assert.Equal(200, response.StatusCode);
+            Assert.Equal("payload", await response.Content.AsStringAsync(token: token));
+        }
+    });
+
     [Theory(SkipTestWithoutData = true)]
     [SingleProvider(S3Provider.AmazonS3)]
     public async Task NewVersionIdReadsCopiedDestination(S3Provider provider, string _, ISimpleClient client) => await CreateTempBucketAsync(provider, client, async bucket =>

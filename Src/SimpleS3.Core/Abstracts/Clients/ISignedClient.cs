@@ -9,6 +9,7 @@ namespace Genbox.SimpleS3.Core.Abstracts.Clients;
 public interface ISignedClient
 {
     /// <summary>Provides the <c>SignRequest&lt;TReq&gt;</c> API.</summary>
+    /// <remarks>Expiry must be between one second and seven days, inclusive. Fractional seconds are rounded down.</remarks>
     string SignRequest<TReq>(TReq request, TimeSpan expiresIn) where TReq : IRequest;
 
     /// <summary>Provides the <c>SendSignedRequestAsync&lt;TResp&gt;</c> API.</summary>

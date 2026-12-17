@@ -52,6 +52,11 @@ internal sealed partial class DefaultSignedRequestHandler : ISignedRequestHandle
 
         try
         {
+            if (expiresIn < TimeSpan.FromSeconds(1) || expiresIn > TimeSpan.FromDays(7))
+                throw new ArgumentOutOfRangeException(nameof(expiresIn), expiresIn, "Presigned expiry must be between one second and seven days.");
+
+            // SigV4 requires integer seconds. Use ticks to avoid floating-point rounding at the boundaries.
+            long expirySeconds = expiresIn.Ticks / TimeSpan.TicksPerSecond;
             request.Timestamp = DateTimeOffset.UtcNow;
             request.RequestId = Guid.NewGuid();
 
@@ -71,7 +76,7 @@ internal sealed partial class DefaultSignedRequestHandler : ISignedRequestHandle
             request.SetQueryParameter(AmzParameters.XAmzAlgorithm, SigningConstants.AlgorithmTag);
             request.SetQueryParameter(AmzParameters.XAmzCredential, _config.Credentials.KeyId + '/' + scope);
             request.SetQueryParameter(AmzParameters.XAmzDate, request.Timestamp.ToString(DateTimeFormats.Iso8601DateTime, DateTimeFormatInfo.InvariantInfo));
-            request.SetQueryParameter(AmzParameters.XAmzExpires, expiresIn.TotalSeconds.ToString(NumberFormatInfo.InvariantInfo));
+            request.SetQueryParameter(AmzParameters.XAmzExpires, expirySeconds.ToString(NumberFormatInfo.InvariantInfo));
 
             if (request is BaseRequest baseRequest)
             {

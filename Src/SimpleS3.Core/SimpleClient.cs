@@ -349,6 +349,7 @@ public class SimpleClient : ISimpleClient
     public Task<CompleteMultipartUploadResponse> MultipartUploadAsync(CreateMultipartUploadRequest req, Stream data, int partSize = 16777216, int numParallelParts = 4, Action<UploadPartResponse>? onPartResponse = null, CancellationToken token = default) => _multipartTransfer.MultipartUploadAsync(req, data, partSize, numParallelParts, onPartResponse, token);
 
     /// <summary>Provides the <c>SignRequest&lt;TReq&gt;</c> API.</summary>
+    /// <remarks>Expiry must be between one second and seven days, inclusive. Fractional seconds are rounded down.</remarks>
     public string SignRequest<TReq>(TReq request, TimeSpan expiresIn) where TReq : IRequest => _signedClient.SignRequest(request, expiresIn);
 
     /// <summary>Sends a presigned request with additional HTTP headers, such as a byte range.</summary>
