@@ -1,6 +1,7 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Runtime.CompilerServices;
 using System.Runtime.ExceptionServices;
+using System.Security.Cryptography;
 using Genbox.SimpleS3.Core.Abstracts.Clients;
 using Genbox.SimpleS3.Core.Abstracts.Operations;
 using Genbox.SimpleS3.Core.Abstracts.Transfer;
@@ -8,9 +9,12 @@ using Genbox.SimpleS3.Core.Abstracts.Wrappers;
 using Genbox.SimpleS3.Core.Common.Exceptions;
 using Genbox.SimpleS3.Core.Common.Helpers;
 using Genbox.SimpleS3.Core.Common.Validation;
+using Genbox.SimpleS3.Core.Enums;
+using Genbox.SimpleS3.Core.Internals.Authentication;
 using Genbox.SimpleS3.Core.Internals.Extensions;
 using Genbox.SimpleS3.Core.Internals.Helpers;
 using Genbox.SimpleS3.Core.Internals.Network;
+using Genbox.SimpleS3.Core.Network.Requests.Interfaces;
 using Genbox.SimpleS3.Core.Network.Requests.Multipart;
 using Genbox.SimpleS3.Core.Network.Requests.Objects;
 using Genbox.SimpleS3.Core.Network.Requests.S3Types;
@@ -66,6 +70,9 @@ internal class MultipartTransfer(IObjectClient objectClient, IMultipartClient mu
         {
             data = streams.Wrap(data, req, requestWrappers);
 
+            bool fullObjectChecksum = req.ChecksumType == ChecksumType.FullObject || (req.ChecksumType == ChecksumType.Unknown && req.ChecksumAlgorithm == ChecksumAlgorithm.Crc64Nvme);
+            using HashAlgorithm? objectChecksum = fullObjectChecksum && req.ChecksumAlgorithm != ChecksumAlgorithm.Unknown ? ChecksumHashAlgorithm.Create(req.ChecksumAlgorithm) : null;
+
             encryptionKey = CopyHelper.CopyWithNull(req.SseCustomerKey);
 
             CreateMultipartUploadResponse initResp = await multipartOperations.CreateMultipartUploadAsync(req, token);
@@ -76,7 +83,7 @@ internal class MultipartTransfer(IObjectClient objectClient, IMultipartClient mu
             uploadId = initResp.UploadId;
             token.ThrowIfCancellationRequested();
 
-            IAsyncEnumerable<(int PartNumber, ArraySegment<byte> Bytes)> chunks = ReadChunksAsync(data, partSize, token);
+            IAsyncEnumerable<(int PartNumber, ArraySegment<byte> Bytes)> chunks = ReadChunksAsync(data, partSize, objectChecksum, token);
 
             object onPartResponseLock = new object();
 
@@ -84,14 +91,21 @@ internal class MultipartTransfer(IObjectClient objectClient, IMultipartClient mu
             {
                 (int currentPartNumber, ArraySegment<byte> bytes) = chunk;
                 byte[]? contentMd5 = req.CalculateContentMd5 ? CryptoHelper.Md5Hash(bytes.Array!, bytes.Offset, bytes.Count) : null;
+                byte[]? checksum = null;
+                if (req.ChecksumAlgorithm != ChecksumAlgorithm.Unknown)
+                {
+                    using HashAlgorithm algorithm = ChecksumHashAlgorithm.Create(req.ChecksumAlgorithm);
+                    checksum = algorithm.ComputeHash(bytes.Array!, bytes.Offset, bytes.Count);
+                }
 
                 using MemoryStream ms = new MemoryStream(bytes.Array!, 0, bytes.Count);
                 UploadPartResponse resp = await multipartClient.UploadPartAsync(bucket, objectKey, currentPartNumber, initResp.UploadId, ms, uploadPart =>
                 {
                     uploadPart.ContentMd5 = contentMd5;
-                    uploadPart.SseCustomerAlgorithm = req.SseCustomerAlgorithm;
-                    uploadPart.SseCustomerKey = encryptionKey;
-                    uploadPart.SseCustomerKeyMd5 = req.SseCustomerKeyMd5;
+                    uploadPart.ChecksumAlgorithm = req.ChecksumAlgorithm;
+                    uploadPart.Checksum = checksum;
+                    CopyAccess(req, uploadPart);
+                    CopyEncryption(req, encryptionKey, uploadPart);
                 }, innerToken);
 
                 if (!resp.IsSuccess)
@@ -109,7 +123,14 @@ internal class MultipartTransfer(IObjectClient objectClient, IMultipartClient mu
                 return resp;
             }, numParallelParts, token);
 
-            CompleteMultipartUploadResponse completeResp = await multipartClient.CompleteMultipartUploadAsync(bucket, objectKey, initResp.UploadId, responses.Select(x => new S3PartInfo(x.ETag, x.PartNumber)).OrderBy(x => x.PartNumber), null, token);
+            CompleteMultipartUploadResponse completeResp = await multipartClient.CompleteMultipartUploadAsync(bucket, objectKey, initResp.UploadId, responses.Select(x => new S3PartInfo(x.ETag, x.PartNumber, x.Checksum, x.ChecksumAlgorithm)).OrderBy(x => x.PartNumber), complete =>
+            {
+                complete.ChecksumType = req.ChecksumType;
+                complete.ChecksumAlgorithm = req.ChecksumAlgorithm;
+                complete.Checksum = objectChecksum?.Hash;
+                CopyAccess(req, complete);
+                CopyEncryption(req, encryptionKey, complete);
+            }, token);
             completed = completeResp.IsSuccess;
 
             return completeResp;
@@ -120,7 +141,7 @@ internal class MultipartTransfer(IObjectClient objectClient, IMultipartClient mu
             {
                 try
                 {
-                    await multipartClient.AbortMultipartUploadAsync(bucket, objectKey, uploadId, null, CancellationToken.None);
+                    await multipartClient.AbortMultipartUploadAsync(bucket, objectKey, uploadId, abort => CopyAccess(req, abort), CancellationToken.None);
                 }
                 catch
                 {
@@ -376,7 +397,21 @@ internal class MultipartTransfer(IObjectClient objectClient, IMultipartClient mu
         }
     }
 
-    private static async IAsyncEnumerable<(int PartNumber, ArraySegment<byte> Bytes)> ReadChunksAsync(Stream data, int chunkSize, [EnumeratorCancellation]CancellationToken token = default)
+    private static void CopyAccess<T>(CreateMultipartUploadRequest source, T target) where T : IHasRequestPayer, IHasExpectedBucketOwner
+    {
+        target.RequestPayer = source.RequestPayer;
+        target.ExpectedBucketOwner = source.ExpectedBucketOwner;
+    }
+
+    // Sending a request clears its key, so the later requests use the copy taken before initiation.
+    private static void CopyEncryption(CreateMultipartUploadRequest source, byte[]? key, IHasSseCustomerKey target)
+    {
+        target.SseCustomerAlgorithm = source.SseCustomerAlgorithm;
+        target.SseCustomerKey = key;
+        target.SseCustomerKeyMd5 = source.SseCustomerKeyMd5;
+    }
+
+    private static async IAsyncEnumerable<(int PartNumber, ArraySegment<byte> Bytes)> ReadChunksAsync(Stream data, int chunkSize, HashAlgorithm? objectChecksum, [EnumeratorCancellation]CancellationToken token = default)
     {
         int partNumber = 0;
 
@@ -388,7 +423,10 @@ internal class MultipartTransfer(IObjectClient objectClient, IMultipartClient mu
             if (read == 0)
                 break;
 
+            objectChecksum?.TransformBlock(chunkData, 0, read, null, 0);
             yield return (++partNumber, new ArraySegment<byte>(chunkData, 0, read));
         }
+
+        objectChecksum?.TransformFinalBlock([], 0, 0);
     }
 }

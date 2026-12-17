@@ -1,0 +1,149 @@
+using System.Buffers.Binary;
+using System.Collections.Concurrent;
+using System.Diagnostics.CodeAnalysis;
+using System.IO.Hashing;
+using System.Security.Cryptography;
+using System.Text;
+using System.Xml.Linq;
+using Genbox.SimpleS3.Core.Abstracts.Request;
+using Genbox.SimpleS3.Core.Abstracts.Response;
+using Genbox.SimpleS3.Core.Common.Authentication;
+using Genbox.SimpleS3.Core.Common.Exceptions;
+using Genbox.SimpleS3.Core.Enums;
+using Genbox.SimpleS3.Core.Network.Requests.Multipart;
+using Genbox.SimpleS3.Extensions.GenericS3;
+using Genbox.SimpleS3.GenericS3;
+
+namespace Genbox.SimpleS3.Core.Tests.GenericTests;
+
+public class MultipartUploadWireTests
+{
+    private const int PartSize = 5 * 1024 * 1024;
+
+    [Theory]
+    [InlineData(ChecksumAlgorithm.Sha256, ChecksumType.Composite, "sha256", "SHA256", "COMPOSITE")]
+    [InlineData(ChecksumAlgorithm.Crc32, ChecksumType.FullObject, "crc32", "CRC32", "FULL_OBJECT")]
+    public async Task UploadCarriesChecksumsAndPayerThroughAllRequests(ChecksumAlgorithm algorithm, ChecksumType type, string headerSuffix, string xmlSuffix, string wireType)
+    {
+        RecordingDriver driver = new RecordingDriver();
+        using GenericS3Client client = CreateClient(driver);
+        byte[] bytes = new byte[PartSize + 3];
+        bytes[0] = 1;
+        bytes[PartSize] = 2;
+        bytes[^1] = 3;
+        await using NonSeekableMemoryStream data = new NonSeekableMemoryStream(bytes);
+
+        await client.MultipartUploadAsync("bucket", "key", data, PartSize, 2, req =>
+        {
+            req.ChecksumAlgorithm = algorithm;
+            req.ChecksumType = type;
+            req.RequestPayer = Payer.Requester;
+            req.ExpectedBucketOwner = "owner";
+        }, token: TestContext.Current.CancellationToken);
+
+        string checksumHeader = "x-amz-checksum-" + headerSuffix;
+        Assert.All(driver.Requests, request =>
+        {
+            Assert.Equal("requester", request.Headers["x-amz-request-payer"]);
+            Assert.Equal("owner", request.Headers["x-amz-expected-bucket-owner"]);
+        });
+        RecordedRequest[] parts = driver.Requests.Where(x => x.Type == typeof(UploadPartRequest)).OrderBy(x => x.PartNumber).ToArray();
+        Assert.Equal(2, parts.Length);
+        Assert.Equal(Convert.ToBase64String(Hash(algorithm, bytes.AsSpan(0, PartSize))), parts[0].Headers[checksumHeader]);
+        Assert.Equal(Convert.ToBase64String(Hash(algorithm, bytes.AsSpan(PartSize))), parts[1].Headers[checksumHeader]);
+
+        RecordedRequest completion = Assert.Single(driver.Requests, x => x.Type == typeof(CompleteMultipartUploadRequest));
+        Assert.Equal(wireType, completion.Headers["x-amz-checksum-type"]);
+        XElement[] completedParts = XElement.Parse(completion.Body!).Elements("Part").ToArray();
+        Assert.Equal(2, completedParts.Length);
+        for (int i = 0; i < parts.Length; i++)
+            Assert.Equal(parts[i].Headers[checksumHeader], completedParts[i].Element("Checksum" + xmlSuffix)!.Value);
+
+        if (type == ChecksumType.FullObject)
+            Assert.Equal(Convert.ToBase64String(Hash(algorithm, bytes)), completion.Headers[checksumHeader]);
+        else
+            Assert.False(completion.Headers.ContainsKey(checksumHeader));
+    }
+
+    [Fact]
+    public async Task FailedUploadForwardsPayerToAbort()
+    {
+        RecordingDriver driver = new RecordingDriver { FailPart = true };
+        using GenericS3Client client = CreateClient(driver);
+        await using MemoryStream data = new MemoryStream([1]);
+
+        await Assert.ThrowsAsync<S3RequestException>(() => client.MultipartUploadAsync("bucket", "key", data, config: req =>
+        {
+            req.RequestPayer = Payer.Requester;
+            req.ExpectedBucketOwner = "owner";
+        }, token: TestContext.Current.CancellationToken));
+
+        RecordedRequest abort = Assert.Single(driver.Requests, x => x.Type == typeof(AbortMultipartUploadRequest));
+        Assert.Equal("requester", abort.Headers["x-amz-request-payer"]);
+        Assert.Equal("owner", abort.Headers["x-amz-expected-bucket-owner"]);
+    }
+
+    private static byte[] Hash(ChecksumAlgorithm algorithm, ReadOnlySpan<byte> bytes)
+    {
+        if (algorithm == ChecksumAlgorithm.Sha256)
+            return SHA256.HashData(bytes);
+
+        byte[] checksum = new byte[4];
+        BinaryPrimitives.WriteUInt32BigEndian(checksum, Crc32.HashToUInt32(bytes));
+        return checksum;
+    }
+
+    private static GenericS3Client CreateClient(INetworkDriver driver)
+    {
+        GenericS3Config config = new GenericS3Config(new StringAccessKey("synthetic-key", "synthetic-secret"), "https://objects.example.test", "region");
+        return new GenericS3Client(config, driver);
+    }
+
+    private sealed class NonSeekableMemoryStream(byte[] bytes) : MemoryStream(bytes)
+    {
+        public override bool CanSeek => false;
+    }
+
+    private sealed record RecordedRequest(Type Type, IReadOnlyDictionary<string, string> Headers, int? PartNumber, string? Body);
+
+    private sealed class RecordingDriver : INetworkDriver
+    {
+        public ConcurrentQueue<RecordedRequest> Requests { get; } = new ConcurrentQueue<RecordedRequest>();
+        public bool FailPart { get; init; }
+
+        [SuppressMessage("Usage", "IDISP004", Justification = "The returned ContentStream owns the response body.")]
+        [SuppressMessage("Usage", "IDISP007", Justification = "Like the HTTP driver, the test transport owns the prepared request stream.")]
+        public async Task<HttpResponse> SendRequestAsync<T>(IRequest request, string url, Stream? requestStream, CancellationToken token = default) where T : IResponse
+        {
+            string body = string.Empty;
+            string? completionBody = null;
+            Dictionary<string, string> headers = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            int status = 200;
+            if (request is CreateMultipartUploadRequest)
+                body = "<InitiateMultipartUploadResult><Bucket>bucket</Bucket><Key>key</Key><UploadId>upload</UploadId></InitiateMultipartUploadResult>";
+            else if (request is UploadPartRequest)
+            {
+                headers["ETag"] = "\"etag\"";
+                foreach (KeyValuePair<string, string> header in request.Headers.Where(x => x.Key.StartsWith("x-amz-checksum-", StringComparison.Ordinal)))
+                    headers[header.Key] = header.Value;
+                if (FailPart)
+                {
+                    status = 403;
+                    body = "<Error><Code>AccessDenied</Code><Message>Denied</Message></Error>";
+                }
+            }
+            else if (request is CompleteMultipartUploadRequest)
+            {
+                using StreamReader reader = new StreamReader(requestStream!, leaveOpen: true);
+                completionBody = await reader.ReadToEndAsync(token);
+                body = "<CompleteMultipartUploadResult><ETag>etag</ETag></CompleteMultipartUploadResult>";
+            }
+
+            Requests.Enqueue(new RecordedRequest(request.GetType(), new Dictionary<string, string>(request.Headers, StringComparer.OrdinalIgnoreCase), (request as UploadPartRequest)?.PartNumber, completionBody));
+            if (requestStream != null)
+                await requestStream.DisposeAsync();
+            byte[] bytes = Encoding.UTF8.GetBytes(body);
+            return new HttpResponse(new ContentStream(new MemoryStream(bytes), bytes.Length), headers, status);
+        }
+    }
+}
