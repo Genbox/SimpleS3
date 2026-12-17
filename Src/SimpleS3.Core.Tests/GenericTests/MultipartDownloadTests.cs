@@ -13,6 +13,23 @@ namespace Genbox.SimpleS3.Core.Tests.GenericTests;
 public class MultipartDownloadTests
 {
     [Fact]
+    public async Task LeavesOutputAtObjectEndWhenFirstPartFinishesLast()
+    {
+        IObjectClient client = CreateClient(out RecordingObjectClient recording);
+        recording.ReverseCompletion = true;
+        MultipartTransfer transfer = new MultipartTransfer(client, null!, null!, []);
+        await using MemoryStream output = new MemoryStream();
+        output.WriteByte(99);
+
+        await foreach (GetObjectResponse response in transfer.MultipartDownloadAsync("bucket", "key", output, config: req => req.VersionId = "old", token: TestContext.Current.CancellationToken))
+            response.Dispose();
+
+        Assert.Equal(4, output.Position);
+        output.WriteByte(42);
+        Assert.Equal(new byte[] { 99, 1, 2, 3, 42 }, output.ToArray());
+    }
+
+    [Fact]
     public async Task PreservesPrefixAndUsesSelectedVersionPartSizes()
     {
         IObjectClient client = CreateClient(out RecordingObjectClient recording);
@@ -115,8 +132,10 @@ public class MultipartDownloadTests
         public string? Version { get; set; } = "selected";
         public int? FailedHead { get; set; }
         public int? FailedGet { get; set; }
+        public bool ReverseCompletion { get; set; }
+        private readonly TaskCompletionSource _lastPartDisposed = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
 
-        [SuppressMessage("Usage", "IDISP004", Justification = "The response owns its content stream and the download disposes it.")]
+        [SuppressMessage("Usage", "IDISP005", Justification = "DispatchProxy requires an object return type; the returned task carries the owned response.")]
         protected override object? Invoke(MethodInfo? targetMethod, object?[]? args)
         {
             if (targetMethod!.Name == nameof(IObjectClient.HeadObjectAsync))
@@ -143,15 +162,38 @@ public class MultipartDownloadTests
                 if (request.PartNumber != 1)
                     bytes = [3];
                 bool failed = request.PartNumber == FailedGet;
-                return Task.FromResult(new GetObjectResponse
-                {
-                    IsSuccess = !failed,
-                    StatusCode = failed ? 403 : 206,
-                    Content = failed ? ContentStream.Null : new ContentStream(new MemoryStream(bytes), bytes.Length)
-                });
+                return CreateResponseAsync(request, bytes, failed, (CancellationToken)args[3]!);
             }
 
             throw new NotSupportedException();
+        }
+
+        [SuppressMessage("Usage", "IDISP004", Justification = "The response owns its content stream and the download disposes it.")]
+        private async Task<GetObjectResponse> CreateResponseAsync(GetObjectRequest request, byte[] bytes, bool failed, CancellationToken token)
+        {
+            if (ReverseCompletion && request.PartNumber == 1)
+                await _lastPartDisposed.Task.WaitAsync(TimeSpan.FromSeconds(5), token);
+
+            return new GetObjectResponse
+            {
+                IsSuccess = !failed,
+                StatusCode = failed ? 403 : 206,
+                Content = failed ? ContentStream.Null : new ContentStream(new CompletionStream(bytes, () =>
+                {
+                    if (request.PartNumber == 2)
+                        _lastPartDisposed.TrySetResult();
+                }), bytes.Length)
+            };
+        }
+    }
+
+    private sealed class CompletionStream(byte[] bytes, Action onDispose) : MemoryStream(bytes)
+    {
+        protected override void Dispose(bool disposing)
+        {
+            base.Dispose(disposing);
+            if (disposing)
+                onDispose();
         }
     }
 }

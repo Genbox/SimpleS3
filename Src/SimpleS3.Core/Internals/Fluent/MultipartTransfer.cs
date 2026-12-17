@@ -292,6 +292,10 @@ internal class MultipartTransfer(IObjectClient objectClient, IMultipartClient mu
 
                     yield return response;
                 }
+
+                // The last writer may be an earlier part. Match sequential-copy positioning
+                // so subsequent writes append after the downloaded object.
+                output.Seek(nextOffset, SeekOrigin.Begin);
             }
             finally
             {
