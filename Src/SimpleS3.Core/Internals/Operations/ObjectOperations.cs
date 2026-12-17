@@ -38,10 +38,29 @@ internal sealed class ObjectOperations(IRequestHandler handler, IEnumerable<IReq
     {
         GetObjectResponse response = await handler.SendRequestAsync<GetObjectRequest, GetObjectResponse>(request, token);
 
-        foreach (IResponseWrapper wrapper in _responseWrappers)
-            response.Content = wrapper.Wrap(response.Content, response);
+        try
+        {
+            foreach (IResponseWrapper wrapper in _responseWrappers)
+            {
+                if (wrapper.IsSupported(response))
+                    response.Content = wrapper.Wrap(response.Content, response);
+            }
 
-        return response;
+            return response;
+        }
+        catch
+        {
+            try
+            {
+                response.Dispose();
+            }
+            catch
+            {
+                // Preserve the failure that prevented delivery of the response.
+            }
+
+            throw;
+        }
     }
 
     public Task<ListObjectsResponse> ListObjectsAsync(ListObjectsRequest request, CancellationToken token = default) => handler.SendRequestAsync<ListObjectsRequest, ListObjectsResponse>(request, token);
