@@ -162,5 +162,25 @@ public static class UrlHelper
         return StringBuilderPool.Shared.ReturnString(sb);
     }
 
+    internal static Dictionary<string, string> ReadQueryParameters(string url)
+    {
+        var parameters = new Dictionary<string, string>(StringComparer.Ordinal);
+        int start = url.IndexOf('?');
+        int end = url.IndexOf('#');
+        if (start < 0 || (end >= 0 && end < start))
+            return parameters;
+
+        string query = end < 0 ? url.Substring(start + 1) : url.Substring(start + 1, end - start - 1);
+        foreach (string field in query.Split('&'))
+        {
+            int separator = field.IndexOf('=');
+            string key = separator < 0 ? field : field.Substring(0, separator);
+            string value = separator < 0 ? string.Empty : field.Substring(separator + 1);
+            parameters[Uri.UnescapeDataString(key)] = Uri.UnescapeDataString(value);
+        }
+
+        return parameters;
+    }
+
     private delegate bool TryCreateUri<TOptions>(string url, in TOptions options, out Uri result) where TOptions : struct;
 }

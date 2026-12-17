@@ -51,13 +51,17 @@ internal sealed class MarshalFactory : IMarshalFactory
 
         if (request is IHasContentMd5 hasContentMd5)
         {
-            if (config.AlwaysCalculateContentMd5 || (request is IContentMd5Config md5Config && md5Config.ForceContentMd5()))
+            bool calculateMd5 = config.AlwaysCalculateContentMd5 || (request is IContentMd5Config md5Config && md5Config.ForceContentMd5());
+
+            // A presigned upload can supply its payload later. With no stream to hash, preserve
+            // its explicit digest instead of replacing it with the MD5 of an empty object.
+            if (hasContentMd5.ContentMd5 != null && (content == null || !calculateMd5))
+                request.SetHeader(HttpHeaders.ContentMd5, hasContentMd5.ContentMd5, BinaryEncoding.Base64);
+            else if (calculateMd5)
             {
                 string md5Hash = content == null ? "1B2M2Y8AsgTpgAmY7PhCfg==" : Convert.ToBase64String(CryptoHelper.Md5Hash(content, true));
                 request.SetHeader(HttpHeaders.ContentMd5, md5Hash);
             }
-            else if (hasContentMd5.ContentMd5 != null)
-                request.SetHeader(HttpHeaders.ContentMd5, hasContentMd5.ContentMd5, BinaryEncoding.Base64);
         }
 
         return content;

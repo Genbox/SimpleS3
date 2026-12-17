@@ -1,4 +1,3 @@
-using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using Genbox.SimpleS3.Core.Abstracts;
 using Genbox.SimpleS3.Core.Abstracts.Authentication;
@@ -9,6 +8,7 @@ using Genbox.SimpleS3.Core.Abstracts.Provider;
 using Genbox.SimpleS3.Core.Abstracts.Request;
 using Genbox.SimpleS3.Core.Abstracts.Response;
 using Genbox.SimpleS3.Core.Authentication;
+using Genbox.SimpleS3.Core.Common.Helpers;
 using Genbox.SimpleS3.Core.Common.Misc;
 using Genbox.SimpleS3.Core.Common.Validation;
 using Genbox.SimpleS3.Core.Internals.Authentication;
@@ -95,7 +95,7 @@ internal sealed partial class DefaultSignedRequestHandler : ISignedRequestHandle
                 if (header.Key == HttpHeaders.Host)
                     continue;
 
-                request.SetQueryParameter(header.Key, header.Value);
+                request.SetQueryParameter(header.Key.ToLowerInvariant(), header.Value);
             }
 
             _authBuilder.BuildAuthorization(request, SigningConstants.S3Service);
@@ -109,18 +109,33 @@ internal sealed partial class DefaultSignedRequestHandler : ISignedRequestHandle
         }
     }
 
-    [SuppressMessage("IDisposableAnalyzers.Correctness", "IDISP001:Dispose created", Justification = "The response handler owns the prepared request stream after a successful handoff; this method disposes it on preparation failure.")]
-    [SuppressMessage("IDisposableAnalyzers.Correctness", "IDISP003:Dispose previous before re-assigning", Justification = "Each request stream wrapper owns the stream it replaces.")]
-    public async Task<TResp> SendRequestAsync<TResp>(string url, HttpMethodType httpMethod, Stream? content = null, IDictionary<string, string>? headers = null, CancellationToken token = default) where TResp : IResponse, new()
+    public Task<TResp> SendRequestAsync<TResp>(string url, HttpMethodType httpMethod, Stream? content = null, IDictionary<string, string>? headers = null, CancellationToken token = default) where TResp : IResponse, new()
     {
         SignedRequest req = new SignedRequest(httpMethod);
+        RestoreSignedHeaders(req, url);
 
         if (headers != null)
         {
             foreach (KeyValuePair<string, string> header in headers)
-                req.SetHeader(header.Key, header.Value);
+                req.SetHeader(header.Key.ToLowerInvariant(), header.Value);
         }
 
-        return await _responseHandler.HandleResponseAsync<SignedRequest, TResp>(req, url, content, token);
+        return _responseHandler.HandleResponseAsync<SignedRequest, TResp>(req, url, content, token);
+    }
+
+    private static void RestoreSignedHeaders(SignedRequest request, string url)
+    {
+        Dictionary<string, string> parameters = UrlHelper.ReadQueryParameters(url);
+        if (!parameters.TryGetValue(AmzParameters.XAmzSignedHeaders, out string? signedHeaders))
+            return;
+
+        // SignRequest carries header values in the query. Restore only those required by the signature;
+        // arbitrary S3 query parameters must not become HTTP headers. HttpClient supplies Host from the URL.
+        foreach (string header in signedHeaders.Split(';'))
+        {
+            string name = header.ToLowerInvariant();
+            if (name != HttpHeaders.Host && HeaderWhitelist.ShouldSignHeader(name) && parameters.TryGetValue(name, out string? value))
+                request.SetHeader(name, value);
+        }
     }
 }
