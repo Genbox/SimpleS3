@@ -118,6 +118,29 @@ public class MultipartUploadWireTests
         Assert.Equal("owner", abort.Headers["x-amz-expected-bucket-owner"]);
     }
 
+    [Fact]
+    public async Task CancellationAfterInitiationBodyAbortsCreatedUpload()
+    {
+        using var cancellation = CancellationTokenSource.CreateLinkedTokenSource(TestContext.Current.CancellationToken);
+        var driver = new RecordingDriver { CancelAfterInitiation = cancellation };
+        using GenericS3Client client = CreateClient(driver);
+
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => client.MultipartUploadAsync("bucket", "key", Stream.Null, token: cancellation.Token));
+
+        Assert.Collection(driver.Requests,
+            request => Assert.Equal(typeof(CreateMultipartUploadRequest), request.Type),
+            request => Assert.Equal(typeof(AbortMultipartUploadRequest), request.Type));
+    }
+
+    private sealed class CancelAfterCopyStream(byte[] bytes, CancellationTokenSource cancellation) : MemoryStream(bytes)
+    {
+        public override async Task CopyToAsync(Stream destination, int bufferSize, CancellationToken cancellationToken)
+        {
+            await base.CopyToAsync(destination, bufferSize, cancellationToken);
+            await cancellation.CancelAsync();
+        }
+    }
+
     private static byte[] Hash(ChecksumAlgorithm algorithm, ReadOnlySpan<byte> bytes)
     {
         if (algorithm == ChecksumAlgorithm.Sha256)
@@ -145,7 +168,9 @@ public class MultipartUploadWireTests
     {
         public ConcurrentQueue<RecordedRequest> Requests { get; } = new ConcurrentQueue<RecordedRequest>();
         public bool FailPart { get; init; }
+        public CancellationTokenSource? CancelAfterInitiation { get; init; }
 
+        [SuppressMessage("Usage", "IDISP001", Justification = "The response owns the stream through ContentStream.")]
         [SuppressMessage("Usage", "IDISP004", Justification = "The returned ContentStream owns the response body.")]
         [SuppressMessage("Usage", "IDISP007", Justification = "Like the HTTP driver, the test transport owns the prepared request stream.")]
         public async Task<HttpResponse> SendRequestAsync<T>(IRequest request, string url, Stream? requestStream, CancellationToken token = default) where T : IResponse
@@ -178,7 +203,10 @@ public class MultipartUploadWireTests
             if (requestStream != null)
                 await requestStream.DisposeAsync();
             byte[] bytes = Encoding.UTF8.GetBytes(body);
-            return new HttpResponse(new ContentStream(new MemoryStream(bytes), bytes.Length), headers, status);
+            MemoryStream stream = request is CreateMultipartUploadRequest && CancelAfterInitiation != null
+                ? new CancelAfterCopyStream(bytes, CancelAfterInitiation)
+                : new MemoryStream(bytes);
+            return new HttpResponse(new ContentStream(stream, bytes.Length), headers, status);
         }
     }
 }

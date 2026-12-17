@@ -9,9 +9,9 @@ using Genbox.SimpleS3.Core.Network.Responses.Objects;
 
 namespace Genbox.SimpleS3.Core.Internals.Marshallers.Responses.Objects;
 
-internal sealed class HeadObjectResponseMarshal : IResponseMarshal<HeadObjectResponse>
+internal sealed class HeadObjectResponseMarshal : IHeaderResponseMarshal<HeadObjectResponse>
 {
-    public void MarshalResponse(SimpleS3Config config, HeadObjectResponse response, IDictionary<string, string> headers, ContentStream responseStream)
+    public void MarshalResponse(SimpleS3Config config, HeadObjectResponse response, IDictionary<string, string> headers)
         => MapHeaders(response, headers);
 
     internal static void MapHeaders(HeadObjectResponse response, IDictionary<string, string> headers)

@@ -84,7 +84,7 @@ public class ChecksumResponseMarshalTests
         };
         HeadObjectResponse response = new HeadObjectResponse();
 
-        new HeadObjectResponseMarshal().MarshalResponse(new SimpleS3Config(), response, headers, ContentStream.Null);
+        new HeadObjectResponseMarshal().MarshalResponse(new SimpleS3Config(), response, headers);
 
         Assert.Equal(ChecksumAlgorithm.Sha512, response.ChecksumAlgorithm);
         Assert.Equal(new byte[] { 1, 2, 3 }, response.Checksum);

@@ -5,7 +5,7 @@ using Genbox.SimpleS3.Core.Network.Responses.Multipart;
 
 namespace Genbox.SimpleS3.Core.Internals.Marshallers.Responses.Multipart;
 
-internal sealed class AbortMultipartUploadResponseMarshal : IResponseMarshal<AbortMultipartUploadResponse>
+internal sealed class AbortMultipartUploadResponseMarshal : IHeaderResponseMarshal<AbortMultipartUploadResponse>
 {
-    public void MarshalResponse(SimpleS3Config config, AbortMultipartUploadResponse response, IDictionary<string, string> headers, ContentStream responseStream) => response.RequestCharged = headers.ContainsKey(AmzHeaders.XAmzRequestCharged);
+    public void MarshalResponse(SimpleS3Config config, AbortMultipartUploadResponse response, IDictionary<string, string> headers) => response.RequestCharged = headers.ContainsKey(AmzHeaders.XAmzRequestCharged);
 }

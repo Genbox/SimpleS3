@@ -4,9 +4,9 @@ using Genbox.SimpleS3.Core.Network.Responses.Buckets;
 
 namespace Genbox.SimpleS3.Core.Internals.Marshallers.Responses.Buckets;
 
-internal sealed class PutBucketVersioningResponseMarshal : IResponseMarshal<PutBucketVersioningResponse>
+internal sealed class PutBucketVersioningResponseMarshal : IHeaderResponseMarshal<PutBucketVersioningResponse>
 {
-    public void MarshalResponse(SimpleS3Config config, PutBucketVersioningResponse response, IDictionary<string, string> headers, ContentStream responseStream)
+    public void MarshalResponse(SimpleS3Config config, PutBucketVersioningResponse response, IDictionary<string, string> headers)
     {
         // PutBucketVersioning returns an empty body; common response fields are mapped by the handler.
     }

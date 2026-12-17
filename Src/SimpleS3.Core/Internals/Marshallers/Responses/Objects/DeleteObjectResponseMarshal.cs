@@ -6,9 +6,9 @@ using Genbox.SimpleS3.Core.Network.Responses.Objects;
 
 namespace Genbox.SimpleS3.Core.Internals.Marshallers.Responses.Objects;
 
-internal sealed class DeleteObjectResponseMarshal : IResponseMarshal<DeleteObjectResponse>
+internal sealed class DeleteObjectResponseMarshal : IHeaderResponseMarshal<DeleteObjectResponse>
 {
-    public void MarshalResponse(SimpleS3Config config, DeleteObjectResponse response, IDictionary<string, string> headers, ContentStream responseStream)
+    public void MarshalResponse(SimpleS3Config config, DeleteObjectResponse response, IDictionary<string, string> headers)
     {
         response.IsDeleteMarker = headers.GetHeaderBool(AmzHeaders.XAmzDeleteMarker);
         response.VersionId = headers.GetOptionalValue(AmzHeaders.XAmzVersionId);

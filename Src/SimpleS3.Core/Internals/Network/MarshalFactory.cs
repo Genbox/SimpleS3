@@ -77,9 +77,16 @@ internal sealed class MarshalFactory : IMarshalFactory
         }
     }
 
+    public bool ReadsBody<TResponse>() where TResponse : IResponse => _responseMarshals.TryGetValue(typeof(TResponse), out IResponseMarshal? marshaller) && marshaller is IResponseMarshal<TResponse>;
+
     public void MarshalResponse<TResponse>(SimpleS3Config config, TResponse response, IDictionary<string, string> headers, ContentStream responseStream) where TResponse : IResponse
     {
-        if (_responseMarshals.TryGetValue(typeof(TResponse), out IResponseMarshal? marshaller))
+        if (!_responseMarshals.TryGetValue(typeof(TResponse), out IResponseMarshal? marshaller))
+            return;
+
+        if (marshaller is IHeaderResponseMarshal<TResponse> headerMarshaller)
+            headerMarshaller.MarshalResponse(config, response, headers);
+        else
             ((IResponseMarshal<TResponse>)marshaller).MarshalResponse(config, response, headers, responseStream);
     }
 }

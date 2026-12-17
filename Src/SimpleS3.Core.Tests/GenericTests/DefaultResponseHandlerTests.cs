@@ -3,11 +3,14 @@ using Genbox.SimpleS3.Core.Abstracts;
 using Genbox.SimpleS3.Core.Abstracts.Factories;
 using Genbox.SimpleS3.Core.Abstracts.Request;
 using Genbox.SimpleS3.Core.Abstracts.Response;
+using Genbox.SimpleS3.Core.Internals.Marshallers.Responses.Buckets;
 using Genbox.SimpleS3.Core.Internals.Marshallers.Responses.Multipart;
 using Genbox.SimpleS3.Core.Internals.Network;
+using Genbox.SimpleS3.Core.Network.Requests.Buckets;
 using Genbox.SimpleS3.Core.Network.Requests.Multipart;
 using Genbox.SimpleS3.Core.Network.Requests.Objects;
 using Genbox.SimpleS3.Core.Network.Responses;
+using Genbox.SimpleS3.Core.Network.Responses.Buckets;
 using Genbox.SimpleS3.Core.Network.Responses.Interfaces;
 using Genbox.SimpleS3.Core.Network.Responses.Multipart;
 using Genbox.SimpleS3.Core.Network.Responses.Objects;
@@ -128,6 +131,36 @@ public class DefaultResponseHandlerTests
     }
 
     [Fact]
+    public async Task HeadBucketMapsRegionAndErrorFromSameResponse()
+    {
+        using ILoggerFactory loggerFactory = new LoggerFactory();
+        await using MemoryStream body = new MemoryStream("<Error><Code>AccessDenied</Code><Message>Denied</Message></Error>"u8.ToArray());
+        await using ContentStream content = new ContentStream(body, body.Length);
+        var headers = new Dictionary<string, string>(StringComparer.Ordinal) { ["x-amz-bucket-region"] = "region" };
+        var factory = new MarshalFactory([], [new HeadBucketResponseMarshal()]);
+        DefaultResponseHandler handler = CreateHandler(loggerFactory, factory, new StubNetworkDriver(content, 403, headers));
+
+        HeadBucketResponse response = await handler.HandleResponseAsync<HeadBucketRequest, HeadBucketResponse>(new HeadBucketRequest("bucket"), "https://example.com", null, TestContext.Current.CancellationToken);
+
+        Assert.Equal("region", response.BucketRegion);
+        Assert.Equal("Denied", response.Error?.Message);
+    }
+
+    [Fact]
+    public async Task SuccessfulHeadDoesNotReadBody()
+    {
+        using ILoggerFactory loggerFactory = new LoggerFactory();
+        await using CancelingReadStream body = new CancelingReadStream(TestContext.Current.CancellationToken);
+        await using ContentStream content = new ContentStream(body, null);
+        var factory = new MarshalFactory([], [new HeadBucketResponseMarshal()]);
+        DefaultResponseHandler handler = CreateHandler(loggerFactory, factory, new StubNetworkDriver(content, 200));
+
+        HeadBucketResponse response = await handler.HandleResponseAsync<HeadBucketRequest, HeadBucketResponse>(new HeadBucketRequest("bucket"), "https://example.com", null, TestContext.Current.CancellationToken);
+
+        Assert.True(response.IsSuccess);
+    }
+
+    [Fact]
     public async Task PartCopyRecognizesEmbeddedErrorWithSuccessfulStatus()
     {
         using ILoggerFactory loggerFactory = new LoggerFactory();
@@ -173,6 +206,7 @@ public class DefaultResponseHandlerTests
 
     private sealed class SuccessMarshalFactory : IMarshalFactory
     {
+        public bool ReadsBody<TResponse>() where TResponse : IResponse => true;
         public Stream? MarshalRequest<TRequest>(SimpleS3Config config, TRequest request) where TRequest : IRequest => throw new NotSupportedException();
 
         public void MarshalResponse<TResponse>(SimpleS3Config config, TResponse response, IDictionary<string, string> headers, ContentStream responseStream) where TResponse : IResponse
@@ -194,12 +228,14 @@ public class DefaultResponseHandlerTests
 
     private sealed class NoopMarshalFactory : IMarshalFactory
     {
+        public bool ReadsBody<TResponse>() where TResponse : IResponse => true;
         public Stream? MarshalRequest<TRequest>(SimpleS3Config config, TRequest request) where TRequest : IRequest => throw new NotSupportedException();
         public void MarshalResponse<TResponse>(SimpleS3Config config, TResponse response, IDictionary<string, string> headers, ContentStream responseStream) where TResponse : IResponse => throw new NotSupportedException();
     }
 
     private sealed class ThrowingMarshalFactory : IMarshalFactory
     {
+        public bool ReadsBody<TResponse>() where TResponse : IResponse => true;
         public Stream? MarshalRequest<TRequest>(SimpleS3Config config, TRequest request) where TRequest : IRequest => throw new NotSupportedException();
         public void MarshalResponse<TResponse>(SimpleS3Config config, TResponse response, IDictionary<string, string> headers, ContentStream responseStream) where TResponse : IResponse => throw new InvalidOperationException();
     }

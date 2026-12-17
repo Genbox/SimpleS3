@@ -6,9 +6,9 @@ using Genbox.SimpleS3.Core.Network.Responses.Objects;
 
 namespace Genbox.SimpleS3.Core.Internals.Marshallers.Responses.Objects;
 
-internal sealed class DeleteObjectTaggingResponseMarshal : IResponseMarshal<DeleteObjectTaggingResponse>
+internal sealed class DeleteObjectTaggingResponseMarshal : IHeaderResponseMarshal<DeleteObjectTaggingResponse>
 {
-    public void MarshalResponse(SimpleS3Config config, DeleteObjectTaggingResponse response, IDictionary<string, string> headers, ContentStream responseStream)
+    public void MarshalResponse(SimpleS3Config config, DeleteObjectTaggingResponse response, IDictionary<string, string> headers)
     {
         response.RequestCharged = headers.ContainsKey(AmzHeaders.XAmzRequestCharged);
         response.VersionId = headers.GetOptionalValue(AmzHeaders.XAmzVersionId);

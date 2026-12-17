@@ -9,9 +9,9 @@ using Genbox.SimpleS3.Core.Network.Responses.Objects;
 
 namespace Genbox.SimpleS3.Core.Internals.Marshallers.Responses.Objects;
 
-internal sealed class PutObjectResponseMarshal : IResponseMarshal<PutObjectResponse>
+internal sealed class PutObjectResponseMarshal : IHeaderResponseMarshal<PutObjectResponse>
 {
-    public void MarshalResponse(SimpleS3Config config, PutObjectResponse response, IDictionary<string, string> headers, ContentStream responseStream)
+    public void MarshalResponse(SimpleS3Config config, PutObjectResponse response, IDictionary<string, string> headers)
     {
         response.Size = headers.GetHeaderNullableLong(AmzHeaders.XAmzObjectSize);
         if (headers.TryGetHeader(AmzHeaders.XAmzStorageClass, out string? storageClass))

@@ -10,6 +10,7 @@ using Genbox.SimpleS3.Core.Common.Validation;
 using Genbox.SimpleS3.Core.Internals.Enums;
 using Genbox.SimpleS3.Core.Internals.Errors;
 using Genbox.SimpleS3.Core.Internals.Extensions;
+using Genbox.SimpleS3.Core.Internals.Helpers;
 using Genbox.SimpleS3.Core.Network.Responses.Buckets;
 using Genbox.SimpleS3.Core.Network.Responses.Interfaces;
 using Microsoft.Extensions.Logging;
@@ -80,38 +81,26 @@ public partial class DefaultResponseHandler : IResponseHandler
 
             bool transfersContentOwnership = response.IsSuccess && response is IHasContent;
 
-            // HeadBucket also reports location headers on unsuccessful requests.
-            if (response.IsSuccess || response is HeadBucketResponse)
-                _marshaller.MarshalResponse(_config, response, headers, responseStream ?? ContentStream.Null);
-
-            if (!response.IsSuccess && responseStream != null)
+            if (!response.IsSuccess)
             {
-                try
-                {
-                    using MemoryStream ms = new MemoryStream();
-                    await responseStream.CopyToAsync(ms, 81920, token);
+                if (response is HeadBucketResponse)
+                    _marshaller.MarshalResponse(_config, response, headers, ContentStream.Null);
 
-                    if (ms.Length > 0)
-                    {
-                        ms.Seek(0, SeekOrigin.Begin);
-
-                        using (XmlReader reader = XmlReader.Create(ms))
-                            response.Error = ErrorHandler.Create(reader);
-
-                        ReceivedError(response.Error.Message, response.Error.GetErrorDetails());
-                    }
-                }
-                catch (OperationCanceledException)
-                {
-                    throw;
-                }
-                catch (Exception ex)
-                {
-                    FailedToMapError(ex);
-                }
+                if (responseStream != null)
+                    await ReadErrorAsync(response, responseStream, token);
+            }
+            else if (transfersContentOwnership || responseStream == null || !_marshaller.ReadsBody<TResp>())
+                _marshaller.MarshalResponse(_config, response, headers, responseStream ?? ContentStream.Null);
+            else
+            {
+                // Once the body arrives, finish mapping so callers can clean up completed operations.
+                using MemoryStream body = new MemoryStream();
+                await responseStream.CopyToAsync(body, 81920, token);
+                body.Position = 0;
+                using ContentStream buffered = new ContentStream(body, body.Length);
+                _marshaller.MarshalResponse(_config, response, headers, buffered);
             }
 
-            //We always map even if the request is not successful
             _postMapper.PostMap(_config, request, response);
 
             if (_config.ThrowExceptionOnError && !response.IsSuccess)
@@ -134,6 +123,26 @@ public partial class DefaultResponseHandler : IResponseHandler
             }
 
             throw;
+        }
+    }
+
+    private async Task ReadErrorAsync(IResponse response, ContentStream stream, CancellationToken token)
+    {
+        try
+        {
+            using MemoryStream body = new MemoryStream();
+            await stream.CopyToAsync(body, 81920, token);
+            if (body.Length == 0)
+                return;
+
+            body.Position = 0;
+            using XmlReader reader = XmlHelper.CreateReader(body);
+            response.Error = ErrorHandler.Create(reader);
+            ReceivedError(response.Error.Message, response.Error.GetErrorDetails());
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            FailedToMapError(ex);
         }
     }
 }

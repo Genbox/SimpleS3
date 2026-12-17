@@ -18,7 +18,7 @@ public class ObjectReadMetadataResponseTests
         };
         HeadObjectResponse response = new HeadObjectResponse();
 
-        new HeadObjectResponseMarshal().MarshalResponse(new SimpleS3Config(), response, headers, ContentStream.Null);
+        new HeadObjectResponseMarshal().MarshalResponse(new SimpleS3Config(), response, headers);
 
         Assert.False(response.RestoreInProgress);
         Assert.Equal(new DateTimeOffset(2026, 9, 26, 12, 0, 0, TimeSpan.Zero), response.RestoreExpiresOn);
@@ -29,7 +29,7 @@ public class ObjectReadMetadataResponseTests
     {
         HeadObjectResponse response = new HeadObjectResponse();
 
-        new HeadObjectResponseMarshal().MarshalResponse(new SimpleS3Config(), response, new Dictionary<string, string>(StringComparer.Ordinal), ContentStream.Null);
+        new HeadObjectResponseMarshal().MarshalResponse(new SimpleS3Config(), response, new Dictionary<string, string>(StringComparer.Ordinal));
 
         Assert.Null(response.LastModified);
         Assert.Null(response.ExpiresOn);

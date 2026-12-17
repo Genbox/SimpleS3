@@ -5,7 +5,7 @@ using Genbox.SimpleS3.Core.Network.Responses.Objects;
 
 namespace Genbox.SimpleS3.Core.Internals.Marshallers.Responses.Objects;
 
-internal sealed class PutObjectAclResponseMarshal : IResponseMarshal<PutObjectAclResponse>
+internal sealed class PutObjectAclResponseMarshal : IHeaderResponseMarshal<PutObjectAclResponse>
 {
-    public void MarshalResponse(SimpleS3Config config, PutObjectAclResponse response, IDictionary<string, string> headers, ContentStream responseStream) => response.RequestCharged = headers.ContainsKey(AmzHeaders.XAmzRequestCharged);
+    public void MarshalResponse(SimpleS3Config config, PutObjectAclResponse response, IDictionary<string, string> headers) => response.RequestCharged = headers.ContainsKey(AmzHeaders.XAmzRequestCharged);
 }
