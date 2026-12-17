@@ -3,6 +3,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using Genbox.SimpleS3.Core.Abstracts.Clients;
 using Genbox.SimpleS3.Core.Abstracts.Operations;
+using Genbox.SimpleS3.Core.Abstracts.Request;
 using Genbox.SimpleS3.Core.Abstracts.Wrappers;
 using Genbox.SimpleS3.Core.Builders;
 using Genbox.SimpleS3.Core.Enums;
@@ -17,6 +18,52 @@ namespace Genbox.SimpleS3.Core.Tests.GenericTests;
 
 public class MultipartTransferTests
 {
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    [SuppressMessage("Usage", "IDISP011", Justification = "Wrapper callbacks are consumed before the awaited upload completes and before test cleanup.")]
+    public async Task MultipartUploadDisposesAllWrapperLayers(bool failUpload)
+    {
+        FakeMultipartApi api = new FakeMultipartApi();
+        await using MemoryStream data = new MemoryStream([1, 2, 3]);
+        await using TrackingWrapperStream inner = new TrackingWrapperStream(data);
+        await using TrackingWrapperStream outer = new TrackingWrapperStream(inner);
+        MultipartTransfer transfer = new MultipartTransfer(null!, api, api, [new TestWrapper(_ => inner), new TestWrapper(_ => outer)]);
+        InvalidOperationException failure = new InvalidOperationException("Upload failed");
+
+        if (failUpload)
+        {
+            Exception actual = await Assert.ThrowsAsync<InvalidOperationException>(() => transfer.MultipartUploadAsync("bucket", "key", data,
+                onPartResponse: _ => throw failure, token: TestContext.Current.CancellationToken));
+            Assert.Same(failure, actual);
+        }
+        else
+            await transfer.MultipartUploadAsync("bucket", "key", data, token: TestContext.Current.CancellationToken);
+
+        Assert.True(inner.Disposed);
+        Assert.True(outer.Disposed);
+        Assert.True(data.CanRead);
+        Assert.Equal(new byte[] { 1, 2, 3 }, api.Parts[1]);
+    }
+
+    [Fact]
+    [SuppressMessage("Usage", "IDISP011", Justification = "Wrapper callbacks are consumed before the awaited upload completes and before test cleanup.")]
+    public async Task MultipartUploadDisposesEarlierWrapperWhenLaterWrapperThrows()
+    {
+        FakeMultipartApi api = new FakeMultipartApi();
+        await using MemoryStream data = new MemoryStream([1]);
+        await using TrackingWrapperStream wrapped = new TrackingWrapperStream(data);
+        InvalidOperationException failure = new InvalidOperationException("Wrapper failed");
+        MultipartTransfer transfer = new MultipartTransfer(null!, api, api, [new TestWrapper(_ => wrapped), new TestWrapper(_ => throw failure)]);
+
+        Exception actual = await Assert.ThrowsAsync<InvalidOperationException>(() => transfer.MultipartUploadAsync("bucket", "key", data, token: TestContext.Current.CancellationToken));
+
+        Assert.Same(failure, actual);
+        Assert.True(wrapped.Disposed);
+        Assert.True(data.CanRead);
+        Assert.Null(api.CreateRequest);
+    }
+
     [Fact]
     public async Task MultipartUploadNumbersChunksInSourceOrder()
     {
@@ -95,11 +142,13 @@ public class MultipartTransferTests
     [Fact]
     [SuppressMessage("Usage", "VSTHRD003", Justification = "The test starts the upload, waits for its read signal, and then cancels and observes the upload.")]
     [SuppressMessage("Usage", "CA2025", Justification = "The finally block cancels and awaits the upload before disposing its input stream and cancellation source.")]
+    [SuppressMessage("Usage", "IDISP011", Justification = "Wrapper callbacks are consumed before the awaited upload completes and before test cleanup.")]
     public async Task MultipartUploadAsyncPassesCancellationTokenToChunkReads()
     {
         FakeMultipartApi multipartApi = new FakeMultipartApi();
-        MultipartTransfer transfer = new MultipartTransfer(null!, multipartApi, multipartApi, []);
         await using BlockingReadStream data = new BlockingReadStream();
+        await using TrackingWrapperStream wrapped = new TrackingWrapperStream(data);
+        MultipartTransfer transfer = new MultipartTransfer(null!, multipartApi, multipartApi, [new TestWrapper(_ => wrapped)]);
         using CancellationTokenSource cts = new CancellationTokenSource();
 
         Task<CompleteMultipartUploadResponse> uploadTask = transfer.MultipartUploadAsync("bucket", "object", data, 1, 1, token: cts.Token);
@@ -115,6 +164,38 @@ public class MultipartTransferTests
         }
 
         Assert.True(data.CapturedToken.IsCancellationRequested);
+        Assert.True(wrapped.Disposed);
+    }
+
+    private sealed class TestWrapper(Func<Stream, Stream> wrap) : IRequestWrapper
+    {
+        public bool IsSupported(IRequest request) => true;
+        public Stream Wrap(Stream input, IRequest request) => wrap(input);
+    }
+
+    // Leave-open layers exercise cleanup of every wrapper rather than just the outermost one.
+    private sealed class TrackingWrapperStream(Stream inner) : Stream
+    {
+        public bool Disposed { get; private set; }
+        public override bool CanRead => inner.CanRead;
+        public override bool CanSeek => inner.CanSeek;
+        public override bool CanWrite => false;
+        public override long Length => inner.Length;
+        public override long Position { get => inner.Position; set => inner.Position = value; }
+        public override int Read(byte[] buffer, int offset, int count) => inner.Read(buffer, offset, count);
+        public override Task<int> ReadAsync(byte[] buffer, int offset, int count, CancellationToken cancellationToken) => inner.ReadAsync(buffer, offset, count, cancellationToken);
+        public override ValueTask<int> ReadAsync(Memory<byte> buffer, CancellationToken cancellationToken = default) => inner.ReadAsync(buffer, cancellationToken);
+        public override long Seek(long offset, SeekOrigin origin) => inner.Seek(offset, origin);
+        public override void SetLength(long value) => throw new NotSupportedException();
+        public override void Write(byte[] buffer, int offset, int count) => throw new NotSupportedException();
+        public override void Flush() => inner.Flush();
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+                Disposed = true;
+            base.Dispose(disposing);
+        }
     }
 
     private static void SetMax(ref int target, int value)

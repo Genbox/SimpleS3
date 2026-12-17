@@ -16,6 +16,7 @@ using Genbox.SimpleS3.Core.Internals.Builders;
 using Genbox.SimpleS3.Core.Internals.Helpers;
 using Genbox.SimpleS3.Core.Internals.Misc;
 using Genbox.SimpleS3.Core.Network.Requests;
+using Genbox.SimpleS3.Core.Network.Requests.Interfaces;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 
@@ -63,9 +64,8 @@ internal sealed partial class DefaultSignedRequestHandler : ISignedRequestHandle
             if (request is BaseRequest reusableRequest)
                 reusableRequest.ClearTransportState();
 
-#pragma warning disable IDISP004 // MarshalRequest may return caller-owned request content; signing must not dispose it.
-            _ = _marshaller.MarshalRequest(_config, request);
-#pragma warning restore IDISP004
+            using var streams = new RequestStreams((request as IHasContent)?.Content);
+            streams.Track(_marshaller.MarshalRequest(_config, request));
 
             HandlingRequest(typeof(TReq).Name, request.RequestId);
 

@@ -9,6 +9,8 @@ using Genbox.SimpleS3.Core.Common.Exceptions;
 using Genbox.SimpleS3.Core.Common.Helpers;
 using Genbox.SimpleS3.Core.Common.Validation;
 using Genbox.SimpleS3.Core.Internals.Extensions;
+using Genbox.SimpleS3.Core.Internals.Helpers;
+using Genbox.SimpleS3.Core.Internals.Network;
 using Genbox.SimpleS3.Core.Network.Requests.Multipart;
 using Genbox.SimpleS3.Core.Network.Requests.Objects;
 using Genbox.SimpleS3.Core.Network.Requests.S3Types;
@@ -52,14 +54,7 @@ internal class MultipartTransfer(IObjectClient objectClient, IMultipartClient mu
         if (data.CanSeek && data.Length - data.Position > partSize && partSize < 5 * 1024 * 1024)
             throw new ArgumentOutOfRangeException(nameof(partSize), "S3 multipart upload parts must be at least 5 MiB except for the final part.");
 
-#pragma warning disable IDISP001, IDISP003 // Wrappers transfer stream ownership to the returned wrapper.
-        foreach (IRequestWrapper wrapper in requestWrappers)
-        {
-            if (wrapper.IsSupported(req))
-                data = wrapper.Wrap(data, req);
-        }
-#pragma warning restore IDISP001, IDISP003
-
+        using var streams = new RequestStreams(data);
         string bucket = req.BucketName;
         string objectKey = req.ObjectKey;
 
@@ -69,11 +64,9 @@ internal class MultipartTransfer(IObjectClient objectClient, IMultipartClient mu
 
         try
         {
-            if (req.SseCustomerKey != null)
-            {
-                encryptionKey = new byte[req.SseCustomerKey.Length];
-                Array.Copy(req.SseCustomerKey, 0, encryptionKey, 0, encryptionKey.Length);
-            }
+            data = streams.Wrap(data, req, requestWrappers);
+
+            encryptionKey = CopyHelper.CopyWithNull(req.SseCustomerKey);
 
             CreateMultipartUploadResponse initResp = await multipartOperations.CreateMultipartUploadAsync(req, token);
 
@@ -137,6 +130,8 @@ internal class MultipartTransfer(IObjectClient objectClient, IMultipartClient mu
 
             if (encryptionKey != null)
                 Array.Clear(encryptionKey, 0, encryptionKey.Length);
+
+            req.ClearSensitiveMaterial();
         }
     }
 

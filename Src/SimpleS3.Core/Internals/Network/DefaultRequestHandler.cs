@@ -3,6 +3,7 @@ using Genbox.SimpleS3.Core.Abstracts;
 using Genbox.SimpleS3.Core.Abstracts.Authentication;
 using Genbox.SimpleS3.Core.Abstracts.Enums;
 using Genbox.SimpleS3.Core.Abstracts.Factories;
+using Genbox.SimpleS3.Core.Abstracts.Features;
 using Genbox.SimpleS3.Core.Abstracts.Provider;
 using Genbox.SimpleS3.Core.Abstracts.Request;
 using Genbox.SimpleS3.Core.Abstracts.Response;
@@ -16,6 +17,7 @@ using Genbox.SimpleS3.Core.Internals.Enums;
 using Genbox.SimpleS3.Core.Internals.Extensions;
 using Genbox.SimpleS3.Core.Internals.Helpers;
 using Genbox.SimpleS3.Core.Network.Requests;
+using Genbox.SimpleS3.Core.Network.Requests.Interfaces;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 
@@ -28,11 +30,12 @@ internal sealed partial class DefaultRequestHandler : IRequestHandler
     private readonly SimpleS3Config _config;
     private readonly IEndpointBuilder _endpointBuilder;
     private readonly IMarshalFactory _marshaller;
-    private readonly IRequestStreamWrapper[]? _requestStreamWrappers;
+    private readonly IRequestStreamWrapper[] _requestStreamWrappers;
+    private readonly IRequestWrapper[] _requestWrappers;
     private readonly IRequestValidatorFactory _requestValidator;
     private readonly IResponseHandler _responseHandler;
 
-    public DefaultRequestHandler(IOptions<SimpleS3Config> options, IRequestValidatorFactory validator, IMarshalFactory marshaller, IResponseHandler responseHandler, HeaderAuthorizationBuilder authBuilder, IEndpointBuilder endpointBuilder, ILogger<DefaultRequestHandler> logger, IEnumerable<IRequestStreamWrapper>? requestStreamWrappers = null)
+    public DefaultRequestHandler(IOptions<SimpleS3Config> options, IRequestValidatorFactory validator, IMarshalFactory marshaller, IResponseHandler responseHandler, HeaderAuthorizationBuilder authBuilder, IEndpointBuilder endpointBuilder, ILogger<DefaultRequestHandler> logger, IEnumerable<IRequestStreamWrapper> requestStreamWrappers, IEnumerable<IRequestWrapper> requestWrappers)
     {
         Validator.RequireNotNull(options);
         Validator.RequireNotNull(validator);
@@ -49,64 +52,81 @@ internal sealed partial class DefaultRequestHandler : IRequestHandler
         _marshaller = marshaller;
         _logger = logger;
 
-        _requestStreamWrappers = requestStreamWrappers?.ToArray();
+        _requestStreamWrappers = requestStreamWrappers.ToArray();
+        _requestWrappers = requestWrappers.ToArray();
     }
 
-    [SuppressMessage("IDisposableAnalyzers.Correctness", "IDISP001:Dispose created", Justification = "Request stream ownership is transferred to the response handler after preparation succeeds.")]
-    [SuppressMessage("IDisposableAnalyzers.Correctness", "IDISP003:Dispose previous before re-assigning", Justification = "Each wrapper assumes ownership of the stream it replaces.")]
+    [SuppressMessage("Usage", "CA2025", Justification = "The streams are disposed here only when preparation throws, before the send has started.")]
+    [SuppressMessage("Usage", "IDISP001", Justification = "SendPreparedAsync owns the streams after synchronous preparation.")]
     public Task<TResp> SendRequestAsync<TReq, TResp>(TReq request, CancellationToken token = default) where TReq : IRequest where TResp : IResponse, new()
     {
-        token.ThrowIfCancellationRequested();
-
-        request.Timestamp = DateTimeOffset.UtcNow;
-        request.RequestId = Guid.NewGuid();
-
-        if (request is BaseRequest baseRequest)
-            baseRequest.ClearTransportState();
-
-        HandlingRequest(typeof(TReq).Name, request.RequestId);
-
-        Stream? requestStream = _marshaller.MarshalRequest(_config, request);
-
-        _requestValidator.ValidateAndThrow(request);
-
-        (string host, string url, string canonicalPath) = RequestHelper.ResolveTarget(_endpointBuilder, _config, request);
-        request.SetHeader(HttpHeaders.Host, host);
-        if (request is BaseRequest preparedRequest)
-            preparedRequest.CanonicalPath = canonicalPath;
-
-        request.SetHeader(AmzHeaders.XAmzDate, request.Timestamp, DateTimeFormat.Iso8601DateTime);
-
-        if (_config.Credentials is ISessionAccessKey sessionCredentials)
-            request.SetHeader(AmzHeaders.XAmzSecurityToken, sessionCredentials.SessionToken);
-
-        if (requestStream != null && _requestStreamWrappers != null)
+        var streams = new RequestStreams((request as IHasContent)?.Content);
+        string url;
+        try
         {
-            foreach (IRequestStreamWrapper wrapper in _requestStreamWrappers)
+            token.ThrowIfCancellationRequested();
+            request.Timestamp = DateTimeOffset.UtcNow;
+            request.RequestId = Guid.NewGuid();
+
+            if (request is BaseRequest baseRequest)
+                baseRequest.ClearTransportState();
+
+            HandlingRequest(typeof(TReq).Name, request.RequestId);
+            streams.WrapUpload(request, _requestWrappers);
+            streams.Track(_marshaller.MarshalRequest(_config, request));
+            _requestValidator.ValidateAndThrow(request);
+
+            (string host, string baseUrl, string canonicalPath) = RequestHelper.ResolveTarget(_endpointBuilder, _config, request);
+            request.SetHeader(HttpHeaders.Host, host);
+            if (request is BaseRequest preparedRequest)
+                preparedRequest.CanonicalPath = canonicalPath;
+
+            request.SetHeader(AmzHeaders.XAmzDate, request.Timestamp, DateTimeFormat.Iso8601DateTime);
+
+            if (_config.Credentials is ISessionAccessKey sessionCredentials)
+                request.SetHeader(AmzHeaders.XAmzSecurityToken, sessionCredentials.SessionToken);
+
+            streams.WrapTransport(request, _requestStreamWrappers);
+
+            if (!request.Headers.TryGetValue(AmzHeaders.XAmzContentSha256, out string? contentHash))
             {
-                if (wrapper.IsSupported(request))
-                    requestStream = wrapper.Wrap(requestStream, request);
+                if (_config.PayloadSignatureMode == SignatureMode.Unsigned)
+                    contentHash = "UNSIGNED-PAYLOAD";
+                else
+                    contentHash = streams.Current == null ? Constants.EmptySha256 : CryptoHelper.Sha256Hash(streams.Current, true).HexEncode();
+
+                request.SetHeader(AmzHeaders.XAmzContentSha256, contentHash);
             }
-        }
 
-        if (!request.Headers.TryGetValue(AmzHeaders.XAmzContentSha256, out string? contentHash))
+            ContentSha256(contentHash);
+
+            //We add the authorization header here because we need ALL other headers to be present when we do
+            if (_config.Credentials != null)
+                _authBuilder.BuildAuthorization(request, SigningConstants.S3Service);
+
+            url = RequestHelper.AppendQueryParameters(baseUrl, request);
+        }
+        catch
         {
-            if (_config.PayloadSignatureMode == SignatureMode.Unsigned)
-                contentHash = "UNSIGNED-PAYLOAD";
-            else
-                contentHash = requestStream == null ? Constants.EmptySha256 : CryptoHelper.Sha256Hash(requestStream, true).HexEncode();
-
-            request.SetHeader(AmzHeaders.XAmzContentSha256, contentHash);
+            streams.Dispose();
+            if (request is IContainSensitiveMaterial sensitive)
+                sensitive.ClearSensitiveMaterial();
+            throw;
         }
 
-        ContentSha256(contentHash);
+        return SendPreparedAsync<TReq, TResp>(request, url, streams, token);
+    }
 
-        //We add the authorization header here because we need ALL other headers to be present when we do
-        if (_config.Credentials != null)
-            _authBuilder.BuildAuthorization(request, SigningConstants.S3Service);
-
-        url = RequestHelper.AppendQueryParameters(url, request);
-
-        return _responseHandler.HandleResponseAsync<TReq, TResp>(request, url, requestStream, token);
+    [SuppressMessage("Usage", "IDISP007", Justification = "Ownership of the prepared streams moves here once preparation succeeds.")]
+    private async Task<TResp> SendPreparedAsync<TReq, TResp>(TReq request, string url, RequestStreams streams, CancellationToken token) where TReq : IRequest where TResp : IResponse, new()
+    {
+        try
+        {
+            return await _responseHandler.HandleResponseAsync<TReq, TResp>(request, url, streams.Current, token);
+        }
+        finally
+        {
+            streams.Dispose();
+        }
     }
 }

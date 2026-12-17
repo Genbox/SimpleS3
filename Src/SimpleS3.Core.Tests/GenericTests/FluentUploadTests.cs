@@ -19,7 +19,7 @@ public class FluentUploadTests
         using MemoryStream content = new MemoryStream(data);
         content.Position = 2;
         RecordingRequestHandler handler = new RecordingRequestHandler();
-        ObjectOperations operations = new ObjectOperations(handler, [], []);
+        ObjectOperations operations = new ObjectOperations(handler, []);
         Upload upload = new Upload(operations, null!, "bucket", "object");
 
         upload.CalculateContentMd5();
@@ -36,7 +36,7 @@ public class FluentUploadTests
     public async Task KmsBucketKeySelectionIsPassedToPutRequest()
     {
         RecordingRequestHandler handler = new RecordingRequestHandler();
-        ObjectOperations operations = new ObjectOperations(handler, [], []);
+        ObjectOperations operations = new ObjectOperations(handler, []);
         Upload upload = new Upload(operations, null!, "bucket", "object");
 
         upload.WithEncryptionKms("kms-key", null, true);

@@ -7,9 +7,8 @@ using Genbox.SimpleS3.Core.Network.Responses.Objects;
 
 namespace Genbox.SimpleS3.Core.Internals.Operations;
 
-internal sealed class ObjectOperations(IRequestHandler handler, IEnumerable<IRequestWrapper> requestWrappers, IEnumerable<IResponseWrapper> responseWrappers) : IObjectOperations
+internal sealed class ObjectOperations(IRequestHandler handler, IEnumerable<IResponseWrapper> responseWrappers) : IObjectOperations
 {
-    private readonly IRequestWrapper[] _requestWrappers = requestWrappers.ToArray();
     private readonly IResponseWrapper[] _responseWrappers = responseWrappers.ToArray();
     public Task<UpdateObjectEncryptionResponse> UpdateObjectEncryptionAsync(UpdateObjectEncryptionRequest request, CancellationToken token = default) => handler.SendRequestAsync<UpdateObjectEncryptionRequest, UpdateObjectEncryptionResponse>(request, token);
 
@@ -19,19 +18,7 @@ internal sealed class ObjectOperations(IRequestHandler handler, IEnumerable<IReq
 
     public Task<DeleteObjectsResponse> DeleteObjectsAsync(DeleteObjectsRequest request, CancellationToken token = default) => handler.SendRequestAsync<DeleteObjectsRequest, DeleteObjectsResponse>(request, token);
 
-    public Task<PutObjectResponse> PutObjectAsync(PutObjectRequest request, CancellationToken token = default)
-    {
-        if (request.Content != null)
-        {
-            foreach (IRequestWrapper wrapper in _requestWrappers)
-            {
-                if (wrapper.IsSupported(request))
-                    request.Content = wrapper.Wrap(request.Content, request);
-            }
-        }
-
-        return handler.SendRequestAsync<PutObjectRequest, PutObjectResponse>(request, token);
-    }
+    public Task<PutObjectResponse> PutObjectAsync(PutObjectRequest request, CancellationToken token = default) => handler.SendRequestAsync<PutObjectRequest, PutObjectResponse>(request, token);
 
     [SuppressMessage("Usage", "IDISP011", Justification = "The response is disposed only on the failure path, which always rethrows; successful responses remain owned by the caller.")]
     public async Task<GetObjectResponse> GetObjectAsync(GetObjectRequest request, CancellationToken token = default)

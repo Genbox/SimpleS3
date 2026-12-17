@@ -15,7 +15,7 @@ public class ResponseWrapperTests
     {
         await using MemoryStream stream = new MemoryStream([1]);
         using GetObjectResponse response = new GetObjectResponse { IsSuccess = true, Content = new ContentStream(stream, 1) };
-        ObjectOperations operations = new ObjectOperations(new ResponseHandler(response), [], [new RejectingWrapper(false)]);
+        ObjectOperations operations = new ObjectOperations(new ResponseHandler(response), [new RejectingWrapper(false)]);
 
         using GetObjectResponse result = await operations.GetObjectAsync(new GetObjectRequest("bucket", "key"), TestContext.Current.CancellationToken);
 
@@ -34,7 +34,7 @@ public class ResponseWrapperTests
         using GetObjectResponse response = new GetObjectResponse { IsSuccess = true, Content = new ContentStream(stream, 1) };
         using OwningWrapper first = new OwningWrapper();
         IResponseWrapper[] wrappers = wrapFirst ? [first, new RejectingWrapper(true)] : [new RejectingWrapper(true)];
-        ObjectOperations operations = new ObjectOperations(new ResponseHandler(response), [], wrappers);
+        ObjectOperations operations = new ObjectOperations(new ResponseHandler(response), wrappers);
 
         InvalidOperationException error = await Assert.ThrowsAsync<InvalidOperationException>(() => operations.GetObjectAsync(new GetObjectRequest("bucket", "key"), TestContext.Current.CancellationToken));
 
