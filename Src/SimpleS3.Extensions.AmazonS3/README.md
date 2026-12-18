@@ -1,6 +1,6 @@
 # SimpleS3.Extensions.AmazonS3
 
-This extension adds support for [Amazon's S3 serivce](https://aws.amazon.com/s3/).
+This extension adds support for [Amazon's S3 service](https://aws.amazon.com/s3/).
 
 To use it, add a reference to [Genbox.SimpleS3.Extensions.AmazonS3](https://www.nuget.org/packages/Genbox.SimpleS3.Extensions.AmazonS3)
 
