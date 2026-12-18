@@ -26,9 +26,7 @@ public static class ObjectClientExtensions
     /// <param name="token">A cancellation token to cancel the request</param>
     public static async Task<DeleteObjectResponse> DeleteObjectAsync(this IObjectClient client, string bucketName, string objectKey, string? versionId = null, MfaAuthenticationBuilder? mfa = null, CancellationToken token = default)
     {
-        if (client == null)
-            throw new ArgumentNullException(nameof(client));
-
+        Validator.RequireNotNull(client);
         Validator.RequireNotNull(bucketName);
         Validator.RequireNotNull(objectKey);
 
@@ -51,9 +49,7 @@ public static class ObjectClientExtensions
     /// <param name="token">A cancellation token to cancel the request</param>
     public static Task<DeleteObjectsResponse> DeleteObjectsAsync(this IObjectClient client, string bucketName, IEnumerable<string> objectKeys, Action<DeleteObjectsRequest>? config = null, CancellationToken token = default)
     {
-        if (client == null)
-            throw new ArgumentNullException(nameof(client));
-
+        Validator.RequireNotNull(client);
         Validator.RequireNotNull(bucketName);
 
         return client.DeleteObjectsAsync(bucketName, objectKeys.Select(x => new S3DeleteInfo(x)), config, token);
