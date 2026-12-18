@@ -1,0 +1,39 @@
+using Genbox.SimpleS3.ProviderTests.Code;
+using Genbox.SimpleS3.Core.Abstracts;
+using Genbox.SimpleS3.Core.Network.Responses.Buckets;
+using Genbox.SimpleS3.Utility.Shared;
+
+namespace Genbox.SimpleS3.ProviderTests.Buckets;
+
+public class BucketVersioningTests : TestBase
+{
+    [Theory]
+    [MultipleProviders(S3Provider.AmazonS3 | S3Provider.GoogleCloudStorage)] //BackBlaze does not support suspending versioning
+    public async Task PutBucketVersioningRoundTrip(S3Provider provider, string _, ISimpleClient client) => await CreateTempBucketAsync(provider, client, async tempBucket =>
+    {
+        //Check if versioning is enabled (it shouldn't be)
+        GetBucketVersioningResponse getResp = await client.GetBucketVersioningAsync(tempBucket, token: TestContext.Current.CancellationToken);
+        Assert.Equal(200, getResp.StatusCode);
+        Assert.False(getResp.MfaDelete);
+
+        Assert.False(getResp.Status);
+
+        //Enable versioning
+        PutBucketVersioningResponse putResp = await client.PutBucketVersioningAsync(tempBucket, true, token: TestContext.Current.CancellationToken);
+        Assert.Equal(200, putResp.StatusCode);
+
+        //Check if versioning is enabled (it should be)
+        GetBucketVersioningResponse getResp2 = await client.GetBucketVersioningAsync(tempBucket, token: TestContext.Current.CancellationToken);
+        Assert.Equal(200, getResp2.StatusCode);
+        Assert.True(getResp2.Status);
+
+        //Disable versioning
+        PutBucketVersioningResponse putResp2 = await client.PutBucketVersioningAsync(tempBucket, false, token: TestContext.Current.CancellationToken);
+        Assert.Equal(200, putResp2.StatusCode);
+
+        //Check if versioning is enabled (it shouldn't be)
+        GetBucketVersioningResponse getResp3 = await client.GetBucketVersioningAsync(tempBucket, token: TestContext.Current.CancellationToken);
+        Assert.Equal(200, getResp3.StatusCode);
+        Assert.False(getResp3.Status);
+    });
+}

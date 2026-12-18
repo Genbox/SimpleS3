@@ -12,7 +12,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <InternalsVisibleTo Include="$(AssemblyNamePrefix)ProviderTests" />
+    <InternalsVisibleTo Include="$(AssemblyNamePrefix)SimpleS3.ProviderTests" />
     <InternalsVisibleTo Include="$(AssemblyNamePrefix)SimpleS3.AmazonS3" />
     <InternalsVisibleTo Include="$(AssemblyNamePrefix)SimpleS3.BackBlazeB2" />
     <InternalsVisibleTo Include="$(AssemblyNamePrefix)SimpleS3.Core" />

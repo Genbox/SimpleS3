@@ -99,7 +99,7 @@
         <File Path="Scripts/Common.ps1"/>
         <File Path="Scripts/Publish.ps1"/>
     </Folder>
-    <Project Path="Src/ProviderTests/ProviderTests.csproj"/>
+    <Project Path="Src/SimpleS3.ProviderTests/SimpleS3.ProviderTests.csproj"/>
     <Project Path="Src/SimpleS3.Core.Abstracts/SimpleS3.Core.Abstracts.csproj"/>
     <Project Path="Src/SimpleS3.Core.Benchmarks/SimpleS3.Core.Benchmarks.csproj"/>
     <Project Path="Src/SimpleS3.Core.Common.Tests/SimpleS3.Core.Common.Tests.csproj"/>
