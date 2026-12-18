@@ -10,9 +10,9 @@ namespace Genbox.SimpleS3.Core.Benchmarks.Benchmarks;
 [MemoryDiagnoser]
 public class EndpointBuilderBenchmarks
 {
-    private EndpointBuilder _builder;
-    private EndpointBuilder _builder2;
-    private IRequest _request;
+    private EndpointBuilder _builder = null!;
+    private EndpointBuilder _builder2 = null!;
+    private IRequest _request = null!;
 
     [GlobalSetup]
     public void Setup()

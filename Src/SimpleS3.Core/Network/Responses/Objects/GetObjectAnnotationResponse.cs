@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using Genbox.SimpleS3.Core.Abstracts.Response;
 using Genbox.SimpleS3.Core.Enums;
 using Genbox.SimpleS3.Core.Network.Responses.Interfaces;
@@ -20,6 +21,7 @@ public sealed class GetObjectAnnotationResponse : BaseResponse, IHasContent, IHa
     public ContentStream Content { get; internal set; } = ContentStream.Null;
 
     /// <summary>Provides the <c>Dispose</c> API.</summary>
+    [SuppressMessage("Usage", "IDISP007", Justification = "The response owns the content stream transferred to it by the network driver.")]
     public void Dispose() => Content.Dispose();
 
     /// <summary>Provides the <c>ETag</c> API.</summary>

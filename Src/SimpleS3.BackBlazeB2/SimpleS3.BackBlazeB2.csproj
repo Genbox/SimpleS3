@@ -1,9 +1,13 @@
-<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Genbox.Sdk.Library">
 
-  <Import Project="..\..\Imports\Library.props" />
+  <PropertyGroup>
+    <Description>Backblaze B2 client for SimpleS3, usable standalone or through dependency injection.</Description>
+    <PackageTags>s3;backblaze;backblaze-b2;simples3;object-storage</PackageTags>
+  </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\SimpleS3.Extensions.BackBlazeB2\SimpleS3.Extensions.BackBlazeB2.csproj" />
-    <ProjectReference Include="..\SimpleS3.ProviderBase\SimpleS3.ProviderBase.csproj" />
+    <ProjectReference Include="../SimpleS3.Extensions.BackBlazeB2/SimpleS3.Extensions.BackBlazeB2.csproj" />
+    <ProjectReference Include="../SimpleS3.ProviderBase/SimpleS3.ProviderBase.csproj" />
   </ItemGroup>
+
 </Project>

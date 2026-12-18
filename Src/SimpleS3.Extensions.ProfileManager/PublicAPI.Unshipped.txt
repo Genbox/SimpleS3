@@ -1,0 +1,82 @@
+#nullable enable
+Genbox.SimpleS3.Extensions.ProfileManager.Abstracts.IProfile
+Genbox.SimpleS3.Extensions.ProfileManager.Abstracts.IProfile.AccessKey.get -> byte[]!
+Genbox.SimpleS3.Extensions.ProfileManager.Abstracts.IProfile.AccessKey.set -> void
+Genbox.SimpleS3.Extensions.ProfileManager.Abstracts.IProfile.CreatedOn.get -> System.DateTimeOffset
+Genbox.SimpleS3.Extensions.ProfileManager.Abstracts.IProfile.CreatedOn.set -> void
+Genbox.SimpleS3.Extensions.ProfileManager.Abstracts.IProfile.GetTag(string! key) -> string?
+Genbox.SimpleS3.Extensions.ProfileManager.Abstracts.IProfile.KeyId.get -> string!
+Genbox.SimpleS3.Extensions.ProfileManager.Abstracts.IProfile.KeyId.set -> void
+Genbox.SimpleS3.Extensions.ProfileManager.Abstracts.IProfile.Name.get -> string!
+Genbox.SimpleS3.Extensions.ProfileManager.Abstracts.IProfile.Name.set -> void
+Genbox.SimpleS3.Extensions.ProfileManager.Abstracts.IProfile.ProfileVersion.get -> int
+Genbox.SimpleS3.Extensions.ProfileManager.Abstracts.IProfile.ProfileVersion.set -> void
+Genbox.SimpleS3.Extensions.ProfileManager.Abstracts.IProfile.RegionCode.get -> string!
+Genbox.SimpleS3.Extensions.ProfileManager.Abstracts.IProfile.RegionCode.set -> void
+Genbox.SimpleS3.Extensions.ProfileManager.Abstracts.IProfile.Tags.get -> System.Collections.Generic.IDictionary<string!, string!>?
+Genbox.SimpleS3.Extensions.ProfileManager.Abstracts.IProfile.Tags.set -> void
+Genbox.SimpleS3.Extensions.ProfileManager.Abstracts.IProfileManager
+Genbox.SimpleS3.Extensions.ProfileManager.Abstracts.IProfileManager.CreateProfile(string! name, string! keyId, byte[]! accessKey, string! region, out string? location, bool persist = true) -> Genbox.SimpleS3.Extensions.ProfileManager.Abstracts.IProfile!
+Genbox.SimpleS3.Extensions.ProfileManager.Abstracts.IProfileManager.GetProfile(string! name) -> Genbox.SimpleS3.Extensions.ProfileManager.Abstracts.IProfile?
+Genbox.SimpleS3.Extensions.ProfileManager.Abstracts.IProfileManager.List() -> System.Collections.Generic.IEnumerable<Genbox.SimpleS3.Extensions.ProfileManager.Abstracts.IProfile!>!
+Genbox.SimpleS3.Extensions.ProfileManager.Abstracts.IProfileManager.SaveProfile(Genbox.SimpleS3.Extensions.ProfileManager.Abstracts.IProfile! profile) -> string!
+Genbox.SimpleS3.Extensions.ProfileManager.Abstracts.IProfileManagerBuilder
+Genbox.SimpleS3.Extensions.ProfileManager.Abstracts.IProfileManagerBuilder.Services.get -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+Genbox.SimpleS3.Extensions.ProfileManager.Abstracts.IProfileSerializer
+Genbox.SimpleS3.Extensions.ProfileManager.Abstracts.IProfileSerializer.Deserialize<T>(byte[]! data) -> T
+Genbox.SimpleS3.Extensions.ProfileManager.Abstracts.IProfileSerializer.Serialize<T>(T profile) -> byte[]!
+Genbox.SimpleS3.Extensions.ProfileManager.Abstracts.IProfileSetup
+Genbox.SimpleS3.Extensions.ProfileManager.Abstracts.IProfileSetup.SetupProfile(string! profileName, bool persist = true) -> Genbox.SimpleS3.Extensions.ProfileManager.Abstracts.IProfile!
+Genbox.SimpleS3.Extensions.ProfileManager.Abstracts.IStorage
+Genbox.SimpleS3.Extensions.ProfileManager.Abstracts.IStorage.Get(string! name) -> byte[]?
+Genbox.SimpleS3.Extensions.ProfileManager.Abstracts.IStorage.List() -> System.Collections.Generic.IEnumerable<string!>!
+Genbox.SimpleS3.Extensions.ProfileManager.Abstracts.IStorage.Put(string! name, byte[]! data, bool forceOverwrite = false) -> string!
+Genbox.SimpleS3.Extensions.ProfileManager.DiskStorageOptions
+Genbox.SimpleS3.Extensions.ProfileManager.DiskStorageOptions.DiskStorageOptions() -> void
+Genbox.SimpleS3.Extensions.ProfileManager.DiskStorageOptions.OverwriteExisting.get -> bool
+Genbox.SimpleS3.Extensions.ProfileManager.DiskStorageOptions.OverwriteExisting.set -> void
+Genbox.SimpleS3.Extensions.ProfileManager.DiskStorageOptions.ProfileLocation.get -> string!
+Genbox.SimpleS3.Extensions.ProfileManager.DiskStorageOptions.ProfileLocation.set -> void
+Genbox.SimpleS3.Extensions.ProfileManager.Extensions.ConfigExtensions
+Genbox.SimpleS3.Extensions.ProfileManager.Extensions.CoreBuilderExtensions
+Genbox.SimpleS3.Extensions.ProfileManager.Extensions.ProfileAccessKey
+Genbox.SimpleS3.Extensions.ProfileManager.Extensions.ProfileAccessKey.KeyId.get -> string!
+Genbox.SimpleS3.Extensions.ProfileManager.Extensions.ProfileAccessKey.ProfileAccessKey(Genbox.SimpleS3.Extensions.ProfileManager.Abstracts.IProfile! profile) -> void
+Genbox.SimpleS3.Extensions.ProfileManager.Extensions.ProfileAccessKey.SecretKey.get -> byte[]!
+Genbox.SimpleS3.Extensions.ProfileManager.Extensions.ProfileManagerBuilderExtensions
+Genbox.SimpleS3.Extensions.ProfileManager.Extensions.ProfileManagerExtensions
+Genbox.SimpleS3.Extensions.ProfileManager.Extensions.ProfileSetupExtensions
+Genbox.SimpleS3.Extensions.ProfileManager.ProfileManager
+Genbox.SimpleS3.Extensions.ProfileManager.ProfileManager.CreateProfile(string! name, string! keyId, byte[]! accessKey, string! region, out string? location, bool persist = true) -> Genbox.SimpleS3.Extensions.ProfileManager.Abstracts.IProfile!
+Genbox.SimpleS3.Extensions.ProfileManager.ProfileManager.GetProfile(string! name) -> Genbox.SimpleS3.Extensions.ProfileManager.Abstracts.IProfile?
+Genbox.SimpleS3.Extensions.ProfileManager.ProfileManager.List() -> System.Collections.Generic.IEnumerable<Genbox.SimpleS3.Extensions.ProfileManager.Abstracts.IProfile!>!
+Genbox.SimpleS3.Extensions.ProfileManager.ProfileManager.ProfileManager(Genbox.SimpleS3.Core.Abstracts.Provider.IInputValidator! validator, Genbox.SimpleS3.Extensions.ProfileManager.Abstracts.IProfileSerializer! serializer, Genbox.SimpleS3.Extensions.ProfileManager.Abstracts.IStorage! storage, Microsoft.Extensions.Options.IOptions<Genbox.SimpleS3.Extensions.ProfileManager.ProfileManagerOptions!>! options, Genbox.SimpleS3.Core.Abstracts.Authentication.IAccessKeyProtector? protector = null) -> void
+Genbox.SimpleS3.Extensions.ProfileManager.ProfileManager.SaveProfile(Genbox.SimpleS3.Extensions.ProfileManager.Abstracts.IProfile! profile) -> string!
+Genbox.SimpleS3.Extensions.ProfileManager.ProfileManagerOptions
+Genbox.SimpleS3.Extensions.ProfileManager.ProfileManagerOptions.ClearInputKey.get -> bool
+Genbox.SimpleS3.Extensions.ProfileManager.ProfileManagerOptions.ClearInputKey.set -> void
+Genbox.SimpleS3.Extensions.ProfileManager.ProfileManagerOptions.ProfileManagerOptions() -> void
+Genbox.SimpleS3.Extensions.ProfileManager.Serializers.DefaultProfileSerializer
+Genbox.SimpleS3.Extensions.ProfileManager.Serializers.DefaultProfileSerializer.DefaultProfileSerializer() -> void
+Genbox.SimpleS3.Extensions.ProfileManager.Serializers.DefaultProfileSerializer.Deserialize<T>(byte[]! data) -> T
+Genbox.SimpleS3.Extensions.ProfileManager.Serializers.DefaultProfileSerializer.Serialize<T>(T profile) -> byte[]!
+Genbox.SimpleS3.Extensions.ProfileManager.Setup.ConsoleProfileSetup
+Genbox.SimpleS3.Extensions.ProfileManager.Setup.ConsoleProfileSetup.ConsoleProfileSetup(Genbox.SimpleS3.Extensions.ProfileManager.Abstracts.IProfileManager! profileManager, Genbox.SimpleS3.Core.Abstracts.Provider.IInputValidator! inputValidator, Genbox.SimpleS3.Core.Abstracts.Region.IRegionConverter! regionConverter, Genbox.SimpleS3.Core.Abstracts.Region.IRegionData! regionData) -> void
+Genbox.SimpleS3.Extensions.ProfileManager.Setup.ConsoleProfileSetup.SetupProfile(string! profileName, bool persist = true) -> Genbox.SimpleS3.Extensions.ProfileManager.Abstracts.IProfile!
+Genbox.SimpleS3.Extensions.ProfileManager.Storage.DiskStorage
+Genbox.SimpleS3.Extensions.ProfileManager.Storage.DiskStorage.DiskStorage(Microsoft.Extensions.Options.IOptions<Genbox.SimpleS3.Extensions.ProfileManager.DiskStorageOptions!>! options) -> void
+Genbox.SimpleS3.Extensions.ProfileManager.Storage.DiskStorage.Get(string! name) -> byte[]?
+Genbox.SimpleS3.Extensions.ProfileManager.Storage.DiskStorage.List() -> System.Collections.Generic.IEnumerable<string!>!
+Genbox.SimpleS3.Extensions.ProfileManager.Storage.DiskStorage.Put(string! name, byte[]! data, bool forceOverwrite = false) -> string!
+const Genbox.SimpleS3.Extensions.ProfileManager.ProfileManager.DefaultProfile = "DefaultProfile" -> string!
+static Genbox.SimpleS3.Extensions.ProfileManager.DiskStorageOptions.DefaultLocation.get -> string!
+static Genbox.SimpleS3.Extensions.ProfileManager.Extensions.ConfigExtensions.UseDefaultProfile(this Genbox.SimpleS3.Core.Abstracts.SimpleS3Config! config, Genbox.SimpleS3.Extensions.ProfileManager.Abstracts.IProfileManager! profileManager) -> void
+static Genbox.SimpleS3.Extensions.ProfileManager.Extensions.ConfigExtensions.UseProfile(this Genbox.SimpleS3.Core.Abstracts.SimpleS3Config! config, Genbox.SimpleS3.Extensions.ProfileManager.Abstracts.IProfile! profile) -> void
+static Genbox.SimpleS3.Extensions.ProfileManager.Extensions.ConfigExtensions.UseProfile(this Genbox.SimpleS3.Core.Abstracts.SimpleS3Config! config, Genbox.SimpleS3.Extensions.ProfileManager.Abstracts.IProfileManager! profileManager, string! profileName) -> void
+static Genbox.SimpleS3.Extensions.ProfileManager.Extensions.CoreBuilderExtensions.UseProfileManager(this Genbox.SimpleS3.Core.Abstracts.ICoreBuilder! builder, System.Action<Genbox.SimpleS3.Extensions.ProfileManager.DiskStorageOptions!>? config = null) -> Genbox.SimpleS3.Extensions.ProfileManager.Abstracts.IProfileManagerBuilder!
+static Genbox.SimpleS3.Extensions.ProfileManager.Extensions.ProfileManagerBuilderExtensions.BindConfigToDefaultProfile(this Genbox.SimpleS3.Extensions.ProfileManager.Abstracts.IProfileManagerBuilder! builder) -> Genbox.SimpleS3.Extensions.ProfileManager.Abstracts.IProfileManagerBuilder!
+static Genbox.SimpleS3.Extensions.ProfileManager.Extensions.ProfileManagerBuilderExtensions.BindConfigToProfile(this Genbox.SimpleS3.Extensions.ProfileManager.Abstracts.IProfileManagerBuilder! builder, string! profileName) -> Genbox.SimpleS3.Extensions.ProfileManager.Abstracts.IProfileManagerBuilder!
+static Genbox.SimpleS3.Extensions.ProfileManager.Extensions.ProfileManagerBuilderExtensions.UseConsoleSetup(this Genbox.SimpleS3.Extensions.ProfileManager.Abstracts.IProfileManagerBuilder! builder) -> Genbox.SimpleS3.Extensions.ProfileManager.Abstracts.IProfileManagerBuilder!
+static Genbox.SimpleS3.Extensions.ProfileManager.Extensions.ProfileManagerBuilderExtensions.UseDataProtection(this Genbox.SimpleS3.Extensions.ProfileManager.Abstracts.IProfileManagerBuilder! builder) -> Microsoft.AspNetCore.DataProtection.IDataProtectionBuilder!
+static Genbox.SimpleS3.Extensions.ProfileManager.Extensions.ProfileManagerExtensions.GetDefaultProfile(this Genbox.SimpleS3.Extensions.ProfileManager.Abstracts.IProfileManager! profileManager) -> Genbox.SimpleS3.Extensions.ProfileManager.Abstracts.IProfile?
+static Genbox.SimpleS3.Extensions.ProfileManager.Extensions.ProfileSetupExtensions.SetupDefaultProfile(this Genbox.SimpleS3.Extensions.ProfileManager.Abstracts.IProfileSetup! setup, bool persist = true) -> Genbox.SimpleS3.Extensions.ProfileManager.Abstracts.IProfile!

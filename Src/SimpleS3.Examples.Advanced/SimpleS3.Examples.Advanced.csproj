@@ -1,14 +1,14 @@
-<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Genbox.Sdk.Example">
 
-  <Import Project="..\..\Imports\Examples.props" />
-
+  <!--Snippets for the documentation. There is no entry point, and SimpleS3.Examples is not a base project.-->
   <PropertyGroup>
     <OutputType>Library</OutputType>
+    <IncludeBaseProject>false</IncludeBaseProject>
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\SimpleS3.Extensions.ProfileManager\SimpleS3.Extensions.ProfileManager.csproj" />
-    <ProjectReference Include="..\SimpleS3.AmazonS3\SimpleS3.AmazonS3.csproj" />
+    <ProjectReference Include="../SimpleS3.AmazonS3/SimpleS3.AmazonS3.csproj" />
+    <ProjectReference Include="../SimpleS3.Extensions.ProfileManager/SimpleS3.Extensions.ProfileManager.csproj" />
   </ItemGroup>
 
 </Project>

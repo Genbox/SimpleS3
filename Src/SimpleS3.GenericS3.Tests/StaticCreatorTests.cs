@@ -1,4 +1,3 @@
-using System.Diagnostics.CodeAnalysis;
 using Genbox.SimpleS3.Core.Common.Authentication;
 using Genbox.SimpleS3.Core.TestBase;
 using Genbox.SimpleS3.Core.TestBase.Code;
@@ -9,7 +8,6 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace Genbox.SimpleS3.GenericS3.Tests;
 
-[SuppressMessage("Maintainability", "CA1515", Justification = "xUnit requires public classes to discover inherited tests.")]
 public class StaticCreatorTests : ProviderClientTestBase<GenericS3Client>
 {
     protected override string ExpectedObjectUrl => "https://myendpoint.com/GetObjectAsync";

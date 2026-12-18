@@ -12,16 +12,16 @@ public class XmlReaderBenchmarks
 {
     private readonly byte[] _data = Encoding.UTF8.GetBytes("<?xml version=\"1.0\" encoding=\"UTF-8\"?>"
                                                            + "<XmlTestObject>"
-                                                           + "	<Person>"
-                                                           + "		<Name>Santa Claus</Name>"
-                                                           + "		<Age>800</Age>"
-                                                           + "		<IsMissing>true</IsMissing>"
-                                                           + "	</Person>"
-                                                           + "	<Person>"
-                                                           + "		<Name>Donald Trump</Name>"
-                                                           + "		<Age>7</Age>"
-                                                           + "		<IsMissing>false</IsMissing>"
-                                                           + "	</Person>"
+                                                           + "\t<Person>"
+                                                           + "\t\t<Name>Santa Claus</Name>"
+                                                           + "\t\t<Age>800</Age>"
+                                                           + "\t\t<IsMissing>true</IsMissing>"
+                                                           + "\t</Person>"
+                                                           + "\t<Person>"
+                                                           + "\t\t<Name>Donald Trump</Name>"
+                                                           + "\t\t<Age>7</Age>"
+                                                           + "\t\t<IsMissing>false</IsMissing>"
+                                                           + "\t</Person>"
                                                            + "</XmlTestObject>");
 
     [Benchmark]
@@ -80,7 +80,7 @@ public class XmlReaderBenchmarks
     [UsedImplicitly(ImplicitUseTargetFlags.WithMembers)]
     public class Person
     {
-        public string Name { get; set; }
+        public string Name { get; set; } = null!;
         public int Age { get; set; }
         public bool IsMissing { get; set; }
     }
@@ -90,6 +90,6 @@ public class XmlReaderBenchmarks
     public class XmlTestObject
     {
         [XmlElement("Person")]
-        public IList<Person> People { get; set; }
+        public IList<Person> People { get; set; } = null!;
     }
 }

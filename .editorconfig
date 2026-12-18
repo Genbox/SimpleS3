@@ -5,39 +5,103 @@ charset = utf-8
 end_of_line = lf
 indent_style = space
 indent_size = 4
-tab_width = 4
-max_line_length = 2000
+max_line_length = 2081
 trim_trailing_whitespace = true
 insert_final_newline = false
+resharper_enforce_line_ending_style = true
 
-[*.cs]
-dotnet_diagnostic.CS1591.severity = error
+# ReSharper inspections for correctness and API usage
+resharper_conditional_access_qualifier_is_non_nullable_according_to_api_contract_highlighting = error
+resharper_method_supports_cancellation_highlighting = error
+resharper_optional_parameter_ref_out_highlighting = none
+resharper_parameter_only_used_for_precondition_check_local_highlighting = none
+resharper_possible_unintended_reference_comparison_highlighting = error
+resharper_redundant_suppress_nullable_warning_expression_highlighting = error
+resharper_required_base_types_is_not_inherited_highlighting = error
+resharper_type_parameter_can_be_variant_highlighting = error
+resharper_unassigned_field_compiler_highlighting = error
+resharper_unassigned_readonly_field_compiler_highlighting = error
+resharper_unused_variable_compiler_highlighting = error
+resharper_use_await_using_highlighting = error
+resharper_use_nameof_expression_highlighting = warning
+resharper_variable_hides_outer_variable_highlighting = error
+resharper_void_method_with_must_use_return_value_attribute_highlighting = error
+
+# ReSharper inspections for collections and iteration
+resharper_can_simplify_dictionary_lookup_with_try_add_highlighting = error
+resharper_for_can_be_converted_to_foreach_highlighting = none
+resharper_foreach_can_be_partly_converted_to_query_using_another_get_enumerator_highlighting = none
+resharper_loop_can_be_converted_to_query_highlighting = none
+resharper_possible_multiple_enumeration_highlighting = error
+resharper_possible_unintended_linear_search_in_set_highlighting = error
+
+# ReSharper inspections for style and simplification
+resharper_convert_if_statement_to_null_coalescing_expression_highlighting = none
+resharper_inconsistent_naming_highlighting = none
+resharper_invert_if_highlighting = none
+resharper_join_null_check_with_usage_highlighting = none
+resharper_member_can_be_made_static_global_highlighting = none
+resharper_merge_into_pattern_highlighting = none
+resharper_move_local_function_after_jump_statement_highlighting = none
+resharper_pure_attribute_on_void_method_highlighting = error
+resharper_redundant_discard_designation_highlighting = error
+resharper_redundant_using_directive_highlighting = hint
+resharper_replace_with_primary_constructor_parameter_highlighting = none
+resharper_switch_expression_handles_some_known_enum_values_with_exception_in_default_highlighting = none
+resharper_switch_statement_missing_some_enum_cases_no_default_highlighting = none
+resharper_use_deconstruction_highlighting = suggestion
+resharper_use_deconstruction_on_parameter_highlighting = suggestion
+resharper_use_object_or_collection_initializer_highlighting = none
+resharper_use_pattern_matching_highlighting = error
+resharper_use_utf8_string_literal_highlighting = error
+
+# Keep separate records and scripts on separate lines when files are concatenated.
+[*.{txt,md,markdown,rst,adoc,csv,tsv,jsonl,ndjson,log,sh,bash,zsh,ps1,psm1,cmd,bat,js,mjs,cjs,jsx,ts,tsx,css,scss,less,sql}]
+insert_final_newline = true
+
+[*.{cmd,bat}]
+end_of_line = crlf
+
+# Trailing spaces can mark Markdown line breaks or form part of a field in a data file.
+[*.{md,markdown,csv,tsv}]
+trim_trailing_whitespace = false
 
 [**/{bin,obj}/**]
 generated_code = true
-dotnet_diagnostic.CS1591.severity = none
 
 [*.g.cs]
 generated_code = true
+# Generated members do not require XML documentation.
 dotnet_diagnostic.CS1591.severity = none
 
-# Two-space formats
-[*.{appxmanifest,axml,build,config,csproj,css,dbml,discomap,dtd,htm,html,js,json,jsonc,jsproj,lsproj,njsproj,nuspec,proj,props,resjson,resw,resx,StyleCop,targets,tasks,vbproj,xml,xsd,yaml,yml}]
+# BenchmarkDotNet writes [Params] properties through reflection.
+[**.Benchmarks/**.cs]
+resharper_unused_auto_property_accessor_global_highlighting = none
+
+# Web source and structured text
+[*.{css,scss,less,js,mjs,cjs,jsx,ts,tsx,json,jsonc,resjson,yaml,yml}]
 indent_size = 2
-tab_width = 2
+
+# XML and markup
+[*.{appxmanifest,axml,axaml,build,config,csproj,dbml,discomap,dtd,fsproj,htm,html,jsproj,lsproj,njsproj,nuspec,proj,props,resw,resx,slnx,StyleCop,svg,targets,tasks,vbproj,xaml,xml,xsd}]
+indent_size = 2
 ij_xml_space_inside_empty_tag = true
 ij_xml_keep_blank_lines = 1
+resharper_xml_space_before_self_closing = true
+resharper_xml_wrap_lines = false
+resharper_xml_wrap_tags_and_pi = false
 
-# Markdown preserves intentional trailing spaces
-[*.md]
-trim_trailing_whitespace = false
+[*.{html,htm,cshtml,aspx,ascx,asax,razor}]
+resharper_html_linebreak_before_elements = body, div, p, form
+resharper_html_max_blank_lines_between_tags = 1
+resharper_html_no_indent_inside_elements = html
+resharper_html_space_before_self_closing = true
 
-# Programming languages
-[*.{asax,ascx,aspx,axaml,cs,cshtml}]
-roslynator_enum_has_flag_style = method
+[*.cs]
 csharp_style_namespace_declarations = file_scoped:error
 
 # C# styles
+[*.{asax,ascx,aspx,cs,csx,cshtml,razor}]
 dotnet_sort_system_directives_first = true
 dotnet_separate_import_directive_groups = false
 dotnet_style_require_accessibility_modifiers = for_non_interface_members:suggestion
@@ -46,6 +110,7 @@ csharp_prefer_braces = when_multiline:suggestion
 csharp_new_line_before_members_in_object_initializers = false
 csharp_preferred_modifier_order = public, private, protected, internal, file, new, sealed, static, unsafe, override, extern, async, virtual, abstract, required, volatile, readonly, partial:suggestion
 csharp_preserve_single_line_blocks = true
+csharp_preserve_single_line_statements = false
 csharp_space_after_cast = false
 csharp_style_implicit_object_creation_when_type_is_apparent = false:suggestion
 csharp_style_expression_bodied_accessors = true:suggestion
@@ -53,76 +118,118 @@ csharp_style_expression_bodied_local_functions = true:suggestion
 csharp_style_expression_bodied_methods = true:suggestion
 csharp_style_expression_bodied_operators = true:suggestion
 csharp_style_expression_bodied_properties = true:suggestion
-csharp_style_prefer_collection_expression = when_types_loosely_match:suggestion
 csharp_style_var_for_built_in_types = false:suggestion
 csharp_style_var_elsewhere = false:suggestion
 csharp_style_var_when_type_is_apparent = false:suggestion
 
-# ReSharper-specific properties without standard equivalents
+# ReSharper code style
+resharper_csharp_apply_on_completion = true
+resharper_csharp_can_use_global_alias = false
+resharper_csharp_braces_redundant = true
+resharper_csharp_object_creation_when_type_evident = explicitly_typed
+resharper_csharp_object_creation_when_type_not_evident = explicitly_typed
+resharper_instance_members_qualify_declared_in = this_class
+resharper_nested_ternary_style = compact
+resharper_parentheses_non_obvious_operations = multiplicative, additive, shift, bitwise_and, bitwise_exclusive_or, bitwise_inclusive_or
+
+# Alignment and indentation
+resharper_csharp_align_linq_query = true
 resharper_align_multiline_calls_chain = true
+resharper_csharp_align_multiline_extends_list = true
+resharper_csharp_align_multiline_for_stmt = true
+resharper_csharp_align_multiline_parameter = true
+resharper_csharp_align_multiple_declaration = true
+resharper_align_multiline_type_parameter_constraints = true
+resharper_align_multiline_type_parameter_list = true
+resharper_csharp_align_tuple_components = true
 resharper_arguments_skip_single = true
+resharper_csharp_indent_nested_foreach_stmt = true
+resharper_indent_preprocessor_other = do_not_change
+
+# Blank lines
 resharper_blank_lines_after_block_statements = 1
+resharper_csharp_blank_lines_after_control_transfer_statements = 1
+resharper_csharp_blank_lines_after_multiline_statements = 1
 resharper_blank_lines_after_start_comment = 0
+resharper_csharp_blank_lines_before_single_line_comment = 1
 resharper_blank_lines_before_block_statements = 1
 resharper_blank_lines_around_auto_property = 1
 resharper_blank_lines_around_property = 1
 resharper_blank_lines_around_single_line_type = 0
 resharper_csharp_blank_lines_around_field = 0
 resharper_csharp_blank_lines_around_invocable = 1
-resharper_csharp_empty_block_style = together_same_line
 resharper_csharp_keep_blank_lines_in_code = 1
 resharper_csharp_keep_blank_lines_in_declarations = 1
+resharper_remove_blank_lines_near_braces_in_code = true
+resharper_remove_blank_lines_near_braces_in_declarations = true
+
+# Preserve existing layouts
 resharper_csharp_keep_existing_declaration_parens_arrangement = false
-resharper_csharp_keep_existing_invocation_parens_arrangement = false
+resharper_csharp_keep_existing_embedded_arrangement = false
+resharper_csharp_keep_existing_declaration_block_arrangement = true
+resharper_csharp_keep_existing_expr_member_arrangement = false
+resharper_csharp_keep_user_linebreaks = true
+resharper_csharp_keep_existing_initializer_arrangement = true
+resharper_csharp_keep_existing_invocation_parens_arrangement = true
 resharper_csharp_keep_existing_primary_constructor_declaration_parens_arrangement = false
-resharper_csharp_max_formal_parameters_on_line = 1000
+resharper_keep_existing_attribute_arrangement = true
+resharper_keep_existing_enum_arrangement = false
+
+# Line wrapping
+# ReSharper does not apply max_line_length to C#, so it needs its own key.
 resharper_csharp_max_line_length = 2081
+resharper_csharp_max_formal_parameters_on_line = 1000
 resharper_csharp_max_primary_constructor_parameters_on_line = 1000
-resharper_csharp_space_before_trailing_comment = true
 resharper_csharp_wrap_lines = false
 resharper_csharp_wrap_parameters_style = wrap_if_long
 resharper_csharp_wrap_primary_constructor_parameters_style = wrap_if_long
-resharper_indent_preprocessor_other = do_not_change
-resharper_instance_members_qualify_declared_in = this_class
-resharper_keep_existing_attribute_arrangement = true
-resharper_keep_existing_enum_arrangement = false
-resharper_nested_ternary_style = compact
-resharper_place_accessorholder_attribute_on_same_line = false
-resharper_place_accessor_attribute_on_same_line = true
-resharper_place_expr_accessor_on_single_line = true
-resharper_place_expr_method_on_single_line = true
-resharper_place_expr_property_on_single_line = true
-resharper_place_field_attribute_on_same_line = false
-resharper_place_simple_embedded_statement_on_same_line = false
-resharper_place_simple_initializer_on_single_line = true
-resharper_remove_blank_lines_near_braces_in_code = true
-resharper_remove_blank_lines_near_braces_in_declarations = true
-resharper_space_after_attributes = false
-resharper_space_between_attribute_sections = false
+resharper_csharp_wrap_object_and_collection_initializer_style = chop_if_long
+
+# Braces and single-line expressions
+resharper_csharp_empty_block_style = together_same_line
+resharper_csharp_place_expr_accessor_on_single_line = always
+resharper_csharp_place_expr_method_on_single_line = always
+resharper_csharp_place_expr_property_on_single_line = always
+resharper_csharp_place_simple_anonymousmethod_on_single_line = false
+resharper_csharp_place_simple_embedded_statement_on_same_line = never
+resharper_csharp_place_simple_initializer_on_single_line = true
+resharper_csharp_initializer_braces = next_line
 resharper_space_within_empty_braces = false
 resharper_space_within_single_line_array_initializer_braces = true
-resharper_wrap_object_and_collection_initializer_style = chop_always
+
+# Attributes and comments
+resharper_place_accessorholder_attribute_on_same_line = false
+resharper_place_accessor_attribute_on_same_line = true
+resharper_place_field_attribute_on_same_line = false
+resharper_space_after_attributes = false
+resharper_space_between_attribute_sections = false
+resharper_csharp_space_before_trailing_comment = true
+resharper_csharp_stick_comment = false
+
+# XML documentation
 resharper_xmldoc_indent_text = ZeroIndent
 resharper_xmldoc_max_line_length = 300
 resharper_xmldoc_attribute_indent = align_by_first_attribute
 resharper_xmldoc_keep_user_linebreaks = true
-resharper_parentheses_non_obvious_operations = multiplicative, additive, shift, bitwise_and, bitwise_exclusive_or, bitwise_inclusive_or
+resharper_xmldoc_wrap_lines = false
+resharper_xmldoc_wrap_tags_and_pi = false
 
-# Non-cryptographic randomness is intentional in tests and benchmarks
-# CA5394: Random is an insecure random number generator. Use cryptographically secure random number generators when randomness is required for security.
-# S2245: Use a cryptographically strong random number generator.
-[**/*Test*/**.cs]
-dotnet_diagnostic.CA5394.severity = none
-dotnet_diagnostic.S2245.severity = none
-
-[**/*Benchmark*/**.cs]
-dotnet_diagnostic.CA5394.severity = none
-dotnet_diagnostic.S2245.severity = none
-
-# Verify settings
+# Verify snapshots. Verify's convention check reads these sections by position: the first must list
+# every text snapshot extension, and the second sets the indentation of JSON and XML snapshots.
 [*.{received,verified}.{json,txt,xml}]
 charset = utf-8-bom
+end_of_line = lf
 indent_size = unset
 indent_style = unset
+insert_final_newline = false
 tab_width = unset
+trim_trailing_whitespace = false
+
+[*.{received,verified}.{json,xml}]
+indent_size = 2
+indent_style = space
+
+# Keep the exact whitespace written by Verify, even for text formats that normally add a newline.
+[*.{received,verified}.*]
+insert_final_newline = false
 trim_trailing_whitespace = false

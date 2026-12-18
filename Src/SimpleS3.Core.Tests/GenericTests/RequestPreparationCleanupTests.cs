@@ -85,7 +85,7 @@ public class RequestPreparationCleanupTests
         using var transformed = new TrackingStream();
         using var outer = new TrackingStream();
         var request = new PutObjectRequest("bucket", "key", original);
-        DefaultRequestHandler handler = CreateHandler(new MarshalFactory([], []), new TestValidator(), [new ReplacementWrapper(outer)], [new ReplacementWrapper(transformed)]);
+        DefaultRequestHandler handler = CreateHandler(new MarshalFactory([], []), new TestValidator(), [new ReplacementWrapper(outer)], new ReplacementWrapper(transformed));
 
         Assert.Throws<InvalidOperationException>(() => { _ = handler.SendRequestAsync<PutObjectRequest, PutObjectResponse>(request, TestContext.Current.CancellationToken); });
 

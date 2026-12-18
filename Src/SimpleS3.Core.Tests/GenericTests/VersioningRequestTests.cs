@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Security.Cryptography;
 using System.Xml.Linq;
 using Genbox.SimpleS3.Core.Abstracts;
@@ -14,6 +15,7 @@ public class VersioningRequestTests
     [InlineData(null)]
     [InlineData(true)]
     [InlineData(false)]
+    [SuppressMessage("Security", "CA5351", Justification = "S3 requires a Content-MD5 header on this request; the test recomputes it.")]
     public void VersioningForcesDigestOfExactConfigurationBody(bool? mfaDelete)
     {
         PutBucketVersioningRequest request = new PutBucketVersioningRequest("bucket", true) { MfaDelete = mfaDelete };

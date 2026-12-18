@@ -1,14 +1,17 @@
-<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Genbox.Sdk.Library">
 
-  <Import Project="..\..\Imports\Library.props" />
+  <PropertyGroup>
+    <Description>Polly retry and timeout policies for the SimpleS3 IHttpClientFactory driver.</Description>
+    <PackageTags>s3;simples3;polly;retry;httpclientfactory</PackageTags>
+  </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Polly" />
-    <PackageReference Include="Microsoft.Extensions.Http" />
+    <PackageReference Include="Microsoft.Extensions.Http" Version="10.0.16" />
+    <PackageReference Include="Polly" Version="8.9.1" />
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\SimpleS3.Core.Common\SimpleS3.Core.Common.csproj" />
+    <ProjectReference Include="../SimpleS3.Core.Common/SimpleS3.Core.Common.csproj" />
   </ItemGroup>
 
 </Project>

@@ -1,0 +1,23 @@
+#nullable enable
+Genbox.SimpleS3.Extensions.HttpClientFactory.Polly.Extensions.HttpClientBuilderExtensions
+Genbox.SimpleS3.Extensions.HttpClientFactory.Polly.PollyConfig
+Genbox.SimpleS3.Extensions.HttpClientFactory.Polly.PollyConfig.MaxMemoryBufferSize.get -> int
+Genbox.SimpleS3.Extensions.HttpClientFactory.Polly.PollyConfig.MaxMemoryBufferSize.set -> void
+Genbox.SimpleS3.Extensions.HttpClientFactory.Polly.PollyConfig.MaxRandomDelay.get -> System.TimeSpan
+Genbox.SimpleS3.Extensions.HttpClientFactory.Polly.PollyConfig.MaxRandomDelay.set -> void
+Genbox.SimpleS3.Extensions.HttpClientFactory.Polly.PollyConfig.PollyConfig() -> void
+Genbox.SimpleS3.Extensions.HttpClientFactory.Polly.PollyConfig.Retries.get -> int
+Genbox.SimpleS3.Extensions.HttpClientFactory.Polly.PollyConfig.Retries.set -> void
+Genbox.SimpleS3.Extensions.HttpClientFactory.Polly.PollyConfig.RetryMode.get -> Genbox.SimpleS3.Extensions.HttpClientFactory.Polly.RetryMode
+Genbox.SimpleS3.Extensions.HttpClientFactory.Polly.PollyConfig.RetryMode.set -> void
+Genbox.SimpleS3.Extensions.HttpClientFactory.Polly.PollyConfig.Timeout.get -> System.TimeSpan
+Genbox.SimpleS3.Extensions.HttpClientFactory.Polly.PollyConfig.Timeout.set -> void
+Genbox.SimpleS3.Extensions.HttpClientFactory.Polly.RetryMode
+Genbox.SimpleS3.Extensions.HttpClientFactory.Polly.RetryMode.ExponentialBackoff = 3 -> Genbox.SimpleS3.Extensions.HttpClientFactory.Polly.RetryMode
+Genbox.SimpleS3.Extensions.HttpClientFactory.Polly.RetryMode.ExponentialBackoffJitter = 4 -> Genbox.SimpleS3.Extensions.HttpClientFactory.Polly.RetryMode
+Genbox.SimpleS3.Extensions.HttpClientFactory.Polly.RetryMode.LinearDelay = 1 -> Genbox.SimpleS3.Extensions.HttpClientFactory.Polly.RetryMode
+Genbox.SimpleS3.Extensions.HttpClientFactory.Polly.RetryMode.LinearDelayJitter = 2 -> Genbox.SimpleS3.Extensions.HttpClientFactory.Polly.RetryMode
+Genbox.SimpleS3.Extensions.HttpClientFactory.Polly.RetryMode.NoDelay = 0 -> Genbox.SimpleS3.Extensions.HttpClientFactory.Polly.RetryMode
+static Genbox.SimpleS3.Extensions.HttpClientFactory.Polly.Extensions.HttpClientBuilderExtensions.UseRetryAndTimeout(this Microsoft.Extensions.DependencyInjection.IHttpClientBuilder! builder) -> Microsoft.Extensions.DependencyInjection.IHttpClientBuilder!
+static Genbox.SimpleS3.Extensions.HttpClientFactory.Polly.Extensions.HttpClientBuilderExtensions.UseRetryAndTimeout(this Microsoft.Extensions.DependencyInjection.IHttpClientBuilder! builder, System.Action<Genbox.SimpleS3.Extensions.HttpClientFactory.Polly.PollyConfig!>! configure) -> Microsoft.Extensions.DependencyInjection.IHttpClientBuilder!
+static Genbox.SimpleS3.Extensions.HttpClientFactory.Polly.Extensions.HttpClientBuilderExtensions.UseRetryAndTimeout(this Microsoft.Extensions.DependencyInjection.IHttpClientBuilder! builder, int retries, System.TimeSpan timeout) -> Microsoft.Extensions.DependencyInjection.IHttpClientBuilder!

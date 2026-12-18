@@ -9,6 +9,9 @@ namespace Genbox.SimpleS3.ProviderTests.Code;
 
 internal sealed class MultipleProvidersWithDataAttribute(S3Provider providers, params object[] otherData) : DataAttribute
 {
+    public S3Provider Providers { get; } = providers;
+    public object[] OtherData { get; } = otherData;
+
     public override ValueTask<IReadOnlyCollection<ITheoryDataRow>> GetData(MethodInfo testMethod, DisposalTracker disposalTracker)
     {
         TheoryData<S3Provider, string, ISimpleClient, object> data = new TheoryData<S3Provider, string, ISimpleClient, object>();
@@ -17,11 +20,11 @@ internal sealed class MultipleProvidersWithDataAttribute(S3Provider providers, p
         {
             string bucket = UtilityHelper.GetTestBucket(profile);
 
-            foreach (object o in otherData)
+            foreach (object o in OtherData)
             {
                 TheoryDataRow<S3Provider, string, ISimpleClient, object> row = new TheoryDataRow<S3Provider, string, ISimpleClient, object>(provider, bucket, client, o);
 
-                if (!providers.HasFlag(provider))
+                if (!Providers.HasFlag(provider))
                     row.Skip = "Not selected for this scenario";
 
                 data.Add(row);
@@ -31,9 +34,9 @@ internal sealed class MultipleProvidersWithDataAttribute(S3Provider providers, p
         // xUnit fails a theory without rows, so a provider without a profile gets skipped rows.
         foreach (S3Provider provider in ProviderSetup.Instance.MissingProviders)
         {
-            string reason = providers.HasFlag(provider) ? ProviderSetup.GetMissingProfileReason(provider) : "Not selected for this scenario";
+            string reason = Providers.HasFlag(provider) ? ProviderSetup.GetMissingProfileReason(provider) : "Not selected for this scenario";
 
-            foreach (object o in otherData)
+            foreach (object o in OtherData)
                 data.Add(new TheoryDataRow<S3Provider, string, ISimpleClient, object>(provider, string.Empty, null!, o) { Skip = reason });
         }
 

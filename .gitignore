@@ -2,6 +2,10 @@
 [Bb]in/
 [Oo]bj/
 [Ll]og/
+*.binlog
+TestResults/
+/artifacts/
+/Publish/
 
 # NuGet Packages
 *.nupkg
@@ -9,7 +13,9 @@
 
 # Others
 *.pfx
+*.p12
 *.publishsettings
+*.user
 
 # SQL Server files
 *.mdf
@@ -21,7 +27,7 @@
 
 # Rider cache folder
 .idea/
-*.sln.DotSettings.user
+*.DotSettings.user
 
 # Benchmark.Net artifact folder
 *BenchmarkDotNet.Artifacts/

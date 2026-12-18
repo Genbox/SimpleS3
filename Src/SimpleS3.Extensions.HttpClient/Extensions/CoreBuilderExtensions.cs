@@ -79,7 +79,9 @@ public static class CoreBuilderExtensions
                 action(provider, handler);
 
 #pragma warning disable IDISP001 // Disposed by HttpClientNetworkDriver.
+#pragma warning disable CA5399 // Keeps the platform default for revocation checks. Callers opt in through the handler actions.
             System.Net.Http.HttpClient client = new System.Net.Http.HttpClient(handler);
+#pragma warning restore CA5399
 #pragma warning restore IDISP001
 
             foreach (Action<IServiceProvider, System.Net.Http.HttpClient> action in actions.HttpClientActions)

@@ -1,0 +1,293 @@
+#nullable enable
+Genbox.SimpleS3.Core.Common.Authentication.AccessKey
+Genbox.SimpleS3.Core.Common.Authentication.AccessKey.AccessKey(string! keyId, byte[]! secretKey) -> void
+Genbox.SimpleS3.Core.Common.Authentication.AccessKeyBase
+Genbox.SimpleS3.Core.Common.Authentication.AccessKeyBase.AccessKeyBase(string! keyId, byte[]! secretKey) -> void
+Genbox.SimpleS3.Core.Common.Authentication.AccessKeyBase.KeyId.get -> string!
+Genbox.SimpleS3.Core.Common.Authentication.AccessKeyBase.SecretKey.get -> byte[]!
+Genbox.SimpleS3.Core.Common.Authentication.SessionAccessKey
+Genbox.SimpleS3.Core.Common.Authentication.SessionAccessKey.SessionAccessKey(string! keyId, byte[]! secretKey, string! sessionToken) -> void
+Genbox.SimpleS3.Core.Common.Authentication.SessionAccessKey.SessionToken.get -> string!
+Genbox.SimpleS3.Core.Common.Authentication.StringAccessKey
+Genbox.SimpleS3.Core.Common.Authentication.StringAccessKey.StringAccessKey(string! keyId, string! secretKey) -> void
+Genbox.SimpleS3.Core.Common.Authentication.StringSessionAccessKey
+Genbox.SimpleS3.Core.Common.Authentication.StringSessionAccessKey.SessionToken.get -> string!
+Genbox.SimpleS3.Core.Common.Authentication.StringSessionAccessKey.StringSessionAccessKey(string! keyId, string! secretKey, string! sessionToken) -> void
+Genbox.SimpleS3.Core.Common.Exceptions.S3Exception
+Genbox.SimpleS3.Core.Common.Exceptions.S3Exception.S3Exception(string? message = null, System.Exception? innException = null) -> void
+Genbox.SimpleS3.Core.Common.Exceptions.S3RequestException
+Genbox.SimpleS3.Core.Common.Exceptions.S3RequestException.Response.get -> Genbox.SimpleS3.Core.Abstracts.Response.IResponse!
+Genbox.SimpleS3.Core.Common.Exceptions.S3RequestException.S3RequestException(Genbox.SimpleS3.Core.Abstracts.Response.IResponse! response, string? message = null, System.Exception? innerException = null) -> void
+Genbox.SimpleS3.Core.Common.Extensions.RegionConverterExtensions
+Genbox.SimpleS3.Core.Common.Extensions.ServiceCollectionExtensions
+Genbox.SimpleS3.Core.Common.Extensions.StringExtensions
+Genbox.SimpleS3.Core.Common.Extensions.ValidatorExtensions
+Genbox.SimpleS3.Core.Common.Helpers.CharHelper
+Genbox.SimpleS3.Core.Common.Helpers.CryptoHelper
+Genbox.SimpleS3.Core.Common.Helpers.KeyHelper
+Genbox.SimpleS3.Core.Common.Helpers.ParallelHelper
+Genbox.SimpleS3.Core.Common.Helpers.PropertyHelper
+Genbox.SimpleS3.Core.Common.Helpers.TypeHelper
+Genbox.SimpleS3.Core.Common.Helpers.UrlHelper
+Genbox.SimpleS3.Core.Common.HttpVersion
+Genbox.SimpleS3.Core.Common.HttpVersion.Http1 = 1 -> Genbox.SimpleS3.Core.Common.HttpVersion
+Genbox.SimpleS3.Core.Common.HttpVersion.Http2 = 2 -> Genbox.SimpleS3.Core.Common.HttpVersion
+Genbox.SimpleS3.Core.Common.HttpVersion.Http3 = 3 -> Genbox.SimpleS3.Core.Common.HttpVersion
+Genbox.SimpleS3.Core.Common.HttpVersion.Unknown = 0 -> Genbox.SimpleS3.Core.Common.HttpVersion
+Genbox.SimpleS3.Core.Common.Internals.NullInputValidator
+Genbox.SimpleS3.Core.Common.Internals.NullInputValidator.NullInputValidator() -> void
+Genbox.SimpleS3.Core.Common.Marshal.IHasBucketName
+Genbox.SimpleS3.Core.Common.Marshal.IHasBucketName.BucketName.get -> string!
+Genbox.SimpleS3.Core.Common.Marshal.IHasObjectKey
+Genbox.SimpleS3.Core.Common.Marshal.IHasObjectKey.ObjectKey.get -> string!
+Genbox.SimpleS3.Core.Common.Misc.AmzHeaders
+Genbox.SimpleS3.Core.Common.Misc.AmzParameters
+Genbox.SimpleS3.Core.Common.Misc.Constants
+Genbox.SimpleS3.Core.Common.Misc.HttpHeaders
+Genbox.SimpleS3.Core.Common.Pools.StringBuilderPool
+Genbox.SimpleS3.Core.Common.Pools.StringBuilderPool.Rent() -> System.Text.StringBuilder!
+Genbox.SimpleS3.Core.Common.Pools.StringBuilderPool.Rent(int capacity) -> System.Text.StringBuilder!
+Genbox.SimpleS3.Core.Common.Pools.StringBuilderPool.Return(System.Text.StringBuilder! builder) -> void
+Genbox.SimpleS3.Core.Common.Pools.StringBuilderPool.ReturnString(System.Text.StringBuilder! builder, bool clearContents = false) -> string!
+Genbox.SimpleS3.Core.Common.RegionConverter
+Genbox.SimpleS3.Core.Common.RegionConverter.GetRegion(int enumValue) -> Genbox.SimpleS3.Core.Abstracts.Region.IRegionInfo!
+Genbox.SimpleS3.Core.Common.RegionConverter.GetRegion(string! regionCode) -> Genbox.SimpleS3.Core.Abstracts.Region.IRegionInfo!
+Genbox.SimpleS3.Core.Common.RegionConverter.RegionConverter(Genbox.SimpleS3.Core.Abstracts.Region.IRegionData? data = null) -> void
+Genbox.SimpleS3.Core.Common.Validation.InputValidatorBase
+Genbox.SimpleS3.Core.Common.Validation.InputValidatorBase.InputValidatorBase() -> void
+Genbox.SimpleS3.Core.Common.Validation.InputValidatorBase.TryValidateAccessKey(byte[]? accessKey, out Genbox.SimpleS3.Core.Abstracts.Enums.ValidationStatus status, out string? message) -> bool
+Genbox.SimpleS3.Core.Common.Validation.InputValidatorBase.TryValidateBucketName(string? bucketName, Genbox.SimpleS3.Core.Abstracts.Enums.BucketNameValidationMode mode, out Genbox.SimpleS3.Core.Abstracts.Enums.ValidationStatus status, out string? message) -> bool
+Genbox.SimpleS3.Core.Common.Validation.InputValidatorBase.TryValidateKeyId(string? keyId, out Genbox.SimpleS3.Core.Abstracts.Enums.ValidationStatus status, out string? message) -> bool
+Genbox.SimpleS3.Core.Common.Validation.InputValidatorBase.TryValidateObjectKey(string? objectKey, Genbox.SimpleS3.Core.Abstracts.Enums.ObjectKeyValidationMode mode, out Genbox.SimpleS3.Core.Abstracts.Enums.ValidationStatus status, out string? message) -> bool
+Genbox.SimpleS3.Core.Common.Validation.RequireException
+Genbox.SimpleS3.Core.Common.Validation.RequireException.CallerArgument.get -> string!
+Genbox.SimpleS3.Core.Common.Validation.RequireException.CallerMember.get -> string!
+Genbox.SimpleS3.Core.Common.Validation.RequireException.LineNumber.get -> int
+Genbox.SimpleS3.Core.Common.Validation.RequireException.RequireException(string! callerArgument, string! callerMember, int lineNumber, string? message = null) -> void
+Genbox.SimpleS3.Core.Common.Validation.ValidationMessages
+Genbox.SimpleS3.Core.Common.Validation.Validator
+abstract Genbox.SimpleS3.Core.Common.Validation.InputValidatorBase.TryValidateAccessKeyInternal(byte[]! accessKey, out Genbox.SimpleS3.Core.Abstracts.Enums.ValidationStatus status, out string? message) -> bool
+abstract Genbox.SimpleS3.Core.Common.Validation.InputValidatorBase.TryValidateBucketNameInternal(string! bucketName, Genbox.SimpleS3.Core.Abstracts.Enums.BucketNameValidationMode mode, out Genbox.SimpleS3.Core.Abstracts.Enums.ValidationStatus status, out string? message) -> bool
+abstract Genbox.SimpleS3.Core.Common.Validation.InputValidatorBase.TryValidateKeyIdInternal(string! keyId, out Genbox.SimpleS3.Core.Abstracts.Enums.ValidationStatus status, out string? message) -> bool
+abstract Genbox.SimpleS3.Core.Common.Validation.InputValidatorBase.TryValidateObjectKeyInternal(string! objectKey, Genbox.SimpleS3.Core.Abstracts.Enums.ObjectKeyValidationMode mode, out Genbox.SimpleS3.Core.Abstracts.Enums.ValidationStatus status, out string? message) -> bool
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzAbortDate = "x-amz-abort-date" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzAbortRuleId = "x-amz-abort-rule-id" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzAcl = "x-amz-acl" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzArchiveStatus = "x-amz-archive-status" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzBucketObjectLockEnabled = "x-amz-bucket-object-lock-enabled" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzBypassGovernanceRetention = "x-amz-bypass-governance-retention" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzChecksum = "x-amz-checksum-" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzChecksumAlgorithm = "x-amz-checksum-algorithm" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzChecksumCrc32 = "x-amz-checksum-crc32" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzChecksumCrc32C = "x-amz-checksum-crc32c" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzChecksumCrc64Nvme = "x-amz-checksum-crc64nvme" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzChecksumMd5 = "x-amz-checksum-md5" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzChecksumMode = "x-amz-checksum-mode" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzChecksumSha1 = "x-amz-checksum-sha1" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzChecksumSha256 = "x-amz-checksum-sha256" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzChecksumSha512 = "x-amz-checksum-sha512" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzChecksumType = "x-amz-checksum-type" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzChecksumXxHash128 = "x-amz-checksum-xxhash128" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzChecksumXxHash3 = "x-amz-checksum-xxhash3" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzChecksumXxHash64 = "x-amz-checksum-xxhash64" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzConfirmRemoveSelfBucketAccess = "x-amz-confirm-remove-self-bucket-access" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzContentSha256 = "x-amz-content-sha256" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzCopySource = "x-amz-copy-source" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzCopySourceIfMatch = "x-amz-copy-source-if-match" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzCopySourceIfModifiedSince = "x-amz-copy-source-if-modified-since" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzCopySourceIfNoneMatch = "x-amz-copy-source-if-none-match" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzCopySourceIfUnmodifiedSince = "x-amz-copy-source-if-unmodified-since" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzCopySourceRange = "x-amz-copy-source-range" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzCopySourceSseCustomerAlgorithm = "x-amz-copy-source-server-side-encryption-customer-algorithm" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzCopySourceSseCustomerKey = "x-amz-copy-source-server-side-encryption-customer-key" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzCopySourceSseCustomerKeyMd5 = "x-amz-copy-source-server-side-encryption-customer-key-MD5" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzCopySourceVersionId = "x-amz-copy-source-version-id" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzDate = "x-amz-date" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzDecodedContentLength = "x-amz-decoded-content-length" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzDeleteMarker = "x-amz-delete-marker" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzExpectedBucketOwner = "x-amz-expected-bucket-owner" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzExpiration = "x-amz-expiration" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzGrantFullControl = "x-amz-grant-full-control" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzGrantRead = "x-amz-grant-read" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzGrantReadAcp = "x-amz-grant-read-acp" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzGrantWrite = "x-amz-grant-write" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzGrantWriteAcp = "x-amz-grant-write-acp" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzId2 = "x-amz-id-2" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzMetadataDirective = "x-amz-metadata-directive" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzMfa = "x-amz-mfa" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzObjectAnnotationDirective = "x-amz-object-annotation-directive" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzObjectAttributes = "x-amz-object-attributes" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzObjectIfMatch = "x-amz-object-if-match" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzObjectLockLegalHold = "x-amz-object-lock-legal-hold" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzObjectLockMode = "x-amz-object-lock-mode" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzObjectLockRetainUntilDate = "x-amz-object-lock-retain-until-date" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzObjectOwnership = "x-amz-object-ownership" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzObjectSize = "x-amz-object-size" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzObjectVersionId = "x-amz-object-version-id" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzOptionalObjectAttributes = "x-amz-optional-object-attributes" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzPartsCount = "x-amz-mp-parts-count" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzReplicationStatus = "x-amz-replication-status" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzRequestCharged = "x-amz-request-charged" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzRequestId = "x-amz-request-id" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzRequestPayer = "x-amz-request-payer" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzRestore = "x-amz-restore" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzSdkCheckumAlgorithm = "x-amz-sdk-checksum-algorithm" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzSecurityToken = "x-amz-security-token" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzSourceExpectedBucketOwner = "x-amz-source-expected-bucket-owner" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzSse = "x-amz-server-side-encryption" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzSseAwsKmsKeyId = "x-amz-server-side-encryption-aws-kms-key-id" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzSseBucketKeyEnabled = "x-amz-server-side-encryption-bucket-key-enabled" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzSseContext = "x-amz-server-side-encryption-context" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzSseCustomerAlgorithm = "x-amz-server-side-encryption-customer-algorithm" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzSseCustomerKey = "x-amz-server-side-encryption-customer-key" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzSseCustomerKeyMd5 = "x-amz-server-side-encryption-customer-key-md5" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzStorageClass = "x-amz-storage-class" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzTagging = "x-amz-tagging" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzTaggingCount = "x-amz-tagging-count" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzTaggingDirective = "x-amz-tagging-directive" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzTrailer = "x-amz-trailer" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzVersionId = "x-amz-version-id" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzHeaders.XAmzWebsiteRedirectLocation = "x-amz-website-redirect-location" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzParameters.Accelerate = "accelerate" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzParameters.Acl = "acl" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzParameters.Analytics = "analytics" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzParameters.Annotation = "annotation" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzParameters.AnnotationName = "annotationName" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzParameters.AnnotationPrefix = "annotation-prefix" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzParameters.Attributes = "attributes" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzParameters.BucketRegion = "bucket-region" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzParameters.ContinuationToken = "continuation-token" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzParameters.Cors = "cors" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzParameters.Delete = "delete" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzParameters.Delimiter = "delimiter" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzParameters.EncodingType = "encoding-type" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzParameters.Encryption = "encryption" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzParameters.FetchOwner = "fetch-owner" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzParameters.Id = "id" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzParameters.IntelligentTiering = "intelligent-tiering" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzParameters.Inventory = "inventory" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzParameters.KeyMarker = "key-marker" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzParameters.LegalHold = "legal-hold" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzParameters.Lifecycle = "lifecycle" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzParameters.ListType = "list-type" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzParameters.Location = "location" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzParameters.MaxAnnotationResults = "max-annotation-results" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzParameters.MaxBuckets = "max-buckets" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzParameters.MaxKeys = "max-keys" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzParameters.MaxParts = "max-parts" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzParameters.MaxUploads = "max-uploads" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzParameters.MetadataAnnotationTable = "metadataAnnotationTable" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzParameters.Metrics = "metrics" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzParameters.ObjectLock = "object-lock" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzParameters.OwnershipControls = "ownershipControls" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzParameters.PartNumber = "partNumber" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzParameters.PartNumberMarker = "part-number-marker" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzParameters.Policy = "policy" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzParameters.PolicyStatus = "policyStatus" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzParameters.Prefix = "prefix" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzParameters.PublicAccessBlock = "publicAccessBlock" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzParameters.Replication = "replication" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzParameters.RequestPayment = "requestPayment" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzParameters.ResponseCacheControl = "response-cache-control" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzParameters.ResponseContentDisposition = "response-content-disposition" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzParameters.ResponseContentEncoding = "response-content-encoding" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzParameters.ResponseContentLanguage = "response-content-language" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzParameters.ResponseContentType = "response-content-type" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzParameters.ResponseExpires = "response-expires" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzParameters.Restore = "restore" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzParameters.Retention = "retention" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzParameters.StartAfter = "start-after" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzParameters.Tagging = "tagging" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzParameters.UploadId = "uploadId" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzParameters.UploadIdMarker = "upload-id-marker" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzParameters.Uploads = "uploads" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzParameters.VersionId = "versionId" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzParameters.VersionIdMarker = "version-id-marker" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzParameters.Versioning = "versioning" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzParameters.Versions = "versions" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzParameters.Website = "website" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzParameters.XAmzAlgorithm = "X-Amz-Algorithm" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzParameters.XAmzCredential = "X-Amz-Credential" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzParameters.XAmzDate = "X-Amz-Date" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzParameters.XAmzExpires = "X-Amz-Expires" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzParameters.XAmzSecurityToken = "X-Amz-Security-Token" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzParameters.XAmzSignature = "X-Amz-Signature" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.AmzParameters.XAmzSignedHeaders = "X-Amz-SignedHeaders" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.Constants.AmzMetadata = "x-amz-meta-" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.Constants.EmptySha256 = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.HttpHeaders.AcceptRanges = "accept-ranges" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.HttpHeaders.Authorization = "authorization" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.HttpHeaders.CacheControl = "cache-control" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.HttpHeaders.Connection = "connection" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.HttpHeaders.ContentDisposition = "content-disposition" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.HttpHeaders.ContentEncoding = "content-encoding" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.HttpHeaders.ContentLanguage = "content-language" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.HttpHeaders.ContentLength = "content-length" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.HttpHeaders.ContentLocation = "content-location" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.HttpHeaders.ContentMd5 = "content-md5" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.HttpHeaders.ContentRange = "content-range" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.HttpHeaders.ContentType = "content-type" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.HttpHeaders.Date = "date" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.HttpHeaders.ETag = "etag" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.HttpHeaders.Expires = "expires" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.HttpHeaders.Host = "host" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.HttpHeaders.IfMatch = "if-match" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.HttpHeaders.IfModifiedSince = "if-modified-since" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.HttpHeaders.IfNoneMatch = "if-none-match" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.HttpHeaders.IfUnmodifiedSince = "if-unmodified-since" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.HttpHeaders.LastModified = "last-modified" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.HttpHeaders.Range = "range" -> string!
+const Genbox.SimpleS3.Core.Common.Misc.HttpHeaders.Server = "server" -> string!
+static Genbox.SimpleS3.Core.Common.Extensions.RegionConverterExtensions.GetRegion(this Genbox.SimpleS3.Core.Abstracts.Region.IRegionConverter! converter, System.Enum! enumValue) -> Genbox.SimpleS3.Core.Abstracts.Region.IRegionInfo!
+static Genbox.SimpleS3.Core.Common.Extensions.ServiceCollectionExtensions.Configure<TOptions>(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, System.Action<TOptions!, System.IServiceProvider!>! configureOptions) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+static Genbox.SimpleS3.Core.Common.Extensions.ServiceCollectionExtensions.Configure<TOptions>(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, string! name, System.Action<TOptions!, System.IServiceProvider!>! configureOptions) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+static Genbox.SimpleS3.Core.Common.Extensions.ServiceCollectionExtensions.PostConfigure<TOptions>(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, System.Action<TOptions!, System.IServiceProvider!>! configureOptions) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+static Genbox.SimpleS3.Core.Common.Extensions.ServiceCollectionExtensions.PostConfigure<TOptions>(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, string! name, System.Action<TOptions!, System.IServiceProvider!>! configureOptions) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+static Genbox.SimpleS3.Core.Common.Extensions.StringExtensions.Contains(this string! str, char value) -> bool
+static Genbox.SimpleS3.Core.Common.Extensions.StringExtensions.Contains(this string! str, string! value, System.StringComparison comparison) -> bool
+static Genbox.SimpleS3.Core.Common.Extensions.StringExtensions.EndsWith(this string! str, char character) -> bool
+static Genbox.SimpleS3.Core.Common.Extensions.ValidatorExtensions.ValidateAccessKeyAndThrow(this Genbox.SimpleS3.Core.Abstracts.Provider.IInputValidator! validator, byte[]? accessKey) -> void
+static Genbox.SimpleS3.Core.Common.Extensions.ValidatorExtensions.ValidateBucketName(this Genbox.SimpleS3.Core.Abstracts.Provider.IInputValidator! validator, Genbox.SimpleS3.Core.Abstracts.Enums.BucketNameValidationMode mode, string? bucketName) -> void
+static Genbox.SimpleS3.Core.Common.Extensions.ValidatorExtensions.ValidateKeyIdAndThrow(this Genbox.SimpleS3.Core.Abstracts.Provider.IInputValidator! validator, string? keyId) -> void
+static Genbox.SimpleS3.Core.Common.Extensions.ValidatorExtensions.ValidateObjectKey(this Genbox.SimpleS3.Core.Abstracts.Provider.IInputValidator! validator, string? objectKey, Genbox.SimpleS3.Core.Abstracts.Enums.ObjectKeyValidationMode mode) -> void
+static Genbox.SimpleS3.Core.Common.Helpers.CharHelper.InRange(char c, char min, char max) -> bool
+static Genbox.SimpleS3.Core.Common.Helpers.CharHelper.OneOf(char c, params char[]! chars) -> bool
+static Genbox.SimpleS3.Core.Common.Helpers.CryptoHelper.HmacSign(byte[]! data, byte[]! key) -> byte[]!
+static Genbox.SimpleS3.Core.Common.Helpers.CryptoHelper.Md5Hash(System.IO.Stream! data, bool restorePosition) -> byte[]!
+static Genbox.SimpleS3.Core.Common.Helpers.CryptoHelper.Md5Hash(byte[]! data) -> byte[]!
+static Genbox.SimpleS3.Core.Common.Helpers.CryptoHelper.Md5Hash(byte[]! data, int offset, int length) -> byte[]!
+static Genbox.SimpleS3.Core.Common.Helpers.CryptoHelper.Sha256Hash(System.IO.Stream! data, bool restorePosition) -> byte[]!
+static Genbox.SimpleS3.Core.Common.Helpers.CryptoHelper.Sha256Hash(byte[]! data) -> byte[]!
+static Genbox.SimpleS3.Core.Common.Helpers.CryptoHelper.Sha256Hash(byte[]! data, int offset, int length) -> byte[]!
+static Genbox.SimpleS3.Core.Common.Helpers.KeyHelper.ProtectKey(byte[]! key, Genbox.SimpleS3.Core.Abstracts.Authentication.IAccessKeyProtector? protector, bool clearKey = true) -> byte[]!
+static Genbox.SimpleS3.Core.Common.Helpers.KeyHelper.UnprotectKey(byte[]! key, Genbox.SimpleS3.Core.Abstracts.Authentication.IAccessKeyProtector? protector) -> byte[]!
+static Genbox.SimpleS3.Core.Common.Helpers.ParallelHelper.ExecuteAsync<T, TReturn>(System.Collections.Generic.IAsyncEnumerable<T>! source, System.Func<T, System.Threading.CancellationToken, System.Threading.Tasks.Task<TReturn>!>! action, int concurrentThreads, System.Threading.CancellationToken token = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IEnumerable<TReturn>!>!
+static Genbox.SimpleS3.Core.Common.Helpers.ParallelHelper.ExecuteAsync<T, TReturn>(System.Collections.Generic.IEnumerable<T>! source, System.Func<T, System.Threading.CancellationToken, System.Threading.Tasks.Task<TReturn>!>! action, int concurrentThreads, System.Threading.CancellationToken token = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IEnumerable<TReturn>!>!
+static Genbox.SimpleS3.Core.Common.Helpers.ParallelHelper.ExecuteAsync<T>(System.Collections.Generic.IEnumerable<T>! source, System.Func<T, System.Threading.CancellationToken, System.Threading.Tasks.Task!>! action, int concurrentThreads, System.Threading.CancellationToken token = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+static Genbox.SimpleS3.Core.Common.Helpers.PropertyHelper.MapObjects<T, T2>(T? source, T2? destination) -> void
+static Genbox.SimpleS3.Core.Common.Helpers.TypeHelper.GetInstanceTypesInheritedFrom(System.Type! type, System.Reflection.Assembly? assembly = null) -> System.Collections.Generic.IEnumerable<System.Type!>!
+static Genbox.SimpleS3.Core.Common.Helpers.TypeHelper.GetInstanceTypesInheritedFrom<T>(System.Reflection.Assembly? assembly = null) -> System.Collections.Generic.IEnumerable<System.Type!>!
+static Genbox.SimpleS3.Core.Common.Helpers.TypeHelper.GetTypesInheritedFrom(System.Type! type, System.Reflection.Assembly? assembly = null) -> System.Collections.Generic.IEnumerable<System.Type!>!
+static Genbox.SimpleS3.Core.Common.Helpers.UrlHelper.CreateQueryString(System.Collections.Generic.IEnumerable<System.Collections.Generic.KeyValuePair<string!, string!>>! parameters, bool encode = true, bool outputEqualOnEmpty = false) -> string!
+static Genbox.SimpleS3.Core.Common.Helpers.UrlHelper.CreateUriWithoutPathNormalization(string! url) -> System.Uri!
+static Genbox.SimpleS3.Core.Common.Helpers.UrlHelper.UrlEncode(string! data) -> string!
+static Genbox.SimpleS3.Core.Common.Helpers.UrlHelper.UrlPathEncode(string! input) -> string!
+static Genbox.SimpleS3.Core.Common.Pools.StringBuilderPool.Shared.get -> Genbox.SimpleS3.Core.Common.Pools.StringBuilderPool!
+static Genbox.SimpleS3.Core.Common.Validation.InputValidatorBase.TryValidateBlacklisted(string! input, out Genbox.SimpleS3.Core.Abstracts.Enums.ValidationStatus status, out string? message) -> bool
+static Genbox.SimpleS3.Core.Common.Validation.InputValidatorBase.TryValidateBucketDns(string! input, out Genbox.SimpleS3.Core.Abstracts.Enums.ValidationStatus status, out string? message) -> bool
+static Genbox.SimpleS3.Core.Common.Validation.InputValidatorBase.TryValidateObjectAsciiOnly(string! input, out Genbox.SimpleS3.Core.Abstracts.Enums.ValidationStatus status, out string? message) -> bool
+static Genbox.SimpleS3.Core.Common.Validation.InputValidatorBase.TryValidateObjectExtAsciiOnly(string! input, out Genbox.SimpleS3.Core.Abstracts.Enums.ValidationStatus status, out string? message) -> bool
+static Genbox.SimpleS3.Core.Common.Validation.InputValidatorBase.TryValidateObjectSafeOnly(string! input, out Genbox.SimpleS3.Core.Abstracts.Enums.ValidationStatus status, out string? message) -> bool
+static Genbox.SimpleS3.Core.Common.Validation.ValidationMessages.GetMessage(Genbox.SimpleS3.Core.Abstracts.Enums.ValidationStatus status, string? disallowed) -> string!
+static Genbox.SimpleS3.Core.Common.Validation.ValidationMessages.Messages.get -> System.Collections.Generic.IDictionary<Genbox.SimpleS3.Core.Abstracts.Enums.ValidationStatus, string!>!
+static Genbox.SimpleS3.Core.Common.Validation.Validator.RequireNotNull<T>(System.Collections.Generic.IEnumerable<T>? value, string? message = null, string? callerArgument = null, string? callerMember = null, int? lineNumber = null) -> void
+static Genbox.SimpleS3.Core.Common.Validation.Validator.RequireNotNull<T>(T? value, string? message = null, string? callerArgument = null, string? callerMember = null, int? lineNumber = null) -> void
+static Genbox.SimpleS3.Core.Common.Validation.Validator.RequireNotNullOrEmpty(System.Collections.ICollection? value, string? message = null, string? callerArgument = null, string? callerMember = null, int? lineNumber = null) -> void
+static Genbox.SimpleS3.Core.Common.Validation.Validator.RequireNotNullOrEmpty(string? value, string? message = null, string? callerArgument = null, string? callerMember = null, int? lineNumber = null) -> void
+static Genbox.SimpleS3.Core.Common.Validation.Validator.RequireNotNullOrWhiteSpace(string? value, string? message = null, string? callerArgument = null, string? callerMember = null, int? lineNumber = null) -> void
+static Genbox.SimpleS3.Core.Common.Validation.Validator.RequireThat(bool condition, string? message = null, string? callerArgument = null, string? callerMember = null, int? lineNumber = null) -> void
+static Genbox.SimpleS3.Core.Common.Validation.Validator.RequireValueAndItemsNotNull(System.Collections.ICollection? value, string? message = null, string? callerArgument = null, string? callerMember = null, int? lineNumber = null) -> void
+static readonly Genbox.SimpleS3.Core.Common.Misc.Constants.DefaultUserAgent -> string!
+static readonly Genbox.SimpleS3.Core.Common.Misc.Constants.EmptyMd5 -> string!
+static readonly Genbox.SimpleS3.Core.Common.Misc.Constants.EmptyMd5Bytes -> byte[]!
+static readonly Genbox.SimpleS3.Core.Common.Misc.Constants.Utf8NoBom -> System.Text.UTF8Encoding!

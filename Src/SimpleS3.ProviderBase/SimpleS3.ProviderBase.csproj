@@ -1,24 +1,27 @@
-<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Genbox.Sdk.Library">
 
-  <Import Project="..\..\Imports\Library.props" />
+  <PropertyGroup>
+    <Description>Base client and dependency injection setup for the SimpleS3 provider packages.</Description>
+    <PackageTags>s3;simples3;object-storage;dependency-injection</PackageTags>
+  </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\SimpleS3.Core\SimpleS3.Core.csproj" />
-    <ProjectReference Include="..\SimpleS3.Extensions.HttpClientFactory.Polly\SimpleS3.Extensions.HttpClientFactory.Polly.csproj" />
-    <ProjectReference Include="..\SimpleS3.Extensions.HttpClientFactory\SimpleS3.Extensions.HttpClientFactory.csproj" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.16" />
+    <PackageReference Include="Microsoft.Extensions.Logging" Version="10.0.16" />
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
-    <PackageReference Include="Microsoft.Extensions.Logging" />
+    <ProjectReference Include="../SimpleS3.Core/SimpleS3.Core.csproj" />
+    <ProjectReference Include="../SimpleS3.Extensions.HttpClientFactory/SimpleS3.Extensions.HttpClientFactory.csproj" />
+    <ProjectReference Include="../SimpleS3.Extensions.HttpClientFactory.Polly/SimpleS3.Extensions.HttpClientFactory.Polly.csproj" />
   </ItemGroup>
 
   <ItemGroup>
-    <InternalsVisibleTo Include="$(AssemblyNamePrefix)SimpleS3.AmazonS3" />
-    <InternalsVisibleTo Include="$(AssemblyNamePrefix)SimpleS3.BackBlazeB2" />
-    <InternalsVisibleTo Include="$(AssemblyNamePrefix)SimpleS3.GenericS3" />
-    <InternalsVisibleTo Include="$(AssemblyNamePrefix)SimpleS3.GoogleCloudStorage" />
-    <InternalsVisibleTo Include="$(AssemblyNamePrefix)SimpleS3.Wasabi" />
+    <InternalsVisibleTo Include="Genbox.SimpleS3.AmazonS3" />
+    <InternalsVisibleTo Include="Genbox.SimpleS3.BackBlazeB2" />
+    <InternalsVisibleTo Include="Genbox.SimpleS3.GenericS3" />
+    <InternalsVisibleTo Include="Genbox.SimpleS3.GoogleCloudStorage" />
+    <InternalsVisibleTo Include="Genbox.SimpleS3.Wasabi" />
   </ItemGroup>
 
 </Project>

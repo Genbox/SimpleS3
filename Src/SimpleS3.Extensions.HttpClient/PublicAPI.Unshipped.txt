@@ -1,0 +1,28 @@
+#nullable enable
+Genbox.SimpleS3.Extensions.HttpClient.Extensions.CoreBuilderExtensions
+Genbox.SimpleS3.Extensions.HttpClient.Extensions.HttpClientBuilderExtensions
+Genbox.SimpleS3.Extensions.HttpClient.HttpBuilderActions
+Genbox.SimpleS3.Extensions.HttpClient.HttpBuilderActions.HttpBuilderActions() -> void
+Genbox.SimpleS3.Extensions.HttpClient.HttpBuilderActions.HttpClientActions.get -> System.Collections.Generic.IList<System.Action<System.IServiceProvider!, System.Net.Http.HttpClient!>!>!
+Genbox.SimpleS3.Extensions.HttpClient.HttpBuilderActions.HttpHandlerActions.get -> System.Collections.Generic.IList<System.Action<System.IServiceProvider!, System.Net.Http.HttpMessageHandler!>!>!
+Genbox.SimpleS3.Extensions.HttpClient.HttpClientConfig
+Genbox.SimpleS3.Extensions.HttpClient.HttpClientConfig.HttpClientConfig() -> void
+Genbox.SimpleS3.Extensions.HttpClient.HttpClientConfig.HttpVersion.get -> Genbox.SimpleS3.Core.Common.HttpVersion
+Genbox.SimpleS3.Extensions.HttpClient.HttpClientConfig.HttpVersion.set -> void
+Genbox.SimpleS3.Extensions.HttpClient.HttpClientConfig.Proxy.get -> string?
+Genbox.SimpleS3.Extensions.HttpClient.HttpClientConfig.Proxy.set -> void
+Genbox.SimpleS3.Extensions.HttpClient.HttpClientConfig.UseProxy.get -> bool
+Genbox.SimpleS3.Extensions.HttpClient.HttpClientConfig.UseProxy.set -> void
+Genbox.SimpleS3.Extensions.HttpClient.HttpClientNetworkDriver
+Genbox.SimpleS3.Extensions.HttpClient.HttpClientNetworkDriver.Dispose() -> void
+Genbox.SimpleS3.Extensions.HttpClient.HttpClientNetworkDriver.HttpClientNetworkDriver(Microsoft.Extensions.Options.IOptionsMonitor<Genbox.SimpleS3.Extensions.HttpClient.HttpClientConfig!>! options, Microsoft.Extensions.Logging.ILogger<Genbox.SimpleS3.Extensions.HttpClient.HttpClientNetworkDriver!>! logger, System.Net.Http.HttpClient! client, string! optionsName) -> void
+Genbox.SimpleS3.Extensions.HttpClient.HttpClientNetworkDriver.SendRequestAsync<T>(Genbox.SimpleS3.Core.Abstracts.Request.IRequest! request, string! url, System.IO.Stream? requestStream, System.Threading.CancellationToken token = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Genbox.SimpleS3.Core.Abstracts.Response.HttpResponse>!
+Genbox.SimpleS3.Extensions.HttpClient.IHttpClientBuilder
+Genbox.SimpleS3.Extensions.HttpClient.IHttpClientBuilder.Name.get -> string!
+Genbox.SimpleS3.Extensions.HttpClient.IHttpClientBuilder.Services.get -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+static Genbox.SimpleS3.Extensions.HttpClient.Extensions.CoreBuilderExtensions.UseHttpClient(this Genbox.SimpleS3.Core.Abstracts.ICoreBuilder! clientBuilder) -> Genbox.SimpleS3.Extensions.HttpClient.IHttpClientBuilder!
+static Genbox.SimpleS3.Extensions.HttpClient.Extensions.CoreBuilderExtensions.UseHttpClient(this Genbox.SimpleS3.Core.Abstracts.ICoreBuilder! clientBuilder, System.Action<Genbox.SimpleS3.Extensions.HttpClient.HttpClientConfig!, System.IServiceProvider!>! config) -> Genbox.SimpleS3.Extensions.HttpClient.IHttpClientBuilder!
+static Genbox.SimpleS3.Extensions.HttpClient.Extensions.CoreBuilderExtensions.UseHttpClient(this Genbox.SimpleS3.Core.Abstracts.ICoreBuilder! clientBuilder, System.Action<Genbox.SimpleS3.Extensions.HttpClient.HttpClientConfig!>! config) -> Genbox.SimpleS3.Extensions.HttpClient.IHttpClientBuilder!
+static Genbox.SimpleS3.Extensions.HttpClient.Extensions.HttpClientBuilderExtensions.UseProxy(this Genbox.SimpleS3.Extensions.HttpClient.IHttpClientBuilder! builder, System.Func<System.IServiceProvider!, System.Net.IWebProxy!>! proxyFactory) -> Genbox.SimpleS3.Extensions.HttpClient.IHttpClientBuilder!
+static Genbox.SimpleS3.Extensions.HttpClient.Extensions.HttpClientBuilderExtensions.UseProxy(this Genbox.SimpleS3.Extensions.HttpClient.IHttpClientBuilder! builder, System.Net.IWebProxy! proxy) -> Genbox.SimpleS3.Extensions.HttpClient.IHttpClientBuilder!
+static Genbox.SimpleS3.Extensions.HttpClient.Extensions.HttpClientBuilderExtensions.UseProxy(this Genbox.SimpleS3.Extensions.HttpClient.IHttpClientBuilder! builder, string! proxyUrl) -> Genbox.SimpleS3.Extensions.HttpClient.IHttpClientBuilder!

@@ -1,86 +1,117 @@
-# Repo meta
-.gitattributes	text eol=lf
-.gitignore		text eol=lf
-
-# Configs
-*.conf		text eol=lf
-*.jsonc		text eol=lf
-*.yml		text eol=lf
-*.yaml		text eol=lf
-.editorconfig	text eol=lf
-.globalconfig	text eol=lf
+# Default normalization for text files
+* text=auto eol=lf
 
 # Scripts
-*.sh		text eol=lf
-*.py		text diff=python eol=lf
-*.ps1		text eol=lf
-*.psd1		text eol=lf
-*.psm1		text eol=lf
-*.cmd		text eol=crlf
-*.bat		text eol=crlf
+*.sh		diff=bash
+*.py		diff=python
+*.cmd		text diff eol=crlf
+*.bat		text diff eol=crlf
 
 # Source code files
-*.cs		text diff=csharp eol=lf
-*.cshtml	text eol=lf
-*.json		text eol=lf
-*.xml		text eol=lf
-*.html		text diff=html eol=lf
-*.css		text diff=css eol=lf
-*.scss		text diff=css eol=lf
-*.js		text eol=lf
-*.csproj	text eol=lf
-*.targets	text eol=lf
-*.props		text eol=lf
-*.sln		text eol=lf
-*.slnx		text eol=lf
-
-# Images (text)
-*.svg		text eol=lf
+*.cs		diff=csharp
+*.html		diff=html
+*.htm		diff=html
+*.css		diff=css
+*.scss		diff=css
 
 # Text files
-*.txt		text eol=lf
-*.md		text eol=lf
-*.markdown	text eol=lf
+*.md		diff=markdown
+*.markdown	diff=markdown
 
-###############################
-# Git Large File System (LFS) #
-###############################
+################
+# Binary files #
+################
+
+# Git stores these files as-is. To keep one of these types in Git LFS, repeat its pattern in
+# Src/.gitattributes (or the .gitattributes of the folder that holds the files) with: filter=lfs diff=lfs merge=lfs -text
 
 # Archives
-*.7z		filter=lfs diff=lfs merge=lfs -text
-*.rar		filter=lfs diff=lfs merge=lfs -text
-*.br		filter=lfs diff=lfs merge=lfs -text
-*.gz		filter=lfs diff=lfs merge=lfs -text
-*.tar		filter=lfs diff=lfs merge=lfs -text
-*.zip		filter=lfs diff=lfs merge=lfs -text
-*.zst		filter=lfs diff=lfs merge=lfs -text
+*.7z		binary
+*.rar		binary
+*.br		binary
+*.bz2		binary
+*.bzip2		binary
+*.gz		binary
+*.gzip		binary
+*.xz		binary
+*.lz		binary
+*.lz4		binary
+*.lzma		binary
+*.tar		binary
+*.tgz		binary
+*.tbz2		binary
+*.txz		binary
+*.zip		binary
+*.zst		binary
+*.zstd		binary
+*.cab		binary
 
 # Documents
-*.pdf		filter=lfs diff=lfs merge=lfs -text
-*.docx		filter=lfs diff=lfs merge=lfs -text
+*.pdf		binary
+*.docx		binary
+*.doc		binary
+*.xlsx		binary
+*.xls		binary
+*.pptx		binary
+*.ppt		binary
+*.odt		binary
+*.ods		binary
+*.odp		binary
+*.epub		binary
 
 # Images
-*.gif		filter=lfs diff=lfs merge=lfs -text
-*.ico		filter=lfs diff=lfs merge=lfs -text
-*.jpg		filter=lfs diff=lfs merge=lfs -text
-*.png		filter=lfs diff=lfs merge=lfs -text
-*.psd		filter=lfs diff=lfs merge=lfs -text
-*.webp		filter=lfs diff=lfs merge=lfs -text
-*.bmp		filter=lfs diff=lfs merge=lfs -text
+*.gif		binary
+*.ico		binary
+*.jpg		binary
+*.jpeg		binary
+*.jxl		binary
+*.png		binary
+*.apng		binary
+*.psd		binary
+*.webp		binary
+*.bmp		binary
+*.avif		binary
+*.heic		binary
+*.heif		binary
+*.tif		binary
+*.tiff		binary
+*.tga		binary
+*.dds		binary
+*.icns		binary
+*.svgz		binary
+
+# Audio and video
+*.mp3		binary
+*.wav		binary
+*.flac		binary
+*.ogg		binary
+*.opus		binary
+*.aac		binary
+*.m4a		binary
+*.mp4		binary
+*.m4v		binary
+*.mov		binary
+*.webm		binary
+*.mkv		binary
+*.avi		binary
 
 # Fonts
-*.woff2		filter=lfs diff=lfs merge=lfs -text
+*.woff		binary
+*.woff2		binary
+*.ttf		binary
+*.otf		binary
+*.eot		binary
 
 # Executables
-*.exe		filter=lfs diff=lfs merge=lfs -text
-*.dll		filter=lfs diff=lfs merge=lfs -text
-*.dylib		filter=lfs diff=lfs merge=lfs -text
-*.so		filter=lfs diff=lfs merge=lfs -text
+*.exe		binary
+*.dll		binary
+*.dylib		binary
+*.so		binary
 
 # Packages and symbols
-*.nupkg		filter=lfs diff=lfs merge=lfs -text
-*.snupkg	filter=lfs diff=lfs merge=lfs -text
-*.pdb		filter=lfs diff=lfs merge=lfs -text
+*.nupkg		binary
+*.snupkg	binary
+*.pdb		binary
 
 # Keyfiles
 *.pfx		binary
@@ -89,15 +120,10 @@
 *.cer		binary
 
 # Others
-*.bin		filter=lfs diff=lfs merge=lfs -text
-*.dat		filter=lfs diff=lfs merge=lfs -text
+*.bin		binary
 
 # Verify
-*.received.txt text eol=lf working-tree-encoding=UTF-8
-*.received.xml text eol=lf working-tree-encoding=UTF-8
-*.received.json text eol=lf working-tree-encoding=UTF-8
 *.verified.txt text eol=lf working-tree-encoding=UTF-8
 *.verified.xml text eol=lf working-tree-encoding=UTF-8
 *.verified.json text eol=lf working-tree-encoding=UTF-8
-*.received.bin binary
 *.verified.bin binary

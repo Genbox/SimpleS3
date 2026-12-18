@@ -1,9 +1,13 @@
-<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Genbox.Sdk.Library">
 
-  <Import Project="..\..\Imports\Library.props" />
+  <PropertyGroup>
+    <Description>Google Cloud Storage (XML API) client for SimpleS3, usable standalone or through dependency injection.</Description>
+    <PackageTags>s3;google-cloud-storage;gcs;simples3;object-storage</PackageTags>
+  </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\SimpleS3.Extensions.GoogleCloudStorage\SimpleS3.Extensions.GoogleCloudStorage.csproj" />
-    <ProjectReference Include="..\SimpleS3.ProviderBase\SimpleS3.ProviderBase.csproj" />
+    <ProjectReference Include="../SimpleS3.Extensions.GoogleCloudStorage/SimpleS3.Extensions.GoogleCloudStorage.csproj" />
+    <ProjectReference Include="../SimpleS3.ProviderBase/SimpleS3.ProviderBase.csproj" />
   </ItemGroup>
+
 </Project>

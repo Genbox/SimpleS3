@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Text;
 using System.Xml.Linq;
 using Genbox.SimpleS3.Core.Abstracts;
@@ -9,6 +10,7 @@ using Genbox.SimpleS3.Core.Network.Responses.S3Types;
 
 namespace Genbox.SimpleS3.Core.Internals.Marshallers.Requests.Objects;
 
+[SuppressMessage("Security", "S5332", Justification = "The HTTP URI is the namespace mandated by the S3 XML protocol, not a network endpoint.")]
 internal sealed class PutObjectAclRequestMarshal : IRequestMarshal<PutObjectAclRequest>
 {
     public Stream? MarshalRequest(PutObjectAclRequest request, SimpleS3Config config)

@@ -94,7 +94,7 @@ public class NonStreamingChecksumTests
 
     private sealed class RecordingDriver : INetworkDriver
     {
-        public IReadOnlyDictionary<string, string>? Headers { get; private set; }
+        public Dictionary<string, string>? Headers { get; private set; }
         public byte[]? Body { get; private set; }
 
         public async Task<HttpResponse> SendRequestAsync<T>(IRequest request, string url, Stream? requestStream, CancellationToken token = default) where T : IResponse

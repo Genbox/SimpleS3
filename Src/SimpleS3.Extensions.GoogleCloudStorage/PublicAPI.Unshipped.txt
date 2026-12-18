@@ -1,0 +1,64 @@
+#nullable enable
+Genbox.SimpleS3.Extensions.GoogleCloudStorage.Extensions.CoreBuilderExtensions
+Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageConfig
+Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageConfig.GoogleCloudStorageConfig() -> void
+Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageConfig.GoogleCloudStorageConfig(Genbox.SimpleS3.Core.Abstracts.Authentication.IAccessKey? credentials, Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion region) -> void
+Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageConfig.GoogleCloudStorageConfig(Genbox.SimpleS3.Core.Abstracts.Authentication.IAccessKey? credentials, string! regionCode) -> void
+Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageConfig.GoogleCloudStorageConfig(string! keyId, string! secretKey, Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion region) -> void
+Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageConfig.Region.get -> Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion
+Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageConfig.Region.set -> void
+Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageInputValidator
+Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageInputValidator.GoogleCloudStorageInputValidator() -> void
+Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion
+Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion.AfricaSouth1 = 40 -> Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion
+Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion.AsiaEast1 = 26 -> Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion
+Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion.AsiaEast2 = 27 -> Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion
+Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion.AsiaNorthEast1 = 28 -> Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion
+Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion.AsiaNorthEast2 = 29 -> Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion
+Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion.AsiaNorthEast3 = 30 -> Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion
+Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion.AsiaSouth1 = 31 -> Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion
+Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion.AsiaSouth2 = 32 -> Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion
+Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion.AsiaSouthEast1 = 33 -> Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion
+Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion.AsiaSouthEast2 = 34 -> Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion
+Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion.AustraliaSouthEast1 = 35 -> Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion
+Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion.AustraliaSouthEast2 = 36 -> Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion
+Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion.CanadaNorthEast1 = 1 -> Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion
+Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion.CanadaNorthEast2 = 2 -> Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion
+Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion.EuropeCentral2 = 14 -> Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion
+Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion.EuropeNorth1 = 15 -> Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion
+Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion.EuropeSouthWest1 = 16 -> Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion
+Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion.EuropeWest1 = 17 -> Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion
+Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion.EuropeWest10 = 24 -> Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion
+Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion.EuropeWest12 = 25 -> Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion
+Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion.EuropeWest2 = 18 -> Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion
+Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion.EuropeWest3 = 19 -> Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion
+Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion.EuropeWest4 = 20 -> Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion
+Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion.EuropeWest6 = 21 -> Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion
+Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion.EuropeWest8 = 22 -> Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion
+Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion.EuropeWest9 = 23 -> Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion
+Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion.MiddleEastCentral1 = 37 -> Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion
+Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion.MiddleEastCentral2 = 38 -> Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion
+Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion.MiddleEastWest1 = 39 -> Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion
+Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion.SouthAmericaEast1 = 12 -> Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion
+Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion.SouthAmericaWest1 = 13 -> Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion
+Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion.Unknown = 0 -> Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion
+Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion.UsCentral1 = 3 -> Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion
+Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion.UsEast1 = 4 -> Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion
+Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion.UsEast4 = 5 -> Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion
+Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion.UsEast5 = 6 -> Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion
+Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion.UsSouth1 = 7 -> Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion
+Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion.UsWest1 = 8 -> Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion
+Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion.UsWest2 = 9 -> Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion
+Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion.UsWest3 = 10 -> Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion
+Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion.UsWest4 = 11 -> Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegion
+Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegionData
+Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegionData.GetRegions() -> System.Collections.Generic.IEnumerable<Genbox.SimpleS3.Core.Abstracts.Region.IRegionInfo!>!
+Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegionData.GoogleCloudStorageRegionData() -> void
+override Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageInputValidator.TryValidateAccessKeyInternal(byte[]! accessKey, out Genbox.SimpleS3.Core.Abstracts.Enums.ValidationStatus status, out string? message) -> bool
+override Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageInputValidator.TryValidateBucketNameInternal(string! bucketName, Genbox.SimpleS3.Core.Abstracts.Enums.BucketNameValidationMode mode, out Genbox.SimpleS3.Core.Abstracts.Enums.ValidationStatus status, out string? message) -> bool
+override Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageInputValidator.TryValidateKeyIdInternal(string! keyId, out Genbox.SimpleS3.Core.Abstracts.Enums.ValidationStatus status, out string? message) -> bool
+override Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageInputValidator.TryValidateObjectKeyInternal(string! objectKey, Genbox.SimpleS3.Core.Abstracts.Enums.ObjectKeyValidationMode mode, out Genbox.SimpleS3.Core.Abstracts.Enums.ValidationStatus status, out string? message) -> bool
+static Genbox.SimpleS3.Extensions.GoogleCloudStorage.Extensions.CoreBuilderExtensions.UseGoogleCloudStorage(this Genbox.SimpleS3.Core.Abstracts.ICoreBuilder! clientBuilder) -> Genbox.SimpleS3.Core.Abstracts.ICoreBuilder!
+static Genbox.SimpleS3.Extensions.GoogleCloudStorage.Extensions.CoreBuilderExtensions.UseGoogleCloudStorage(this Genbox.SimpleS3.Core.Abstracts.ICoreBuilder! clientBuilder, System.Action<Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageConfig!, System.IServiceProvider!>! config) -> Genbox.SimpleS3.Core.Abstracts.ICoreBuilder!
+static Genbox.SimpleS3.Extensions.GoogleCloudStorage.Extensions.CoreBuilderExtensions.UseGoogleCloudStorage(this Genbox.SimpleS3.Core.Abstracts.ICoreBuilder! clientBuilder, System.Action<Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageConfig!>! config) -> Genbox.SimpleS3.Core.Abstracts.ICoreBuilder!
+static Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegionData.Instance.get -> Genbox.SimpleS3.Extensions.GoogleCloudStorage.GoogleCloudStorageRegionData!

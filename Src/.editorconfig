@@ -1,1 +1,13 @@
-# Project-specific EditorConfig overrides belong in this file.
+# Marshallers, post mappers and validators are registered by assembly scanning in SimpleS3CoreServices.
+# MA0182 ignores [UsedImplicitly(ImplicitUseTargetFlags.WithInheritors)] on their interfaces.
+[SimpleS3.Core/Internals/{Marshallers,PostMappers,Validation}/**.cs]
+dotnet_diagnostic.MA0182.severity = none
+
+# The provider packages use these through InternalsVisibleTo, which MA0182 does not see.
+[SimpleS3.ProviderBase/{ProviderClientOwner,ProviderServiceCollectionExtensions}.cs]
+dotnet_diagnostic.MA0182.severity = none
+
+# The overload sets with optional parameters shipped in 3.x. Redesigning them is outside the scope of the 4.0 migration.
+[{SimpleS3.Core.Abstracts,SimpleS3.Core.Common,SimpleS3.Core,SimpleS3.ProviderBase,SimpleS3.AmazonS3,SimpleS3.BackBlazeB2,SimpleS3.GenericS3,SimpleS3.GoogleCloudStorage,SimpleS3.Wasabi,SimpleS3.Extensions.*}/**.cs]
+dotnet_diagnostic.RS0026.severity = none
+dotnet_diagnostic.RS0027.severity = none

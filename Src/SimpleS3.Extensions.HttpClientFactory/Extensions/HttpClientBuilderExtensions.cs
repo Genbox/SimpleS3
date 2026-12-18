@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Net;
 using Genbox.SimpleS3.Core.Common.Validation;
 using Microsoft.Extensions.DependencyInjection;
@@ -28,5 +29,6 @@ public static class HttpClientBuilderExtensions
     public static IHttpClientBuilder UseProxy(this IHttpClientBuilder builder, IWebProxy proxy) => builder.UseProxy(_ => proxy);
 
     /// <summary>Provides the <c>UseProxy</c> API.</summary>
+    [SuppressMessage("Design", "CA1054", Justification = "Shipped convenience overload; the IWebProxy overload covers callers that already have a Uri.")]
     public static IHttpClientBuilder UseProxy(this IHttpClientBuilder builder, string proxyUrl) => builder.UseProxy(new WebProxy(proxyUrl));
 }

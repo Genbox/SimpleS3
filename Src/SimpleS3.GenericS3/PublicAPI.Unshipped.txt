@@ -1,0 +1,12 @@
+#nullable enable
+Genbox.SimpleS3.GenericS3.Extensions.ServiceCollectionExtensions
+Genbox.SimpleS3.GenericS3.GenericS3Client
+Genbox.SimpleS3.GenericS3.GenericS3Client.Dispose() -> void
+Genbox.SimpleS3.GenericS3.GenericS3Client.GenericS3Client(Genbox.SimpleS3.Core.Abstracts.Authentication.IAccessKey? credentials, string! endpoint, string! regionCode, Genbox.SimpleS3.ProviderBase.NetworkConfig? networkConfig = null) -> void
+Genbox.SimpleS3.GenericS3.GenericS3Client.GenericS3Client(Genbox.SimpleS3.Extensions.GenericS3.GenericS3Config! config, Genbox.SimpleS3.Core.Abstracts.Request.INetworkDriver! networkDriver) -> void
+Genbox.SimpleS3.GenericS3.GenericS3Client.GenericS3Client(Genbox.SimpleS3.Extensions.GenericS3.GenericS3Config! config, Genbox.SimpleS3.ProviderBase.NetworkConfig? networkConfig = null) -> void
+Genbox.SimpleS3.GenericS3.GenericS3Client.GenericS3Client(string! keyId, byte[]! accessKey, string! endpoint, string! regionCode, Genbox.SimpleS3.ProviderBase.NetworkConfig? networkConfig = null) -> void
+Genbox.SimpleS3.GenericS3.GenericS3Client.GenericS3Client(string! keyId, string! accessKey, string! endpoint, string! regionCode, Genbox.SimpleS3.ProviderBase.NetworkConfig? networkConfig = null) -> void
+static Genbox.SimpleS3.GenericS3.Extensions.ServiceCollectionExtensions.AddGenericS3(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services) -> Genbox.SimpleS3.ProviderBase.Abstracts.IClientBuilder!
+static Genbox.SimpleS3.GenericS3.Extensions.ServiceCollectionExtensions.AddGenericS3(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, System.Action<Genbox.SimpleS3.Extensions.GenericS3.GenericS3Config!, System.IServiceProvider!>! configure) -> Genbox.SimpleS3.ProviderBase.Abstracts.IClientBuilder!
+static Genbox.SimpleS3.GenericS3.Extensions.ServiceCollectionExtensions.AddGenericS3(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, System.Action<Genbox.SimpleS3.Extensions.GenericS3.GenericS3Config!>! configure) -> Genbox.SimpleS3.ProviderBase.Abstracts.IClientBuilder!

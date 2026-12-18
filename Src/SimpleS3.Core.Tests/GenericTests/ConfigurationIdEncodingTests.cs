@@ -55,7 +55,7 @@ public class ConfigurationIdEncodingTests
         string[] parameters = uri.Query.TrimStart('?').Split('&');
         string encodedId = Assert.Single(parameters, value => value.StartsWith("id=", StringComparison.Ordinal));
         Assert.Equal("id=" + Uri.EscapeDataString(id), encodedId);
-        Assert.Equal(id, Uri.UnescapeDataString(encodedId.Substring(3)));
+        Assert.Equal(id, Uri.UnescapeDataString(encodedId.AsSpan(3)));
         Assert.Single(parameters, value => value == selector || value == selector + "=");
         Assert.DoesNotContain(parameters, value => value.StartsWith("other=", StringComparison.Ordinal));
         Assert.Empty(uri.Fragment);

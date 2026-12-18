@@ -1,0 +1,372 @@
+#nullable enable
+Genbox.SimpleS3.Core.Abstracts.Authentication.IAccessKey
+Genbox.SimpleS3.Core.Abstracts.Authentication.IAccessKey.KeyId.get -> string!
+Genbox.SimpleS3.Core.Abstracts.Authentication.IAccessKey.SecretKey.get -> byte[]!
+Genbox.SimpleS3.Core.Abstracts.Authentication.IAccessKeyProtector
+Genbox.SimpleS3.Core.Abstracts.Authentication.IAccessKeyProtector.ProtectKey(byte[]! key) -> byte[]!
+Genbox.SimpleS3.Core.Abstracts.Authentication.IAccessKeyProtector.UnprotectKey(byte[]! key) -> byte[]!
+Genbox.SimpleS3.Core.Abstracts.Authentication.IAuthorizationBuilder
+Genbox.SimpleS3.Core.Abstracts.Authentication.IAuthorizationBuilder.BuildAuthorization(Genbox.SimpleS3.Core.Abstracts.Request.IRequest! request, string! service) -> void
+Genbox.SimpleS3.Core.Abstracts.Authentication.IChunkedSignatureBuilder
+Genbox.SimpleS3.Core.Abstracts.Authentication.IChunkedSignatureBuilder.CreateChunkSignature(Genbox.SimpleS3.Core.Abstracts.Request.IRequest! request, byte[]! previousSignature, byte[]! content, int offset, int length) -> byte[]!
+Genbox.SimpleS3.Core.Abstracts.Authentication.IScopeBuilder
+Genbox.SimpleS3.Core.Abstracts.Authentication.IScopeBuilder.CreateScope(string! service, System.DateTimeOffset date) -> string!
+Genbox.SimpleS3.Core.Abstracts.Authentication.ISessionAccessKey
+Genbox.SimpleS3.Core.Abstracts.Authentication.ISessionAccessKey.SessionToken.get -> string!
+Genbox.SimpleS3.Core.Abstracts.Authentication.ISignatureBuilder
+Genbox.SimpleS3.Core.Abstracts.Authentication.ISignatureBuilder.CreateSignature(Genbox.SimpleS3.Core.Abstracts.Request.IRequest! request, string! service, bool enablePayloadSignature = true) -> byte[]!
+Genbox.SimpleS3.Core.Abstracts.Authentication.ISigningKeyBuilder
+Genbox.SimpleS3.Core.Abstracts.Authentication.ISigningKeyBuilder.CreateSigningKey(System.DateTimeOffset dateTime, string! service) -> byte[]!
+Genbox.SimpleS3.Core.Abstracts.Authentication.ITrailerSignatureBuilder
+Genbox.SimpleS3.Core.Abstracts.Authentication.ITrailerSignatureBuilder.CreateTrailerSignature(Genbox.SimpleS3.Core.Abstracts.Request.IRequest! request, byte[]! previousSignature) -> byte[]!
+Genbox.SimpleS3.Core.Abstracts.Enums.BucketNameValidationMode
+Genbox.SimpleS3.Core.Abstracts.Enums.BucketNameValidationMode.Default = 2 -> Genbox.SimpleS3.Core.Abstracts.Enums.BucketNameValidationMode
+Genbox.SimpleS3.Core.Abstracts.Enums.BucketNameValidationMode.DefaultStrict = 3 -> Genbox.SimpleS3.Core.Abstracts.Enums.BucketNameValidationMode
+Genbox.SimpleS3.Core.Abstracts.Enums.BucketNameValidationMode.Disabled = 5 -> Genbox.SimpleS3.Core.Abstracts.Enums.BucketNameValidationMode
+Genbox.SimpleS3.Core.Abstracts.Enums.BucketNameValidationMode.DnsLabel = 1 -> Genbox.SimpleS3.Core.Abstracts.Enums.BucketNameValidationMode
+Genbox.SimpleS3.Core.Abstracts.Enums.BucketNameValidationMode.Unknown = 0 -> Genbox.SimpleS3.Core.Abstracts.Enums.BucketNameValidationMode
+Genbox.SimpleS3.Core.Abstracts.Enums.BucketNameValidationMode.Unrestricted = 4 -> Genbox.SimpleS3.Core.Abstracts.Enums.BucketNameValidationMode
+Genbox.SimpleS3.Core.Abstracts.Enums.BucketNameValidationModeExtensions
+Genbox.SimpleS3.Core.Abstracts.Enums.BucketNameValidationModeFormat
+Genbox.SimpleS3.Core.Abstracts.Enums.BucketNameValidationModeFormat.Default = Genbox.SimpleS3.Core.Abstracts.Enums.BucketNameValidationModeFormat.Name | Genbox.SimpleS3.Core.Abstracts.Enums.BucketNameValidationModeFormat.Value -> Genbox.SimpleS3.Core.Abstracts.Enums.BucketNameValidationModeFormat
+Genbox.SimpleS3.Core.Abstracts.Enums.BucketNameValidationModeFormat.Name = 1 -> Genbox.SimpleS3.Core.Abstracts.Enums.BucketNameValidationModeFormat
+Genbox.SimpleS3.Core.Abstracts.Enums.BucketNameValidationModeFormat.None = 0 -> Genbox.SimpleS3.Core.Abstracts.Enums.BucketNameValidationModeFormat
+Genbox.SimpleS3.Core.Abstracts.Enums.BucketNameValidationModeFormat.Value = 2 -> Genbox.SimpleS3.Core.Abstracts.Enums.BucketNameValidationModeFormat
+Genbox.SimpleS3.Core.Abstracts.Enums.Enums
+Genbox.SimpleS3.Core.Abstracts.Enums.Enums.BucketNameValidationMode
+Genbox.SimpleS3.Core.Abstracts.Enums.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.Enums.ObjectKeyValidationMode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.AccessDenied = 1 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.AccountProblem = 2 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.AllAccessDisabled = 3 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.AmbiguousGrantByEmailAddress = 4 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.AuthorizationHeaderMalformed = 5 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.BadDigest = 6 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.BucketAlreadyExists = 7 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.BucketAlreadyOwnedByYou = 8 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.BucketNotEmpty = 9 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.CredentialsNotSupported = 10 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.CrossLocationLoggingProhibited = 11 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.EntityTooLarge = 13 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.EntityTooSmall = 12 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.ExpiredToken = 14 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.IllegalVersioningConfigurationException = 15 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.IncompleteBody = 16 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.IncorrectNumberOfFilesInPostRequest = 17 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.InlineDataTooLarge = 18 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.InternalError = 19 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.InvalidAccessKeyId = 20 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.InvalidAddressingHeader = 21 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.InvalidArgument = 22 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.InvalidBucketAclWithBlockPublicAccessError = 83 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.InvalidBucketAclWithObjectOwnership = 82 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.InvalidBucketName = 23 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.InvalidBucketState = 24 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.InvalidDigest = 25 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.InvalidEncryptionAlgorithmError = 26 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.InvalidLocationConstraint = 27 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.InvalidObjectState = 28 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.InvalidPart = 29 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.InvalidPartOrder = 30 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.InvalidPayer = 31 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.InvalidPolicyDocument = 32 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.InvalidRange = 33 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.InvalidRequest = 34 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.InvalidSOAPRequest = 36 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.InvalidSecurity = 35 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.InvalidStorageClass = 37 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.InvalidTargetBucketForLogging = 38 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.InvalidToken = 39 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.InvalidURI = 40 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.InvalidWriteOffset = 85 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.KeyTooLongError = 41 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.MalformedACLError = 42 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.MalformedPOSTRequest = 43 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.MalformedPolicy = 84 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.MalformedXML = 44 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.MaxMessageLengthExceeded = 45 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.MaxPostPreDataLengthExceededError = 46 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.MetadataTooLarge = 47 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.MethodNotAllowed = 48 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.MissingAttachment = 49 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.MissingContentLength = 50 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.MissingRequestBodyError = 51 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.MissingSecurityElement = 52 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.MissingSecurityHeader = 53 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.NoLoggingStatusForKey = 54 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.NoSuchBucket = 55 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.NoSuchBucketPolicy = 56 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.NoSuchKey = 57 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.NoSuchLifecycleConfiguration = 58 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.NoSuchUpload = 59 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.NoSuchVersion = 60 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.NotImplemented = 61 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.NotSignedUp = 62 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.OperationAborted = 63 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.PermanentRedirect = 64 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.PreconditionFailed = 65 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.Redirect = 66 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.RequestIsNotMultiPartContent = 68 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.RequestTimeTooSkewed = 70 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.RequestTimeout = 69 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.RequestTorrentOfBucketError = 71 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.RestoreAlreadyInProgress = 67 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.ServerSideEncryptionConfigurationNotFoundError = 72 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.ServiceUnavailable = 73 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.SignatureDoesNotMatch = 74 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.SlowDown = 75 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.TemporaryRedirect = 76 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.TokenRefreshRequired = 77 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.TooManyBuckets = 78 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.UnexpectedContent = 79 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.Unknown = 0 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.UnresolvableGrantByEmailAddress = 80 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode.UserKeyMustBeSpecified = 81 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCodeExtensions
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCodeFormat
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCodeFormat.Default = Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCodeFormat.Name | Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCodeFormat.Value -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCodeFormat
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCodeFormat.Name = 1 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCodeFormat
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCodeFormat.None = 0 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCodeFormat
+Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCodeFormat.Value = 2 -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCodeFormat
+Genbox.SimpleS3.Core.Abstracts.Enums.HttpMethodType
+Genbox.SimpleS3.Core.Abstracts.Enums.HttpMethodType.DELETE = 4 -> Genbox.SimpleS3.Core.Abstracts.Enums.HttpMethodType
+Genbox.SimpleS3.Core.Abstracts.Enums.HttpMethodType.GET = 1 -> Genbox.SimpleS3.Core.Abstracts.Enums.HttpMethodType
+Genbox.SimpleS3.Core.Abstracts.Enums.HttpMethodType.HEAD = 3 -> Genbox.SimpleS3.Core.Abstracts.Enums.HttpMethodType
+Genbox.SimpleS3.Core.Abstracts.Enums.HttpMethodType.POST = 5 -> Genbox.SimpleS3.Core.Abstracts.Enums.HttpMethodType
+Genbox.SimpleS3.Core.Abstracts.Enums.HttpMethodType.PUT = 2 -> Genbox.SimpleS3.Core.Abstracts.Enums.HttpMethodType
+Genbox.SimpleS3.Core.Abstracts.Enums.HttpMethodType.Unknown = 0 -> Genbox.SimpleS3.Core.Abstracts.Enums.HttpMethodType
+Genbox.SimpleS3.Core.Abstracts.Enums.NamingMode
+Genbox.SimpleS3.Core.Abstracts.Enums.NamingMode.PathStyle = 2 -> Genbox.SimpleS3.Core.Abstracts.Enums.NamingMode
+Genbox.SimpleS3.Core.Abstracts.Enums.NamingMode.Unknown = 0 -> Genbox.SimpleS3.Core.Abstracts.Enums.NamingMode
+Genbox.SimpleS3.Core.Abstracts.Enums.NamingMode.VirtualHost = 1 -> Genbox.SimpleS3.Core.Abstracts.Enums.NamingMode
+Genbox.SimpleS3.Core.Abstracts.Enums.ObjectKeyValidationMode
+Genbox.SimpleS3.Core.Abstracts.Enums.ObjectKeyValidationMode.AsciiMode = 2 -> Genbox.SimpleS3.Core.Abstracts.Enums.ObjectKeyValidationMode
+Genbox.SimpleS3.Core.Abstracts.Enums.ObjectKeyValidationMode.Default = 5 -> Genbox.SimpleS3.Core.Abstracts.Enums.ObjectKeyValidationMode
+Genbox.SimpleS3.Core.Abstracts.Enums.ObjectKeyValidationMode.DefaultStrict = 4 -> Genbox.SimpleS3.Core.Abstracts.Enums.ObjectKeyValidationMode
+Genbox.SimpleS3.Core.Abstracts.Enums.ObjectKeyValidationMode.Disabled = 7 -> Genbox.SimpleS3.Core.Abstracts.Enums.ObjectKeyValidationMode
+Genbox.SimpleS3.Core.Abstracts.Enums.ObjectKeyValidationMode.ExtendedAsciiMode = 3 -> Genbox.SimpleS3.Core.Abstracts.Enums.ObjectKeyValidationMode
+Genbox.SimpleS3.Core.Abstracts.Enums.ObjectKeyValidationMode.SafeMode = 1 -> Genbox.SimpleS3.Core.Abstracts.Enums.ObjectKeyValidationMode
+Genbox.SimpleS3.Core.Abstracts.Enums.ObjectKeyValidationMode.Unknown = 0 -> Genbox.SimpleS3.Core.Abstracts.Enums.ObjectKeyValidationMode
+Genbox.SimpleS3.Core.Abstracts.Enums.ObjectKeyValidationMode.Unrestricted = 6 -> Genbox.SimpleS3.Core.Abstracts.Enums.ObjectKeyValidationMode
+Genbox.SimpleS3.Core.Abstracts.Enums.ObjectKeyValidationModeExtensions
+Genbox.SimpleS3.Core.Abstracts.Enums.ObjectKeyValidationModeFormat
+Genbox.SimpleS3.Core.Abstracts.Enums.ObjectKeyValidationModeFormat.Default = Genbox.SimpleS3.Core.Abstracts.Enums.ObjectKeyValidationModeFormat.Name | Genbox.SimpleS3.Core.Abstracts.Enums.ObjectKeyValidationModeFormat.Value -> Genbox.SimpleS3.Core.Abstracts.Enums.ObjectKeyValidationModeFormat
+Genbox.SimpleS3.Core.Abstracts.Enums.ObjectKeyValidationModeFormat.Name = 1 -> Genbox.SimpleS3.Core.Abstracts.Enums.ObjectKeyValidationModeFormat
+Genbox.SimpleS3.Core.Abstracts.Enums.ObjectKeyValidationModeFormat.None = 0 -> Genbox.SimpleS3.Core.Abstracts.Enums.ObjectKeyValidationModeFormat
+Genbox.SimpleS3.Core.Abstracts.Enums.ObjectKeyValidationModeFormat.Value = 2 -> Genbox.SimpleS3.Core.Abstracts.Enums.ObjectKeyValidationModeFormat
+Genbox.SimpleS3.Core.Abstracts.Enums.SignatureMode
+Genbox.SimpleS3.Core.Abstracts.Enums.SignatureMode.FullSignature = 2 -> Genbox.SimpleS3.Core.Abstracts.Enums.SignatureMode
+Genbox.SimpleS3.Core.Abstracts.Enums.SignatureMode.StreamingSignature = 3 -> Genbox.SimpleS3.Core.Abstracts.Enums.SignatureMode
+Genbox.SimpleS3.Core.Abstracts.Enums.SignatureMode.Unknown = 0 -> Genbox.SimpleS3.Core.Abstracts.Enums.SignatureMode
+Genbox.SimpleS3.Core.Abstracts.Enums.SignatureMode.Unsigned = 1 -> Genbox.SimpleS3.Core.Abstracts.Enums.SignatureMode
+Genbox.SimpleS3.Core.Abstracts.Enums.ValidationStatus
+Genbox.SimpleS3.Core.Abstracts.Enums.ValidationStatus.NullInput = 2 -> Genbox.SimpleS3.Core.Abstracts.Enums.ValidationStatus
+Genbox.SimpleS3.Core.Abstracts.Enums.ValidationStatus.Ok = 1 -> Genbox.SimpleS3.Core.Abstracts.Enums.ValidationStatus
+Genbox.SimpleS3.Core.Abstracts.Enums.ValidationStatus.ReservedName = 5 -> Genbox.SimpleS3.Core.Abstracts.Enums.ValidationStatus
+Genbox.SimpleS3.Core.Abstracts.Enums.ValidationStatus.Unknown = 0 -> Genbox.SimpleS3.Core.Abstracts.Enums.ValidationStatus
+Genbox.SimpleS3.Core.Abstracts.Enums.ValidationStatus.WrongFormat = 4 -> Genbox.SimpleS3.Core.Abstracts.Enums.ValidationStatus
+Genbox.SimpleS3.Core.Abstracts.Enums.ValidationStatus.WrongLength = 3 -> Genbox.SimpleS3.Core.Abstracts.Enums.ValidationStatus
+Genbox.SimpleS3.Core.Abstracts.Factories.IMarshalFactory
+Genbox.SimpleS3.Core.Abstracts.Factories.IMarshalFactory.MarshalRequest<TRequest>(Genbox.SimpleS3.Core.Abstracts.SimpleS3Config! config, TRequest request) -> System.IO.Stream?
+Genbox.SimpleS3.Core.Abstracts.Factories.IMarshalFactory.MarshalResponse<TResponse>(Genbox.SimpleS3.Core.Abstracts.SimpleS3Config! config, TResponse response, System.Collections.Generic.IDictionary<string!, string!>! headers, Genbox.SimpleS3.Core.Abstracts.Response.ContentStream! responseStream) -> void
+Genbox.SimpleS3.Core.Abstracts.Factories.IMarshalFactory.ReadsBody<TResponse>() -> bool
+Genbox.SimpleS3.Core.Abstracts.Factories.IPostMapperFactory
+Genbox.SimpleS3.Core.Abstracts.Factories.IPostMapperFactory.PostMap<TRequest, TResponse>(Genbox.SimpleS3.Core.Abstracts.SimpleS3Config! config, TRequest request, TResponse response) -> void
+Genbox.SimpleS3.Core.Abstracts.Factories.IRequestValidatorFactory
+Genbox.SimpleS3.Core.Abstracts.Factories.IRequestValidatorFactory.ValidateAndThrow<T>(T obj) -> void
+Genbox.SimpleS3.Core.Abstracts.ICoreBuilder
+Genbox.SimpleS3.Core.Abstracts.ICoreBuilder.Name.get -> string!
+Genbox.SimpleS3.Core.Abstracts.ICoreBuilder.Services.get -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+Genbox.SimpleS3.Core.Abstracts.Provider.IEndpointBuilder
+Genbox.SimpleS3.Core.Abstracts.Provider.IEndpointBuilder.GetEndpoint(Genbox.SimpleS3.Core.Abstracts.Request.IRequest! request) -> Genbox.SimpleS3.Core.Abstracts.Provider.IEndpointData!
+Genbox.SimpleS3.Core.Abstracts.Provider.IEndpointData
+Genbox.SimpleS3.Core.Abstracts.Provider.IEndpointData.Endpoint.get -> string!
+Genbox.SimpleS3.Core.Abstracts.Provider.IEndpointData.Host.get -> string!
+Genbox.SimpleS3.Core.Abstracts.Provider.IInputValidator
+Genbox.SimpleS3.Core.Abstracts.Provider.IInputValidator.TryValidateAccessKey(byte[]? accessKey, out Genbox.SimpleS3.Core.Abstracts.Enums.ValidationStatus status, out string? message) -> bool
+Genbox.SimpleS3.Core.Abstracts.Provider.IInputValidator.TryValidateBucketName(string? bucketName, Genbox.SimpleS3.Core.Abstracts.Enums.BucketNameValidationMode mode, out Genbox.SimpleS3.Core.Abstracts.Enums.ValidationStatus status, out string? message) -> bool
+Genbox.SimpleS3.Core.Abstracts.Provider.IInputValidator.TryValidateKeyId(string? keyId, out Genbox.SimpleS3.Core.Abstracts.Enums.ValidationStatus status, out string? message) -> bool
+Genbox.SimpleS3.Core.Abstracts.Provider.IInputValidator.TryValidateObjectKey(string? objectKey, Genbox.SimpleS3.Core.Abstracts.Enums.ObjectKeyValidationMode mode, out Genbox.SimpleS3.Core.Abstracts.Enums.ValidationStatus status, out string? message) -> bool
+Genbox.SimpleS3.Core.Abstracts.Region.IRegionConverter
+Genbox.SimpleS3.Core.Abstracts.Region.IRegionConverter.GetRegion(int enumValue) -> Genbox.SimpleS3.Core.Abstracts.Region.IRegionInfo!
+Genbox.SimpleS3.Core.Abstracts.Region.IRegionConverter.GetRegion(string! regionCode) -> Genbox.SimpleS3.Core.Abstracts.Region.IRegionInfo!
+Genbox.SimpleS3.Core.Abstracts.Region.IRegionData
+Genbox.SimpleS3.Core.Abstracts.Region.IRegionData.GetRegions() -> System.Collections.Generic.IEnumerable<Genbox.SimpleS3.Core.Abstracts.Region.IRegionInfo!>!
+Genbox.SimpleS3.Core.Abstracts.Region.IRegionInfo
+Genbox.SimpleS3.Core.Abstracts.Region.IRegionInfo.Code.get -> string!
+Genbox.SimpleS3.Core.Abstracts.Region.IRegionInfo.EnumValue.get -> System.Enum!
+Genbox.SimpleS3.Core.Abstracts.Region.IRegionInfo.Name.get -> string!
+Genbox.SimpleS3.Core.Abstracts.Region.RegionInfo
+Genbox.SimpleS3.Core.Abstracts.Region.RegionInfo.Code.get -> string!
+Genbox.SimpleS3.Core.Abstracts.Region.RegionInfo.EnumValue.get -> System.Enum!
+Genbox.SimpleS3.Core.Abstracts.Region.RegionInfo.Name.get -> string!
+Genbox.SimpleS3.Core.Abstracts.Region.RegionInfo.RegionInfo(System.Enum! enumValue, string! code, string! name) -> void
+Genbox.SimpleS3.Core.Abstracts.Request.INetworkDriver
+Genbox.SimpleS3.Core.Abstracts.Request.INetworkDriver.SendRequestAsync<T>(Genbox.SimpleS3.Core.Abstracts.Request.IRequest! request, string! url, System.IO.Stream? requestStream, System.Threading.CancellationToken token = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Genbox.SimpleS3.Core.Abstracts.Response.HttpResponse>!
+Genbox.SimpleS3.Core.Abstracts.Request.IRequest
+Genbox.SimpleS3.Core.Abstracts.Request.IRequest.Headers.get -> System.Collections.Generic.IReadOnlyDictionary<string!, string!>!
+Genbox.SimpleS3.Core.Abstracts.Request.IRequest.Method.get -> Genbox.SimpleS3.Core.Abstracts.Enums.HttpMethodType
+Genbox.SimpleS3.Core.Abstracts.Request.IRequest.QueryParameters.get -> System.Collections.Generic.IReadOnlyDictionary<string!, string!>!
+Genbox.SimpleS3.Core.Abstracts.Request.IRequest.RequestId.get -> System.Guid
+Genbox.SimpleS3.Core.Abstracts.Request.IRequest.RequestId.set -> void
+Genbox.SimpleS3.Core.Abstracts.Request.IRequest.SetHeader(string! key, string! value) -> void
+Genbox.SimpleS3.Core.Abstracts.Request.IRequest.SetQueryParameter(string! key, string! value) -> void
+Genbox.SimpleS3.Core.Abstracts.Request.IRequest.Timestamp.get -> System.DateTimeOffset
+Genbox.SimpleS3.Core.Abstracts.Request.IRequest.Timestamp.set -> void
+Genbox.SimpleS3.Core.Abstracts.Request.IRequestHandler
+Genbox.SimpleS3.Core.Abstracts.Request.IRequestHandler.SendRequestAsync<TReq, TResp>(TReq request, System.Threading.CancellationToken token = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<TResp>!
+Genbox.SimpleS3.Core.Abstracts.Request.IRequestMarshal
+Genbox.SimpleS3.Core.Abstracts.Request.IRequestMarshal<T>
+Genbox.SimpleS3.Core.Abstracts.Request.IRequestMarshal<T>.MarshalRequest(T request, Genbox.SimpleS3.Core.Abstracts.SimpleS3Config! config) -> System.IO.Stream?
+Genbox.SimpleS3.Core.Abstracts.Request.IRequestTrailers
+Genbox.SimpleS3.Core.Abstracts.Request.IRequestTrailers.SetTrailer(string! key, string! value) -> void
+Genbox.SimpleS3.Core.Abstracts.Request.IRequestTrailers.Trailers.get -> System.Collections.Generic.IReadOnlyDictionary<string!, string!>!
+Genbox.SimpleS3.Core.Abstracts.Request.IResponseHandler
+Genbox.SimpleS3.Core.Abstracts.Request.IResponseHandler.HandleResponseAsync<TReq, TResp>(TReq request, string! url, System.IO.Stream? requestStream, System.Threading.CancellationToken token) -> System.Threading.Tasks.Task<TResp>!
+Genbox.SimpleS3.Core.Abstracts.Request.ISignedRequestHandler
+Genbox.SimpleS3.Core.Abstracts.Request.ISignedRequestHandler.SendRequestAsync<TResp>(string! url, Genbox.SimpleS3.Core.Abstracts.Enums.HttpMethodType httpMethod, System.IO.Stream? content = null, System.Collections.Generic.IDictionary<string!, string!>? headers = null, System.Threading.CancellationToken token = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<TResp>!
+Genbox.SimpleS3.Core.Abstracts.Request.ISignedRequestHandler.SignRequest<TReq>(TReq request, System.TimeSpan expiresIn) -> string!
+Genbox.SimpleS3.Core.Abstracts.Response.ContentStream
+Genbox.SimpleS3.Core.Abstracts.Response.ContentStream.ContentStream(System.IO.Stream! stream, long? length, System.IDisposable? owner = null) -> void
+Genbox.SimpleS3.Core.Abstracts.Response.ContentStream.HasLength.get -> bool
+Genbox.SimpleS3.Core.Abstracts.Response.HttpResponse
+Genbox.SimpleS3.Core.Abstracts.Response.HttpResponse.Content.get -> Genbox.SimpleS3.Core.Abstracts.Response.ContentStream?
+Genbox.SimpleS3.Core.Abstracts.Response.HttpResponse.Headers.get -> System.Collections.Generic.IDictionary<string!, string!>!
+Genbox.SimpleS3.Core.Abstracts.Response.HttpResponse.HttpResponse() -> void
+Genbox.SimpleS3.Core.Abstracts.Response.HttpResponse.HttpResponse(Genbox.SimpleS3.Core.Abstracts.Response.ContentStream? content, System.Collections.Generic.IDictionary<string!, string!>! headers, int statusCode) -> void
+Genbox.SimpleS3.Core.Abstracts.Response.HttpResponse.StatusCode.get -> int
+Genbox.SimpleS3.Core.Abstracts.Response.IError
+Genbox.SimpleS3.Core.Abstracts.Response.IError.Code.get -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+Genbox.SimpleS3.Core.Abstracts.Response.IError.Data.get -> System.Collections.Generic.IDictionary<string!, string!>!
+Genbox.SimpleS3.Core.Abstracts.Response.IError.GetErrorDetails() -> string!
+Genbox.SimpleS3.Core.Abstracts.Response.IError.Message.get -> string!
+Genbox.SimpleS3.Core.Abstracts.Response.IHeaderResponseMarshal<TResponse>
+Genbox.SimpleS3.Core.Abstracts.Response.IHeaderResponseMarshal<TResponse>.MarshalResponse(Genbox.SimpleS3.Core.Abstracts.SimpleS3Config! config, TResponse response, System.Collections.Generic.IDictionary<string!, string!>! headers) -> void
+Genbox.SimpleS3.Core.Abstracts.Response.IPostMapper
+Genbox.SimpleS3.Core.Abstracts.Response.IPostMapper<TRequest, TResponse>
+Genbox.SimpleS3.Core.Abstracts.Response.IPostMapper<TRequest, TResponse>.PostMap(TRequest request, TResponse response) -> void
+Genbox.SimpleS3.Core.Abstracts.Response.IResponse
+Genbox.SimpleS3.Core.Abstracts.Response.IResponse.ConnectionClosed.get -> bool
+Genbox.SimpleS3.Core.Abstracts.Response.IResponse.ConnectionClosed.set -> void
+Genbox.SimpleS3.Core.Abstracts.Response.IResponse.ContentLength.get -> long
+Genbox.SimpleS3.Core.Abstracts.Response.IResponse.ContentLength.set -> void
+Genbox.SimpleS3.Core.Abstracts.Response.IResponse.Date.get -> System.DateTimeOffset
+Genbox.SimpleS3.Core.Abstracts.Response.IResponse.Date.set -> void
+Genbox.SimpleS3.Core.Abstracts.Response.IResponse.Error.get -> Genbox.SimpleS3.Core.Abstracts.Response.IError?
+Genbox.SimpleS3.Core.Abstracts.Response.IResponse.Error.set -> void
+Genbox.SimpleS3.Core.Abstracts.Response.IResponse.IsSuccess.get -> bool
+Genbox.SimpleS3.Core.Abstracts.Response.IResponse.IsSuccess.set -> void
+Genbox.SimpleS3.Core.Abstracts.Response.IResponse.RequestId.get -> string?
+Genbox.SimpleS3.Core.Abstracts.Response.IResponse.RequestId.set -> void
+Genbox.SimpleS3.Core.Abstracts.Response.IResponse.ResponseId.get -> string?
+Genbox.SimpleS3.Core.Abstracts.Response.IResponse.ResponseId.set -> void
+Genbox.SimpleS3.Core.Abstracts.Response.IResponse.Server.get -> string?
+Genbox.SimpleS3.Core.Abstracts.Response.IResponse.Server.set -> void
+Genbox.SimpleS3.Core.Abstracts.Response.IResponse.StatusCode.get -> int
+Genbox.SimpleS3.Core.Abstracts.Response.IResponse.StatusCode.set -> void
+Genbox.SimpleS3.Core.Abstracts.Response.IResponseMarshal
+Genbox.SimpleS3.Core.Abstracts.Response.IResponseMarshal<TResponse>
+Genbox.SimpleS3.Core.Abstracts.Response.IResponseMarshal<TResponse>.MarshalResponse(Genbox.SimpleS3.Core.Abstracts.SimpleS3Config! config, TResponse response, System.Collections.Generic.IDictionary<string!, string!>! headers, Genbox.SimpleS3.Core.Abstracts.Response.ContentStream! responseStream) -> void
+Genbox.SimpleS3.Core.Abstracts.ServiceBuilderBase
+Genbox.SimpleS3.Core.Abstracts.ServiceBuilderBase.Name.get -> string!
+Genbox.SimpleS3.Core.Abstracts.ServiceBuilderBase.ServiceBuilderBase(Microsoft.Extensions.DependencyInjection.IServiceCollection! services, string? name = null) -> void
+Genbox.SimpleS3.Core.Abstracts.ServiceBuilderBase.Services.get -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+Genbox.SimpleS3.Core.Abstracts.SimpleS3Config
+Genbox.SimpleS3.Core.Abstracts.SimpleS3Config.AlwaysCalculateContentMd5.get -> bool
+Genbox.SimpleS3.Core.Abstracts.SimpleS3Config.AlwaysCalculateContentMd5.set -> void
+Genbox.SimpleS3.Core.Abstracts.SimpleS3Config.AutoUrlDecodeResponses.get -> bool
+Genbox.SimpleS3.Core.Abstracts.SimpleS3Config.AutoUrlDecodeResponses.set -> void
+Genbox.SimpleS3.Core.Abstracts.SimpleS3Config.BucketNameValidationMode.get -> Genbox.SimpleS3.Core.Abstracts.Enums.BucketNameValidationMode
+Genbox.SimpleS3.Core.Abstracts.SimpleS3Config.BucketNameValidationMode.set -> void
+Genbox.SimpleS3.Core.Abstracts.SimpleS3Config.Credentials.get -> Genbox.SimpleS3.Core.Abstracts.Authentication.IAccessKey?
+Genbox.SimpleS3.Core.Abstracts.SimpleS3Config.Credentials.set -> void
+Genbox.SimpleS3.Core.Abstracts.SimpleS3Config.Endpoint.get -> string!
+Genbox.SimpleS3.Core.Abstracts.SimpleS3Config.Endpoint.set -> void
+Genbox.SimpleS3.Core.Abstracts.SimpleS3Config.LogSensitiveMaterial.get -> bool
+Genbox.SimpleS3.Core.Abstracts.SimpleS3Config.LogSensitiveMaterial.set -> void
+Genbox.SimpleS3.Core.Abstracts.SimpleS3Config.NamingMode.get -> Genbox.SimpleS3.Core.Abstracts.Enums.NamingMode
+Genbox.SimpleS3.Core.Abstracts.SimpleS3Config.NamingMode.set -> void
+Genbox.SimpleS3.Core.Abstracts.SimpleS3Config.ObjectKeyValidationMode.get -> Genbox.SimpleS3.Core.Abstracts.Enums.ObjectKeyValidationMode
+Genbox.SimpleS3.Core.Abstracts.SimpleS3Config.ObjectKeyValidationMode.set -> void
+Genbox.SimpleS3.Core.Abstracts.SimpleS3Config.PayloadSignatureMode.get -> Genbox.SimpleS3.Core.Abstracts.Enums.SignatureMode
+Genbox.SimpleS3.Core.Abstracts.SimpleS3Config.PayloadSignatureMode.set -> void
+Genbox.SimpleS3.Core.Abstracts.SimpleS3Config.ProviderName.get -> string!
+Genbox.SimpleS3.Core.Abstracts.SimpleS3Config.ProviderName.set -> void
+Genbox.SimpleS3.Core.Abstracts.SimpleS3Config.RegionCode.get -> string!
+Genbox.SimpleS3.Core.Abstracts.SimpleS3Config.RegionCode.set -> void
+Genbox.SimpleS3.Core.Abstracts.SimpleS3Config.SimpleS3Config() -> void
+Genbox.SimpleS3.Core.Abstracts.SimpleS3Config.SimpleS3Config(Genbox.SimpleS3.Core.Abstracts.Authentication.IAccessKey? credentials, string! endpoint, string! regionCode) -> void
+Genbox.SimpleS3.Core.Abstracts.SimpleS3Config.SimpleS3Config(string! providerName, string! endpoint) -> void
+Genbox.SimpleS3.Core.Abstracts.SimpleS3Config.StreamingChunkSize.get -> int
+Genbox.SimpleS3.Core.Abstracts.SimpleS3Config.StreamingChunkSize.set -> void
+Genbox.SimpleS3.Core.Abstracts.SimpleS3Config.ThrowExceptionOnError.get -> bool
+Genbox.SimpleS3.Core.Abstracts.SimpleS3Config.ThrowExceptionOnError.set -> void
+Genbox.SimpleS3.Core.Abstracts.SimpleS3Config.UseTls.get -> bool
+Genbox.SimpleS3.Core.Abstracts.SimpleS3Config.UseTls.set -> void
+Genbox.SimpleS3.Core.Abstracts.Wrappers.IRequestStreamWrapper
+Genbox.SimpleS3.Core.Abstracts.Wrappers.IRequestStreamWrapper.IsSupported(Genbox.SimpleS3.Core.Abstracts.Request.IRequest! request) -> bool
+Genbox.SimpleS3.Core.Abstracts.Wrappers.IRequestStreamWrapper.Wrap(System.IO.Stream! input, Genbox.SimpleS3.Core.Abstracts.Request.IRequest! request) -> System.IO.Stream!
+Genbox.SimpleS3.Core.Abstracts.Wrappers.IRequestWrapper
+Genbox.SimpleS3.Core.Abstracts.Wrappers.IRequestWrapper.IsSupported(Genbox.SimpleS3.Core.Abstracts.Request.IRequest! request) -> bool
+Genbox.SimpleS3.Core.Abstracts.Wrappers.IRequestWrapper.Wrap(System.IO.Stream! input, Genbox.SimpleS3.Core.Abstracts.Request.IRequest! request) -> System.IO.Stream!
+Genbox.SimpleS3.Core.Abstracts.Wrappers.IResponseStreamWrapper
+Genbox.SimpleS3.Core.Abstracts.Wrappers.IResponseStreamWrapper.IsSupported(Genbox.SimpleS3.Core.Abstracts.Response.IResponse! response) -> bool
+Genbox.SimpleS3.Core.Abstracts.Wrappers.IResponseStreamWrapper.Wrap(System.IO.Stream! input, Genbox.SimpleS3.Core.Abstracts.Response.IResponse! response) -> System.IO.Stream!
+Genbox.SimpleS3.Core.Abstracts.Wrappers.IResponseWrapper
+Genbox.SimpleS3.Core.Abstracts.Wrappers.IResponseWrapper.IsSupported(Genbox.SimpleS3.Core.Abstracts.Response.IResponse! response) -> bool
+Genbox.SimpleS3.Core.Abstracts.Wrappers.IResponseWrapper.Wrap(Genbox.SimpleS3.Core.Abstracts.Response.ContentStream! input, Genbox.SimpleS3.Core.Abstracts.Response.IResponse! response) -> Genbox.SimpleS3.Core.Abstracts.Response.ContentStream!
+const Genbox.SimpleS3.Core.Abstracts.Enums.Enums.BucketNameValidationMode.IsFlagEnum = false -> bool
+const Genbox.SimpleS3.Core.Abstracts.Enums.Enums.BucketNameValidationMode.MemberCount = 6 -> int
+const Genbox.SimpleS3.Core.Abstracts.Enums.Enums.ErrorCode.IsFlagEnum = false -> bool
+const Genbox.SimpleS3.Core.Abstracts.Enums.Enums.ErrorCode.MemberCount = 86 -> int
+const Genbox.SimpleS3.Core.Abstracts.Enums.Enums.ObjectKeyValidationMode.IsFlagEnum = false -> bool
+const Genbox.SimpleS3.Core.Abstracts.Enums.Enums.ObjectKeyValidationMode.MemberCount = 8 -> int
+override Genbox.SimpleS3.Core.Abstracts.Response.ContentStream.CanRead.get -> bool
+override Genbox.SimpleS3.Core.Abstracts.Response.ContentStream.CanSeek.get -> bool
+override Genbox.SimpleS3.Core.Abstracts.Response.ContentStream.CanWrite.get -> bool
+override Genbox.SimpleS3.Core.Abstracts.Response.ContentStream.CopyToAsync(System.IO.Stream! destination, int bufferSize, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task!
+override Genbox.SimpleS3.Core.Abstracts.Response.ContentStream.Dispose(bool disposing) -> void
+override Genbox.SimpleS3.Core.Abstracts.Response.ContentStream.Flush() -> void
+override Genbox.SimpleS3.Core.Abstracts.Response.ContentStream.FlushAsync(System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task!
+override Genbox.SimpleS3.Core.Abstracts.Response.ContentStream.Length.get -> long
+override Genbox.SimpleS3.Core.Abstracts.Response.ContentStream.Position.get -> long
+override Genbox.SimpleS3.Core.Abstracts.Response.ContentStream.Position.set -> void
+override Genbox.SimpleS3.Core.Abstracts.Response.ContentStream.Read(byte[]! buffer, int offset, int count) -> int
+override Genbox.SimpleS3.Core.Abstracts.Response.ContentStream.ReadAsync(byte[]! buffer, int offset, int count, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<int>!
+override Genbox.SimpleS3.Core.Abstracts.Response.ContentStream.Seek(long offset, System.IO.SeekOrigin origin) -> long
+override Genbox.SimpleS3.Core.Abstracts.Response.ContentStream.SetLength(long value) -> void
+override Genbox.SimpleS3.Core.Abstracts.Response.ContentStream.Write(byte[]! buffer, int offset, int count) -> void
+override Genbox.SimpleS3.Core.Abstracts.Response.ContentStream.WriteAsync(byte[]! buffer, int offset, int count, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task!
+static Genbox.SimpleS3.Core.Abstracts.Enums.BucketNameValidationModeExtensions.GetString(this Genbox.SimpleS3.Core.Abstracts.Enums.BucketNameValidationMode value) -> string!
+static Genbox.SimpleS3.Core.Abstracts.Enums.BucketNameValidationModeExtensions.GetString(this Genbox.SimpleS3.Core.Abstracts.Enums.BucketNameValidationMode value, Genbox.SimpleS3.Core.Abstracts.Enums.BucketNameValidationModeFormat format = Genbox.SimpleS3.Core.Abstracts.Enums.BucketNameValidationModeFormat.Default) -> string!
+static Genbox.SimpleS3.Core.Abstracts.Enums.BucketNameValidationModeExtensions.GetUnderlyingValue(this Genbox.SimpleS3.Core.Abstracts.Enums.BucketNameValidationMode value) -> int
+static Genbox.SimpleS3.Core.Abstracts.Enums.BucketNameValidationModeExtensions.TryGetUnderlyingValue(this Genbox.SimpleS3.Core.Abstracts.Enums.BucketNameValidationMode value, out int underlyingValue) -> bool
+static Genbox.SimpleS3.Core.Abstracts.Enums.Enums.BucketNameValidationMode.GetMemberNames() -> string![]!
+static Genbox.SimpleS3.Core.Abstracts.Enums.Enums.BucketNameValidationMode.GetMemberValues() -> Genbox.SimpleS3.Core.Abstracts.Enums.BucketNameValidationMode[]!
+static Genbox.SimpleS3.Core.Abstracts.Enums.Enums.BucketNameValidationMode.GetUnderlyingValues() -> int[]!
+static Genbox.SimpleS3.Core.Abstracts.Enums.Enums.BucketNameValidationMode.IsDefined(Genbox.SimpleS3.Core.Abstracts.Enums.BucketNameValidationMode input) -> bool
+static Genbox.SimpleS3.Core.Abstracts.Enums.Enums.BucketNameValidationMode.Parse(string! value, Genbox.SimpleS3.Core.Abstracts.Enums.BucketNameValidationModeFormat format = Genbox.SimpleS3.Core.Abstracts.Enums.BucketNameValidationModeFormat.Default, System.StringComparison comparison = System.StringComparison.Ordinal) -> Genbox.SimpleS3.Core.Abstracts.Enums.BucketNameValidationMode
+static Genbox.SimpleS3.Core.Abstracts.Enums.Enums.BucketNameValidationMode.TryParse(string! value, out Genbox.SimpleS3.Core.Abstracts.Enums.BucketNameValidationMode result, Genbox.SimpleS3.Core.Abstracts.Enums.BucketNameValidationModeFormat format = Genbox.SimpleS3.Core.Abstracts.Enums.BucketNameValidationModeFormat.Default, System.StringComparison comparison = System.StringComparison.Ordinal) -> bool
+static Genbox.SimpleS3.Core.Abstracts.Enums.Enums.ErrorCode.GetMemberNames() -> string![]!
+static Genbox.SimpleS3.Core.Abstracts.Enums.Enums.ErrorCode.GetMemberValues() -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode[]!
+static Genbox.SimpleS3.Core.Abstracts.Enums.Enums.ErrorCode.GetUnderlyingValues() -> int[]!
+static Genbox.SimpleS3.Core.Abstracts.Enums.Enums.ErrorCode.IsDefined(Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode input) -> bool
+static Genbox.SimpleS3.Core.Abstracts.Enums.Enums.ErrorCode.Parse(string! value, Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCodeFormat format = Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCodeFormat.Default, System.StringComparison comparison = System.StringComparison.Ordinal) -> Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode
+static Genbox.SimpleS3.Core.Abstracts.Enums.Enums.ErrorCode.TryParse(string! value, out Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode result, Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCodeFormat format = Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCodeFormat.Default, System.StringComparison comparison = System.StringComparison.Ordinal) -> bool
+static Genbox.SimpleS3.Core.Abstracts.Enums.Enums.ObjectKeyValidationMode.GetMemberNames() -> string![]!
+static Genbox.SimpleS3.Core.Abstracts.Enums.Enums.ObjectKeyValidationMode.GetMemberValues() -> Genbox.SimpleS3.Core.Abstracts.Enums.ObjectKeyValidationMode[]!
+static Genbox.SimpleS3.Core.Abstracts.Enums.Enums.ObjectKeyValidationMode.GetUnderlyingValues() -> int[]!
+static Genbox.SimpleS3.Core.Abstracts.Enums.Enums.ObjectKeyValidationMode.IsDefined(Genbox.SimpleS3.Core.Abstracts.Enums.ObjectKeyValidationMode input) -> bool
+static Genbox.SimpleS3.Core.Abstracts.Enums.Enums.ObjectKeyValidationMode.Parse(string! value, Genbox.SimpleS3.Core.Abstracts.Enums.ObjectKeyValidationModeFormat format = Genbox.SimpleS3.Core.Abstracts.Enums.ObjectKeyValidationModeFormat.Default, System.StringComparison comparison = System.StringComparison.Ordinal) -> Genbox.SimpleS3.Core.Abstracts.Enums.ObjectKeyValidationMode
+static Genbox.SimpleS3.Core.Abstracts.Enums.Enums.ObjectKeyValidationMode.TryParse(string! value, out Genbox.SimpleS3.Core.Abstracts.Enums.ObjectKeyValidationMode result, Genbox.SimpleS3.Core.Abstracts.Enums.ObjectKeyValidationModeFormat format = Genbox.SimpleS3.Core.Abstracts.Enums.ObjectKeyValidationModeFormat.Default, System.StringComparison comparison = System.StringComparison.Ordinal) -> bool
+static Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCodeExtensions.GetString(this Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode value) -> string!
+static Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCodeExtensions.GetString(this Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode value, Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCodeFormat format = Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCodeFormat.Default) -> string!
+static Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCodeExtensions.GetUnderlyingValue(this Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode value) -> int
+static Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCodeExtensions.TryGetUnderlyingValue(this Genbox.SimpleS3.Core.Abstracts.Enums.ErrorCode value, out int underlyingValue) -> bool
+static Genbox.SimpleS3.Core.Abstracts.Enums.ObjectKeyValidationModeExtensions.GetString(this Genbox.SimpleS3.Core.Abstracts.Enums.ObjectKeyValidationMode value) -> string!
+static Genbox.SimpleS3.Core.Abstracts.Enums.ObjectKeyValidationModeExtensions.GetString(this Genbox.SimpleS3.Core.Abstracts.Enums.ObjectKeyValidationMode value, Genbox.SimpleS3.Core.Abstracts.Enums.ObjectKeyValidationModeFormat format = Genbox.SimpleS3.Core.Abstracts.Enums.ObjectKeyValidationModeFormat.Default) -> string!
+static Genbox.SimpleS3.Core.Abstracts.Enums.ObjectKeyValidationModeExtensions.GetUnderlyingValue(this Genbox.SimpleS3.Core.Abstracts.Enums.ObjectKeyValidationMode value) -> int
+static Genbox.SimpleS3.Core.Abstracts.Enums.ObjectKeyValidationModeExtensions.TryGetUnderlyingValue(this Genbox.SimpleS3.Core.Abstracts.Enums.ObjectKeyValidationMode value, out int underlyingValue) -> bool
+static Genbox.SimpleS3.Core.Abstracts.Response.ContentStream.Null.get -> Genbox.SimpleS3.Core.Abstracts.Response.ContentStream!
+static Genbox.SimpleS3.Core.Abstracts.ServiceBuilderBase.DefaultName.get -> string!

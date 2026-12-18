@@ -1,7 +1,6 @@
-<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Genbox.Sdk.Library">
 
-  <!-- Do not import Imports\Tests.props: this is a shared helper library, and the import makes it a runnable test project that fails because it contains no tests. -->
-
+  <!--Shared xUnit base classes and drivers for the test projects. Not a test project itself.-->
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <IsPackable>false</IsPackable>
@@ -10,29 +9,24 @@
   <ItemGroup>
     <Using Include="Xunit" />
     <AssemblyAttribute Include="System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverageAttribute" />
+    <Content Include="../../Config.json" Link="Config.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>
-    <Content Include="..\..\Config.json" Link="Config.json">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
+    <PackageReference Include="MartinCostello.Logging.XUnit.v3" Version="0.7.1" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="10.0.16" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.16" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Configuration" Version="10.0.16" />
+    <PackageReference Include="xunit.v3.assert" Version="4.0.4" PrivateAssets="all" />
+    <PackageReference Include="xunit.v3.extensibility.core" Version="4.0.4" PrivateAssets="all" />
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="MartinCostello.Logging.XUnit.V3" />
-    <PackageReference Include="Microsoft.Extensions.Configuration.Json" />
-    <PackageReference Include="Microsoft.Extensions.Logging.Configuration" />
-    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
-    <PackageReference Include="xunit.v3.extensibility.core" PrivateAssets="all" />
-    <PackageReference Include="xunit.v3.assert" PrivateAssets="all" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <ProjectReference Include="..\SimpleS3.Extensions.HttpClientFactory.Polly\SimpleS3.Extensions.HttpClientFactory.Polly.csproj" />
-    <ProjectReference Include="..\SimpleS3.Extensions.HttpClientFactory\SimpleS3.Extensions.HttpClientFactory.csproj" />
-    <ProjectReference Include="..\SimpleS3.Extensions.ProfileManager\SimpleS3.Extensions.ProfileManager.csproj" />
-    <ProjectReference Include="..\SimpleS3.Core\SimpleS3.Core.csproj" />
-    <ProjectReference Include="..\SimpleS3.ProviderBase\SimpleS3.ProviderBase.csproj" />
+    <ProjectReference Include="../SimpleS3.Core/SimpleS3.Core.csproj" />
+    <ProjectReference Include="../SimpleS3.Extensions.HttpClientFactory/SimpleS3.Extensions.HttpClientFactory.csproj" />
+    <ProjectReference Include="../SimpleS3.Extensions.HttpClientFactory.Polly/SimpleS3.Extensions.HttpClientFactory.Polly.csproj" />
+    <ProjectReference Include="../SimpleS3.Extensions.ProfileManager/SimpleS3.Extensions.ProfileManager.csproj" />
+    <ProjectReference Include="../SimpleS3.ProviderBase/SimpleS3.ProviderBase.csproj" />
   </ItemGroup>
 
 </Project>

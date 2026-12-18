@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using Genbox.SimpleS3.Core.Abstracts;
 using Genbox.SimpleS3.Core.Abstracts.Request;
 using Genbox.SimpleS3.Core.Common.Misc;
@@ -6,6 +7,7 @@ using Genbox.SimpleS3.Core.Network.Requests.Objects;
 
 namespace Genbox.SimpleS3.Core.Internals.Marshallers.Requests.Objects;
 
+[SuppressMessage("Security", "S5332", Justification = "The HTTP URI is the namespace mandated by the S3 XML protocol, not a network endpoint.")]
 internal sealed class UpdateObjectEncryptionRequestMarshal : IRequestMarshal<UpdateObjectEncryptionRequest>
 {
     public Stream MarshalRequest(UpdateObjectEncryptionRequest request, SimpleS3Config config)

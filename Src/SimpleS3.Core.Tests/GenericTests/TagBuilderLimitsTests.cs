@@ -49,6 +49,6 @@ public class TagBuilderLimitsTests
         Dictionary<string, string> values = Enumerable.Range(0, 11).ToDictionary(i => $"key{i}", _ => "value", StringComparer.Ordinal);
         PutObjectTaggingRequest request = new PutObjectTaggingRequest("bucket", "key", values);
 
-        Assert.Throws<InvalidOperationException>(() => new PutObjectTaggingRequestMarshal().MarshalRequest(request, new SimpleS3Config()));
+        Assert.Throws<InvalidOperationException>(() => new PutObjectTaggingRequestMarshal().MarshalRequest(request, new SimpleS3Config())?.Dispose());
     }
 }

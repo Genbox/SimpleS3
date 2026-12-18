@@ -1,0 +1,40 @@
+#nullable enable
+Genbox.SimpleS3.Extensions.Wasabi.Extensions.CoreBuilderExtensions
+Genbox.SimpleS3.Extensions.Wasabi.WasabiConfig
+Genbox.SimpleS3.Extensions.Wasabi.WasabiConfig.Region.get -> Genbox.SimpleS3.Extensions.Wasabi.WasabiRegion
+Genbox.SimpleS3.Extensions.Wasabi.WasabiConfig.Region.set -> void
+Genbox.SimpleS3.Extensions.Wasabi.WasabiConfig.WasabiConfig() -> void
+Genbox.SimpleS3.Extensions.Wasabi.WasabiConfig.WasabiConfig(Genbox.SimpleS3.Core.Abstracts.Authentication.IAccessKey? credentials, Genbox.SimpleS3.Extensions.Wasabi.WasabiRegion region) -> void
+Genbox.SimpleS3.Extensions.Wasabi.WasabiConfig.WasabiConfig(Genbox.SimpleS3.Core.Abstracts.Authentication.IAccessKey? credentials, string! regionCode) -> void
+Genbox.SimpleS3.Extensions.Wasabi.WasabiConfig.WasabiConfig(string! keyId, string! secretKey, Genbox.SimpleS3.Extensions.Wasabi.WasabiRegion region) -> void
+Genbox.SimpleS3.Extensions.Wasabi.WasabiInputValidator
+Genbox.SimpleS3.Extensions.Wasabi.WasabiInputValidator.WasabiInputValidator() -> void
+Genbox.SimpleS3.Extensions.Wasabi.WasabiRegion
+Genbox.SimpleS3.Extensions.Wasabi.WasabiRegion.ApNorthEast1 = 11 -> Genbox.SimpleS3.Extensions.Wasabi.WasabiRegion
+Genbox.SimpleS3.Extensions.Wasabi.WasabiRegion.ApNorthEast2 = 12 -> Genbox.SimpleS3.Extensions.Wasabi.WasabiRegion
+Genbox.SimpleS3.Extensions.Wasabi.WasabiRegion.ApSouthEast1 = 13 -> Genbox.SimpleS3.Extensions.Wasabi.WasabiRegion
+Genbox.SimpleS3.Extensions.Wasabi.WasabiRegion.ApSouthEast2 = 14 -> Genbox.SimpleS3.Extensions.Wasabi.WasabiRegion
+Genbox.SimpleS3.Extensions.Wasabi.WasabiRegion.CaCentral1 = 5 -> Genbox.SimpleS3.Extensions.Wasabi.WasabiRegion
+Genbox.SimpleS3.Extensions.Wasabi.WasabiRegion.EuCentral1 = 6 -> Genbox.SimpleS3.Extensions.Wasabi.WasabiRegion
+Genbox.SimpleS3.Extensions.Wasabi.WasabiRegion.EuCentral2 = 7 -> Genbox.SimpleS3.Extensions.Wasabi.WasabiRegion
+Genbox.SimpleS3.Extensions.Wasabi.WasabiRegion.EuSouth1 = 10 -> Genbox.SimpleS3.Extensions.Wasabi.WasabiRegion
+Genbox.SimpleS3.Extensions.Wasabi.WasabiRegion.EuWest1 = 8 -> Genbox.SimpleS3.Extensions.Wasabi.WasabiRegion
+Genbox.SimpleS3.Extensions.Wasabi.WasabiRegion.EuWest2 = 9 -> Genbox.SimpleS3.Extensions.Wasabi.WasabiRegion
+Genbox.SimpleS3.Extensions.Wasabi.WasabiRegion.EuWest3 = 16 -> Genbox.SimpleS3.Extensions.Wasabi.WasabiRegion
+Genbox.SimpleS3.Extensions.Wasabi.WasabiRegion.Unknown = 0 -> Genbox.SimpleS3.Extensions.Wasabi.WasabiRegion
+Genbox.SimpleS3.Extensions.Wasabi.WasabiRegion.UsCentral1 = 3 -> Genbox.SimpleS3.Extensions.Wasabi.WasabiRegion
+Genbox.SimpleS3.Extensions.Wasabi.WasabiRegion.UsEast1 = 1 -> Genbox.SimpleS3.Extensions.Wasabi.WasabiRegion
+Genbox.SimpleS3.Extensions.Wasabi.WasabiRegion.UsEast2 = 2 -> Genbox.SimpleS3.Extensions.Wasabi.WasabiRegion
+Genbox.SimpleS3.Extensions.Wasabi.WasabiRegion.UsWest1 = 4 -> Genbox.SimpleS3.Extensions.Wasabi.WasabiRegion
+Genbox.SimpleS3.Extensions.Wasabi.WasabiRegion.UsWest2 = 15 -> Genbox.SimpleS3.Extensions.Wasabi.WasabiRegion
+Genbox.SimpleS3.Extensions.Wasabi.WasabiRegionData
+Genbox.SimpleS3.Extensions.Wasabi.WasabiRegionData.GetRegions() -> System.Collections.Generic.IEnumerable<Genbox.SimpleS3.Core.Abstracts.Region.IRegionInfo!>!
+Genbox.SimpleS3.Extensions.Wasabi.WasabiRegionData.WasabiRegionData() -> void
+override Genbox.SimpleS3.Extensions.Wasabi.WasabiInputValidator.TryValidateAccessKeyInternal(byte[]! accessKey, out Genbox.SimpleS3.Core.Abstracts.Enums.ValidationStatus status, out string? message) -> bool
+override Genbox.SimpleS3.Extensions.Wasabi.WasabiInputValidator.TryValidateBucketNameInternal(string! bucketName, Genbox.SimpleS3.Core.Abstracts.Enums.BucketNameValidationMode mode, out Genbox.SimpleS3.Core.Abstracts.Enums.ValidationStatus status, out string? message) -> bool
+override Genbox.SimpleS3.Extensions.Wasabi.WasabiInputValidator.TryValidateKeyIdInternal(string! keyId, out Genbox.SimpleS3.Core.Abstracts.Enums.ValidationStatus status, out string? message) -> bool
+override Genbox.SimpleS3.Extensions.Wasabi.WasabiInputValidator.TryValidateObjectKeyInternal(string! objectKey, Genbox.SimpleS3.Core.Abstracts.Enums.ObjectKeyValidationMode mode, out Genbox.SimpleS3.Core.Abstracts.Enums.ValidationStatus status, out string? message) -> bool
+static Genbox.SimpleS3.Extensions.Wasabi.Extensions.CoreBuilderExtensions.UseWasabi(this Genbox.SimpleS3.Core.Abstracts.ICoreBuilder! clientBuilder) -> Genbox.SimpleS3.Core.Abstracts.ICoreBuilder!
+static Genbox.SimpleS3.Extensions.Wasabi.Extensions.CoreBuilderExtensions.UseWasabi(this Genbox.SimpleS3.Core.Abstracts.ICoreBuilder! clientBuilder, System.Action<Genbox.SimpleS3.Extensions.Wasabi.WasabiConfig!, System.IServiceProvider!>! config) -> Genbox.SimpleS3.Core.Abstracts.ICoreBuilder!
+static Genbox.SimpleS3.Extensions.Wasabi.Extensions.CoreBuilderExtensions.UseWasabi(this Genbox.SimpleS3.Core.Abstracts.ICoreBuilder! clientBuilder, System.Action<Genbox.SimpleS3.Extensions.Wasabi.WasabiConfig!>! config) -> Genbox.SimpleS3.Core.Abstracts.ICoreBuilder!
+static Genbox.SimpleS3.Extensions.Wasabi.WasabiRegionData.Instance.get -> Genbox.SimpleS3.Extensions.Wasabi.WasabiRegionData!

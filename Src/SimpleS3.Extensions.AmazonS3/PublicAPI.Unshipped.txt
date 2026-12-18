@@ -1,0 +1,59 @@
+#nullable enable
+Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Config
+Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Config.AmazonS3Config() -> void
+Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Config.AmazonS3Config(Genbox.SimpleS3.Core.Abstracts.Authentication.IAccessKey? credentials, Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region region) -> void
+Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Config.AmazonS3Config(Genbox.SimpleS3.Core.Abstracts.Authentication.IAccessKey? credentials, string! regionCode) -> void
+Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Config.AmazonS3Config(string! keyId, string! secretKey, Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region region) -> void
+Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Config.AmazonS3Config(string! keyId, string! secretKey, string! sessionToken, Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region region) -> void
+Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Config.Region.get -> Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region
+Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Config.Region.set -> void
+Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3InputValidator
+Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3InputValidator.AmazonS3InputValidator() -> void
+Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region
+Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region.AfSouth1 = 1 -> Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region
+Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region.ApEast1 = 2 -> Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region
+Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region.ApNorthEast1 = 3 -> Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region
+Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region.ApNorthEast2 = 4 -> Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region
+Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region.ApNorthEast3 = 5 -> Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region
+Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region.ApSouth1 = 6 -> Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region
+Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region.ApSouth2 = 7 -> Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region
+Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region.ApSouthEast1 = 8 -> Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region
+Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region.ApSouthEast2 = 9 -> Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region
+Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region.ApSouthEast3 = 10 -> Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region
+Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region.ApSouthEast4 = 11 -> Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region
+Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region.ApSouthEast5 = 12 -> Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region
+Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region.CaCentral1 = 13 -> Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region
+Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region.CaWest1 = 14 -> Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region
+Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region.CnNorth1 = 15 -> Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region
+Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region.CnNorthWest1 = 16 -> Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region
+Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region.EuCentral1 = 17 -> Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region
+Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region.EuCentral2 = 18 -> Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region
+Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region.EuNorth1 = 19 -> Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region
+Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region.EuSouth1 = 23 -> Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region
+Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region.EuSouth2 = 24 -> Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region
+Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region.EuWest1 = 20 -> Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region
+Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region.EuWest2 = 21 -> Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region
+Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region.EuWest3 = 22 -> Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region
+Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region.IlCentral1 = 30 -> Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region
+Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region.MeCentral1 = 25 -> Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region
+Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region.MeSouth1 = 26 -> Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region
+Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region.SaEast1 = 27 -> Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region
+Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region.Unknown = 0 -> Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region
+Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region.UsEast1 = 28 -> Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region
+Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region.UsEast2 = 29 -> Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region
+Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region.UsGovEast1 = 33 -> Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region
+Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region.UsGovWest1 = 34 -> Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region
+Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region.UsWest1 = 31 -> Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region
+Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region.UsWest2 = 32 -> Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region
+Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3RegionData
+Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3RegionData.AmazonS3RegionData() -> void
+Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3RegionData.GetRegions() -> System.Collections.Generic.IEnumerable<Genbox.SimpleS3.Core.Abstracts.Region.IRegionInfo!>!
+Genbox.SimpleS3.Extensions.AmazonS3.Extensions.CoreBuilderExtensions
+override Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3InputValidator.TryValidateAccessKeyInternal(byte[]! accessKey, out Genbox.SimpleS3.Core.Abstracts.Enums.ValidationStatus status, out string? message) -> bool
+override Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3InputValidator.TryValidateBucketNameInternal(string! bucketName, Genbox.SimpleS3.Core.Abstracts.Enums.BucketNameValidationMode mode, out Genbox.SimpleS3.Core.Abstracts.Enums.ValidationStatus status, out string? message) -> bool
+override Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3InputValidator.TryValidateKeyIdInternal(string! keyId, out Genbox.SimpleS3.Core.Abstracts.Enums.ValidationStatus status, out string? message) -> bool
+override Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3InputValidator.TryValidateObjectKeyInternal(string! objectKey, Genbox.SimpleS3.Core.Abstracts.Enums.ObjectKeyValidationMode mode, out Genbox.SimpleS3.Core.Abstracts.Enums.ValidationStatus status, out string? message) -> bool
+static Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3RegionData.Instance.get -> Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3RegionData!
+static Genbox.SimpleS3.Extensions.AmazonS3.Extensions.CoreBuilderExtensions.UseAmazonS3(this Genbox.SimpleS3.Core.Abstracts.ICoreBuilder! clientBuilder) -> Genbox.SimpleS3.Core.Abstracts.ICoreBuilder!
+static Genbox.SimpleS3.Extensions.AmazonS3.Extensions.CoreBuilderExtensions.UseAmazonS3(this Genbox.SimpleS3.Core.Abstracts.ICoreBuilder! clientBuilder, System.Action<Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Config!, System.IServiceProvider!>! config) -> Genbox.SimpleS3.Core.Abstracts.ICoreBuilder!
+static Genbox.SimpleS3.Extensions.AmazonS3.Extensions.CoreBuilderExtensions.UseAmazonS3(this Genbox.SimpleS3.Core.Abstracts.ICoreBuilder! clientBuilder, System.Action<Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Config!>! config) -> Genbox.SimpleS3.Core.Abstracts.ICoreBuilder!

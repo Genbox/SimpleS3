@@ -1,25 +1,26 @@
-<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Genbox.Sdk.Library">
 
+  <!--Client and profile setup shared by SimpleS3.ProviderTests and the test setup and cleanup tools.-->
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <IsPackable>false</IsPackable>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.Extensions.Configuration.Binder" />
-    <PackageReference Include="Microsoft.Extensions.Configuration.Json" />
-    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Binder" Version="10.0.16" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="10.0.16" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.16" />
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\SimpleS3.Core\SimpleS3.Core.csproj" />
-    <ProjectReference Include="..\SimpleS3.Extensions.AmazonS3\SimpleS3.Extensions.AmazonS3.csproj" />
-    <ProjectReference Include="..\SimpleS3.Extensions.BackBlazeB2\SimpleS3.Extensions.BackBlazeB2.csproj" />
-    <ProjectReference Include="..\SimpleS3.Extensions.GoogleCloudStorage\SimpleS3.Extensions.GoogleCloudStorage.csproj" />
-    <ProjectReference Include="..\SimpleS3.Extensions.HttpClientFactory.Polly\SimpleS3.Extensions.HttpClientFactory.Polly.csproj" />
-    <ProjectReference Include="..\SimpleS3.Extensions.HttpClientFactory\SimpleS3.Extensions.HttpClientFactory.csproj" />
-    <ProjectReference Include="..\SimpleS3.Extensions.ProfileManager\SimpleS3.Extensions.ProfileManager.csproj" />
-    <ProjectReference Include="..\SimpleS3.Extensions.Wasabi\SimpleS3.Extensions.Wasabi.csproj" />
+    <ProjectReference Include="../SimpleS3.Core/SimpleS3.Core.csproj" />
+    <ProjectReference Include="../SimpleS3.Extensions.AmazonS3/SimpleS3.Extensions.AmazonS3.csproj" />
+    <ProjectReference Include="../SimpleS3.Extensions.BackBlazeB2/SimpleS3.Extensions.BackBlazeB2.csproj" />
+    <ProjectReference Include="../SimpleS3.Extensions.GoogleCloudStorage/SimpleS3.Extensions.GoogleCloudStorage.csproj" />
+    <ProjectReference Include="../SimpleS3.Extensions.HttpClientFactory/SimpleS3.Extensions.HttpClientFactory.csproj" />
+    <ProjectReference Include="../SimpleS3.Extensions.HttpClientFactory.Polly/SimpleS3.Extensions.HttpClientFactory.Polly.csproj" />
+    <ProjectReference Include="../SimpleS3.Extensions.ProfileManager/SimpleS3.Extensions.ProfileManager.csproj" />
+    <ProjectReference Include="../SimpleS3.Extensions.Wasabi/SimpleS3.Extensions.Wasabi.csproj" />
   </ItemGroup>
 
 </Project>

@@ -1,14 +1,7 @@
-<Project Sdk="Microsoft.NET.Sdk">
-
-  <Import Project="..\..\Imports\Console.props" />
+<Project Sdk="Genbox.Sdk.Console">
 
   <ItemGroup>
-    <None Update="Api.txt">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
-    <None Update="Templates\*.txt">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
+    <None Update="Api.txt;Templates/*.txt" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

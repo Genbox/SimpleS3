@@ -12,6 +12,8 @@ namespace Genbox.SimpleS3.ProviderTests.Code;
 /// </summary>
 internal sealed class MultipleProvidersAttribute(S3Provider providers) : DataAttribute
 {
+    public S3Provider Providers { get; } = providers;
+
     public override ValueTask<IReadOnlyCollection<ITheoryDataRow>> GetData(MethodInfo testMethod, DisposalTracker disposalTracker)
     {
         TheoryData<S3Provider, string, ISimpleClient> data = new TheoryData<S3Provider, string, ISimpleClient>();
@@ -21,7 +23,7 @@ internal sealed class MultipleProvidersAttribute(S3Provider providers) : DataAtt
             string bucket = UtilityHelper.GetTestBucket(profile);
             TheoryDataRow<S3Provider, string, ISimpleClient> row = new TheoryDataRow<S3Provider, string, ISimpleClient>(provider, bucket, client);
 
-            if (!providers.HasFlag(provider))
+            if (!Providers.HasFlag(provider))
                 row.Skip = "Not selected for this scenario";
 
             data.Add(row);
@@ -30,7 +32,7 @@ internal sealed class MultipleProvidersAttribute(S3Provider providers) : DataAtt
         // xUnit fails a theory without rows, so a provider without a profile gets a skipped row.
         foreach (S3Provider provider in ProviderSetup.Instance.MissingProviders)
         {
-            string reason = providers.HasFlag(provider) ? ProviderSetup.GetMissingProfileReason(provider) : "Not selected for this scenario";
+            string reason = Providers.HasFlag(provider) ? ProviderSetup.GetMissingProfileReason(provider) : "Not selected for this scenario";
             data.Add(new TheoryDataRow<S3Provider, string, ISimpleClient>(provider, string.Empty, null!) { Skip = reason });
         }
 

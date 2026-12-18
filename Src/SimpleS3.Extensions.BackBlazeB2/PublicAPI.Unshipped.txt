@@ -1,0 +1,30 @@
+#nullable enable
+Genbox.SimpleS3.Extensions.BackBlazeB2.BackBlazeB2Config
+Genbox.SimpleS3.Extensions.BackBlazeB2.BackBlazeB2Config.BackBlazeB2Config() -> void
+Genbox.SimpleS3.Extensions.BackBlazeB2.BackBlazeB2Config.BackBlazeB2Config(Genbox.SimpleS3.Core.Abstracts.Authentication.IAccessKey? credentials, Genbox.SimpleS3.Extensions.BackBlazeB2.BackBlazeB2Region region) -> void
+Genbox.SimpleS3.Extensions.BackBlazeB2.BackBlazeB2Config.BackBlazeB2Config(Genbox.SimpleS3.Core.Abstracts.Authentication.IAccessKey? credentials, string! regionCode) -> void
+Genbox.SimpleS3.Extensions.BackBlazeB2.BackBlazeB2Config.BackBlazeB2Config(string! keyId, string! secretKey, Genbox.SimpleS3.Extensions.BackBlazeB2.BackBlazeB2Region region) -> void
+Genbox.SimpleS3.Extensions.BackBlazeB2.BackBlazeB2Config.Region.get -> Genbox.SimpleS3.Extensions.BackBlazeB2.BackBlazeB2Region
+Genbox.SimpleS3.Extensions.BackBlazeB2.BackBlazeB2Config.Region.set -> void
+Genbox.SimpleS3.Extensions.BackBlazeB2.BackBlazeB2Region
+Genbox.SimpleS3.Extensions.BackBlazeB2.BackBlazeB2Region.EuCentral003 = 4 -> Genbox.SimpleS3.Extensions.BackBlazeB2.BackBlazeB2Region
+Genbox.SimpleS3.Extensions.BackBlazeB2.BackBlazeB2Region.Unknown = 0 -> Genbox.SimpleS3.Extensions.BackBlazeB2.BackBlazeB2Region
+Genbox.SimpleS3.Extensions.BackBlazeB2.BackBlazeB2Region.UsEast005 = 6 -> Genbox.SimpleS3.Extensions.BackBlazeB2.BackBlazeB2Region
+Genbox.SimpleS3.Extensions.BackBlazeB2.BackBlazeB2Region.UsWest000 = 1 -> Genbox.SimpleS3.Extensions.BackBlazeB2.BackBlazeB2Region
+Genbox.SimpleS3.Extensions.BackBlazeB2.BackBlazeB2Region.UsWest001 = 2 -> Genbox.SimpleS3.Extensions.BackBlazeB2.BackBlazeB2Region
+Genbox.SimpleS3.Extensions.BackBlazeB2.BackBlazeB2Region.UsWest002 = 3 -> Genbox.SimpleS3.Extensions.BackBlazeB2.BackBlazeB2Region
+Genbox.SimpleS3.Extensions.BackBlazeB2.BackBlazeB2Region.UsWest004 = 5 -> Genbox.SimpleS3.Extensions.BackBlazeB2.BackBlazeB2Region
+Genbox.SimpleS3.Extensions.BackBlazeB2.BackblazeB2InputValidator
+Genbox.SimpleS3.Extensions.BackBlazeB2.BackblazeB2InputValidator.BackblazeB2InputValidator() -> void
+Genbox.SimpleS3.Extensions.BackBlazeB2.BackblazeB2RegionData
+Genbox.SimpleS3.Extensions.BackBlazeB2.BackblazeB2RegionData.BackblazeB2RegionData() -> void
+Genbox.SimpleS3.Extensions.BackBlazeB2.BackblazeB2RegionData.GetRegions() -> System.Collections.Generic.IEnumerable<Genbox.SimpleS3.Core.Abstracts.Region.IRegionInfo!>!
+Genbox.SimpleS3.Extensions.BackBlazeB2.Extensions.CoreBuilderExtensions
+override Genbox.SimpleS3.Extensions.BackBlazeB2.BackblazeB2InputValidator.TryValidateAccessKeyInternal(byte[]! accessKey, out Genbox.SimpleS3.Core.Abstracts.Enums.ValidationStatus status, out string? message) -> bool
+override Genbox.SimpleS3.Extensions.BackBlazeB2.BackblazeB2InputValidator.TryValidateBucketNameInternal(string! bucketName, Genbox.SimpleS3.Core.Abstracts.Enums.BucketNameValidationMode mode, out Genbox.SimpleS3.Core.Abstracts.Enums.ValidationStatus status, out string? message) -> bool
+override Genbox.SimpleS3.Extensions.BackBlazeB2.BackblazeB2InputValidator.TryValidateKeyIdInternal(string! keyId, out Genbox.SimpleS3.Core.Abstracts.Enums.ValidationStatus status, out string? message) -> bool
+override Genbox.SimpleS3.Extensions.BackBlazeB2.BackblazeB2InputValidator.TryValidateObjectKeyInternal(string! objectKey, Genbox.SimpleS3.Core.Abstracts.Enums.ObjectKeyValidationMode mode, out Genbox.SimpleS3.Core.Abstracts.Enums.ValidationStatus status, out string? message) -> bool
+static Genbox.SimpleS3.Extensions.BackBlazeB2.BackblazeB2RegionData.Instance.get -> Genbox.SimpleS3.Extensions.BackBlazeB2.BackblazeB2RegionData!
+static Genbox.SimpleS3.Extensions.BackBlazeB2.Extensions.CoreBuilderExtensions.UseBackBlazeB2(this Genbox.SimpleS3.Core.Abstracts.ICoreBuilder! clientBuilder) -> Genbox.SimpleS3.Core.Abstracts.ICoreBuilder!
+static Genbox.SimpleS3.Extensions.BackBlazeB2.Extensions.CoreBuilderExtensions.UseBackBlazeB2(this Genbox.SimpleS3.Core.Abstracts.ICoreBuilder! clientBuilder, System.Action<Genbox.SimpleS3.Extensions.BackBlazeB2.BackBlazeB2Config!, System.IServiceProvider!>! config) -> Genbox.SimpleS3.Core.Abstracts.ICoreBuilder!
+static Genbox.SimpleS3.Extensions.BackBlazeB2.Extensions.CoreBuilderExtensions.UseBackBlazeB2(this Genbox.SimpleS3.Core.Abstracts.ICoreBuilder! clientBuilder, System.Action<Genbox.SimpleS3.Extensions.BackBlazeB2.BackBlazeB2Config!>! config) -> Genbox.SimpleS3.Core.Abstracts.ICoreBuilder!

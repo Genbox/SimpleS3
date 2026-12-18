@@ -1,12 +1,12 @@
-<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Genbox.Sdk.Test">
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.AspNetCore.Server.Kestrel.Core" />
+    <PackageReference Include="Microsoft.AspNetCore.Server.Kestrel.Core" Version="2.3.15" />
   </ItemGroup>
 
   <ItemGroup>
-    <None Remove="Resources\**" />
-    <EmbeddedResource Include="Resources\**" />
+    <None Remove="Resources/**" />
+    <EmbeddedResource Include="Resources/**" />
   </ItemGroup>
 
 </Project>

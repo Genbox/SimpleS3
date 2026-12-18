@@ -1,0 +1,32 @@
+name: NuGet publish
+
+on:
+  push:
+    tags:
+      - '[0-9]+.[0-9]+.[0-9]+**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nuget-publish-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    name: Validate release packages
+    uses: ./.github/workflows/ci.yml
+
+  publish:
+    name: Publish validated packages
+    needs: validate
+    runs-on: ubuntu-latest
+    # The NuGet.org trusted publishing policy names this environment, which allows only version tags to deploy.
+    environment: nuget
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Publish packages and symbols
+        uses: Genbox/.github/.github/actions/publish-nuget@fda00a8d8bdf19168a9bc2a6166178152bcd8e62 # 0.1.0

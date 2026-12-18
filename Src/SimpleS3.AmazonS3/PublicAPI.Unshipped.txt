@@ -1,0 +1,13 @@
+#nullable enable
+Genbox.SimpleS3.AmazonS3.AmazonS3Client
+Genbox.SimpleS3.AmazonS3.AmazonS3Client.AmazonS3Client(Genbox.SimpleS3.Core.Abstracts.Authentication.IAccessKey? credentials, Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region region, Genbox.SimpleS3.ProviderBase.NetworkConfig? networkConfig = null) -> void
+Genbox.SimpleS3.AmazonS3.AmazonS3Client.AmazonS3Client(Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Config! config, Genbox.SimpleS3.Core.Abstracts.Request.INetworkDriver! networkDriver) -> void
+Genbox.SimpleS3.AmazonS3.AmazonS3Client.AmazonS3Client(Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Config! config, Genbox.SimpleS3.ProviderBase.NetworkConfig? networkConfig = null) -> void
+Genbox.SimpleS3.AmazonS3.AmazonS3Client.AmazonS3Client(string! keyId, byte[]! accessKey, Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region region, Genbox.SimpleS3.ProviderBase.NetworkConfig? networkConfig = null) -> void
+Genbox.SimpleS3.AmazonS3.AmazonS3Client.AmazonS3Client(string! keyId, string! accessKey, Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region region, Genbox.SimpleS3.ProviderBase.NetworkConfig? networkConfig = null) -> void
+Genbox.SimpleS3.AmazonS3.AmazonS3Client.AmazonS3Client(string! keyId, string! accessKey, string! sessionToken, Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Region region, Genbox.SimpleS3.ProviderBase.NetworkConfig? networkConfig = null) -> void
+Genbox.SimpleS3.AmazonS3.AmazonS3Client.Dispose() -> void
+Genbox.SimpleS3.AmazonS3.Extensions.ServiceCollectionExtensions
+static Genbox.SimpleS3.AmazonS3.Extensions.ServiceCollectionExtensions.AddAmazonS3(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services) -> Genbox.SimpleS3.ProviderBase.Abstracts.IClientBuilder!
+static Genbox.SimpleS3.AmazonS3.Extensions.ServiceCollectionExtensions.AddAmazonS3(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, System.Action<Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Config!, System.IServiceProvider!>! configure) -> Genbox.SimpleS3.ProviderBase.Abstracts.IClientBuilder!
+static Genbox.SimpleS3.AmazonS3.Extensions.ServiceCollectionExtensions.AddAmazonS3(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, System.Action<Genbox.SimpleS3.Extensions.AmazonS3.AmazonS3Config!>! configure) -> Genbox.SimpleS3.ProviderBase.Abstracts.IClientBuilder!

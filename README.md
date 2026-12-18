@@ -6,6 +6,8 @@
 
 A C# implementation of Amazon's S3 API with a focus on simplicity, security and performance. Download or upload an object with a single line of code.
 
+The packages target .NET Standard 2.0.
+
 ### S3 features
 
 * Streaming chunked encoding support.
@@ -99,3 +101,6 @@ If you are already using the **SimpleS3.AmazonS3** package, you already have a d
 | [![NuGet](https://img.shields.io/nuget/v/Genbox.SimpleS3.Extensions.HttpClientFactory.svg?style=flat-square&label=HttpClientFactory)](https://www.nuget.org/packages/Genbox.SimpleS3.Extensions.HttpClientFactory/)                   | [HttpClientFactory](https://github.com/Genbox/SimpleS3/tree/main/Src/SimpleS3.Extensions.HttpClientFactory)             | A network driver based on [HttpClientFactory](https://docs.microsoft.com/en-us/dotnet/architecture/microservices/implement-resilient-applications/use-httpclientfactory-to-implement-resilient-http-requests). It supports dynamic DNS changes. |
 | [![NuGet](https://img.shields.io/nuget/v/Genbox.SimpleS3.Extensions.HttpClientFactory.Polly.svg?style=flat-square&label=HttpClientFactory.Polly)](https://www.nuget.org/packages/Genbox.SimpleS3.Extensions.HttpClientFactory.Polly/) | [HttpClientFactory.Polly](https://github.com/Genbox/SimpleS3/tree/main/Src/SimpleS3.Extensions.HttpClientFactory.Polly) | Adds support for retry/timeout logic through [Polly](https://github.com/App-vNext/Polly)                                                                                                                                                        |
 | [![NuGet](https://img.shields.io/nuget/v/Genbox.SimpleS3.Extensions.ProfileManager.svg?style=flat-square&label=ProfileManager)](https://www.nuget.org/packages/Genbox.SimpleS3.Extensions.ProfileManager/)                            | [ProfileManager](https://github.com/Genbox/SimpleS3/tree/main/Src/SimpleS3.Extensions.ProfileManager)                   | A profile manager that can safely persist your credentials to disk                                                                                                                                                                              |
+### Development
+
+See [Docs/Development.md](https://github.com/Genbox/SimpleS3/blob/main/Docs/Development.md) for building, testing and running the provider tests.

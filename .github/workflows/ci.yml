@@ -1,0 +1,15 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    uses: Genbox/.github/.github/workflows/shared-validate.yml@fda00a8d8bdf19168a9bc2a6166178152bcd8e62 # 0.1.0

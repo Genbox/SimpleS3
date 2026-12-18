@@ -1,0 +1,20 @@
+#nullable enable
+Genbox.SimpleS3.Extensions.GenericS3.Extensions.CoreBuilderExtensions
+Genbox.SimpleS3.Extensions.GenericS3.GenericS3Config
+Genbox.SimpleS3.Extensions.GenericS3.GenericS3Config.GenericS3Config() -> void
+Genbox.SimpleS3.Extensions.GenericS3.GenericS3Config.GenericS3Config(Genbox.SimpleS3.Core.Abstracts.Authentication.IAccessKey? credentials, string! endpoint, string! regionCode) -> void
+Genbox.SimpleS3.Extensions.GenericS3.GenericS3Config.GenericS3Config(string! endpoint) -> void
+Genbox.SimpleS3.Extensions.GenericS3.GenericS3Config.GenericS3Config(string! keyId, string! secretKey, string! endpoint, string! regionCode) -> void
+Genbox.SimpleS3.Extensions.GenericS3.GenericS3InputValidator
+Genbox.SimpleS3.Extensions.GenericS3.GenericS3InputValidator.GenericS3InputValidator() -> void
+Genbox.SimpleS3.Extensions.GenericS3.GenericS3RegionData
+Genbox.SimpleS3.Extensions.GenericS3.GenericS3RegionData.GenericS3RegionData() -> void
+Genbox.SimpleS3.Extensions.GenericS3.GenericS3RegionData.GetRegions() -> System.Collections.Generic.IEnumerable<Genbox.SimpleS3.Core.Abstracts.Region.IRegionInfo!>!
+override Genbox.SimpleS3.Extensions.GenericS3.GenericS3InputValidator.TryValidateAccessKeyInternal(byte[]! accessKey, out Genbox.SimpleS3.Core.Abstracts.Enums.ValidationStatus status, out string? message) -> bool
+override Genbox.SimpleS3.Extensions.GenericS3.GenericS3InputValidator.TryValidateBucketNameInternal(string! bucketName, Genbox.SimpleS3.Core.Abstracts.Enums.BucketNameValidationMode mode, out Genbox.SimpleS3.Core.Abstracts.Enums.ValidationStatus status, out string? message) -> bool
+override Genbox.SimpleS3.Extensions.GenericS3.GenericS3InputValidator.TryValidateKeyIdInternal(string! keyId, out Genbox.SimpleS3.Core.Abstracts.Enums.ValidationStatus status, out string? message) -> bool
+override Genbox.SimpleS3.Extensions.GenericS3.GenericS3InputValidator.TryValidateObjectKeyInternal(string! objectKey, Genbox.SimpleS3.Core.Abstracts.Enums.ObjectKeyValidationMode mode, out Genbox.SimpleS3.Core.Abstracts.Enums.ValidationStatus status, out string? message) -> bool
+static Genbox.SimpleS3.Extensions.GenericS3.Extensions.CoreBuilderExtensions.UseGenericS3(this Genbox.SimpleS3.Core.Abstracts.ICoreBuilder! clientBuilder) -> Genbox.SimpleS3.Core.Abstracts.ICoreBuilder!
+static Genbox.SimpleS3.Extensions.GenericS3.Extensions.CoreBuilderExtensions.UseGenericS3(this Genbox.SimpleS3.Core.Abstracts.ICoreBuilder! clientBuilder, System.Action<Genbox.SimpleS3.Extensions.GenericS3.GenericS3Config!, System.IServiceProvider!>! config) -> Genbox.SimpleS3.Core.Abstracts.ICoreBuilder!
+static Genbox.SimpleS3.Extensions.GenericS3.Extensions.CoreBuilderExtensions.UseGenericS3(this Genbox.SimpleS3.Core.Abstracts.ICoreBuilder! clientBuilder, System.Action<Genbox.SimpleS3.Extensions.GenericS3.GenericS3Config!>! config) -> Genbox.SimpleS3.Core.Abstracts.ICoreBuilder!
+static Genbox.SimpleS3.Extensions.GenericS3.GenericS3RegionData.Instance.get -> Genbox.SimpleS3.Extensions.GenericS3.GenericS3RegionData!

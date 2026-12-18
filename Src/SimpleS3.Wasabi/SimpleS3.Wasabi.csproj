@@ -1,10 +1,13 @@
-<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Genbox.Sdk.Library">
 
-  <Import Project="..\..\Imports\Library.props" />
+  <PropertyGroup>
+    <Description>Wasabi client for SimpleS3, usable standalone or through dependency injection.</Description>
+    <PackageTags>s3;wasabi;simples3;object-storage</PackageTags>
+  </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\SimpleS3.Extensions.Wasabi\SimpleS3.Extensions.Wasabi.csproj" />
-    <ProjectReference Include="..\SimpleS3.ProviderBase\SimpleS3.ProviderBase.csproj" />
+    <ProjectReference Include="../SimpleS3.Extensions.Wasabi/SimpleS3.Extensions.Wasabi.csproj" />
+    <ProjectReference Include="../SimpleS3.ProviderBase/SimpleS3.ProviderBase.csproj" />
   </ItemGroup>
 
 </Project>

@@ -1,0 +1,24 @@
+#nullable enable
+Genbox.SimpleS3.Extensions.HttpClientFactory.Extensions.CoreBuilderExtensions
+Genbox.SimpleS3.Extensions.HttpClientFactory.Extensions.HttpClientBuilderExtensions
+Genbox.SimpleS3.Extensions.HttpClientFactory.HttpBuilderActions
+Genbox.SimpleS3.Extensions.HttpClientFactory.HttpBuilderActions.HttpBuilderActions() -> void
+Genbox.SimpleS3.Extensions.HttpClientFactory.HttpBuilderActions.HttpClientActions.get -> System.Collections.Generic.IList<System.Action<System.IServiceProvider!, System.Net.Http.HttpClient!>!>!
+Genbox.SimpleS3.Extensions.HttpClientFactory.HttpBuilderActions.HttpHandlerActions.get -> System.Collections.Generic.IList<System.Action<System.IServiceProvider!, System.Net.Http.HttpClientHandler!>!>!
+Genbox.SimpleS3.Extensions.HttpClientFactory.HttpClientFactoryConfig
+Genbox.SimpleS3.Extensions.HttpClientFactory.HttpClientFactoryConfig.HttpClientFactoryConfig() -> void
+Genbox.SimpleS3.Extensions.HttpClientFactory.HttpClientFactoryConfig.HttpVersion.get -> Genbox.SimpleS3.Core.Common.HttpVersion
+Genbox.SimpleS3.Extensions.HttpClientFactory.HttpClientFactoryConfig.HttpVersion.set -> void
+Genbox.SimpleS3.Extensions.HttpClientFactory.HttpClientFactoryConfig.Proxy.get -> string?
+Genbox.SimpleS3.Extensions.HttpClientFactory.HttpClientFactoryConfig.Proxy.set -> void
+Genbox.SimpleS3.Extensions.HttpClientFactory.HttpClientFactoryConfig.UseProxy.get -> bool
+Genbox.SimpleS3.Extensions.HttpClientFactory.HttpClientFactoryConfig.UseProxy.set -> void
+Genbox.SimpleS3.Extensions.HttpClientFactory.HttpClientFactoryNetworkDriver
+Genbox.SimpleS3.Extensions.HttpClientFactory.HttpClientFactoryNetworkDriver.HttpClientFactoryNetworkDriver(Microsoft.Extensions.Options.IOptionsMonitor<Genbox.SimpleS3.Extensions.HttpClientFactory.HttpClientFactoryConfig!>! options, Microsoft.Extensions.Logging.ILogger<Genbox.SimpleS3.Extensions.HttpClientFactory.HttpClientFactoryNetworkDriver!>! logger, System.Net.Http.IHttpClientFactory! clientFactory, string! optionsName) -> void
+Genbox.SimpleS3.Extensions.HttpClientFactory.HttpClientFactoryNetworkDriver.SendRequestAsync<T>(Genbox.SimpleS3.Core.Abstracts.Request.IRequest! request, string! url, System.IO.Stream? requestStream, System.Threading.CancellationToken token = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Genbox.SimpleS3.Core.Abstracts.Response.HttpResponse>!
+static Genbox.SimpleS3.Extensions.HttpClientFactory.Extensions.CoreBuilderExtensions.UseHttpClientFactory(this Genbox.SimpleS3.Core.Abstracts.ICoreBuilder! clientBuilder) -> Microsoft.Extensions.DependencyInjection.IHttpClientBuilder!
+static Genbox.SimpleS3.Extensions.HttpClientFactory.Extensions.CoreBuilderExtensions.UseHttpClientFactory(this Genbox.SimpleS3.Core.Abstracts.ICoreBuilder! clientBuilder, System.Action<Genbox.SimpleS3.Extensions.HttpClientFactory.HttpClientFactoryConfig!, System.IServiceProvider!>! config) -> Microsoft.Extensions.DependencyInjection.IHttpClientBuilder!
+static Genbox.SimpleS3.Extensions.HttpClientFactory.Extensions.CoreBuilderExtensions.UseHttpClientFactory(this Genbox.SimpleS3.Core.Abstracts.ICoreBuilder! clientBuilder, System.Action<Genbox.SimpleS3.Extensions.HttpClientFactory.HttpClientFactoryConfig!>! config) -> Microsoft.Extensions.DependencyInjection.IHttpClientBuilder!
+static Genbox.SimpleS3.Extensions.HttpClientFactory.Extensions.HttpClientBuilderExtensions.UseProxy(this Microsoft.Extensions.DependencyInjection.IHttpClientBuilder! builder, System.Func<System.IServiceProvider!, System.Net.IWebProxy!>! proxyFactory) -> Microsoft.Extensions.DependencyInjection.IHttpClientBuilder!
+static Genbox.SimpleS3.Extensions.HttpClientFactory.Extensions.HttpClientBuilderExtensions.UseProxy(this Microsoft.Extensions.DependencyInjection.IHttpClientBuilder! builder, System.Net.IWebProxy! proxy) -> Microsoft.Extensions.DependencyInjection.IHttpClientBuilder!
+static Genbox.SimpleS3.Extensions.HttpClientFactory.Extensions.HttpClientBuilderExtensions.UseProxy(this Microsoft.Extensions.DependencyInjection.IHttpClientBuilder! builder, string! proxyUrl) -> Microsoft.Extensions.DependencyInjection.IHttpClientBuilder!

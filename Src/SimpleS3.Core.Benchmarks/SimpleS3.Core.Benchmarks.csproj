@@ -1,8 +1,8 @@
-<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Genbox.Sdk.Benchmark">
 
   <ItemGroup>
-    <PackageReference Include="AwsSignatureVersion4" />
-    <PackageReference Include="JetBrains.Annotations" />
+    <PackageReference Include="AwsSignatureVersion4" Version="5.1.0" />
+    <PackageReference Include="JetBrains.Annotations" Version="2026.2.0" />
   </ItemGroup>
 
 </Project>

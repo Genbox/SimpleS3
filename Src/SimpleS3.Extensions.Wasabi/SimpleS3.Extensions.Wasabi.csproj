@@ -1,9 +1,12 @@
-<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Genbox.Sdk.Library">
 
-  <Import Project="..\..\Imports\Library.props" />
+  <PropertyGroup>
+    <Description>Wasabi regions, configuration and input validation for SimpleS3.</Description>
+    <PackageTags>s3;wasabi;simples3;object-storage</PackageTags>
+  </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\SimpleS3.Core.Common\SimpleS3.Core.Common.csproj" />
+    <ProjectReference Include="../SimpleS3.Core.Common/SimpleS3.Core.Common.csproj" />
   </ItemGroup>
 
 </Project>

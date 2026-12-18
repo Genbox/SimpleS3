@@ -1,23 +1,26 @@
-<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Genbox.Sdk.Library">
 
-  <Import Project="..\..\Imports\Library.props" />
+  <PropertyGroup>
+    <Description>A simple, secure and high-performance client for Amazon S3 compatible APIs: requests, responses, SigV4 signing and transfers.</Description>
+    <PackageTags>s3;amazon-s3;object-storage;sigv4;simples3</PackageTags>
+  </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="FluentValidation" />
-    <PackageReference Include="System.IO.Hashing" />
-    <PackageReference Include="Genbox.HttpBuilders" />
-    <PackageReference Include="Microsoft.Bcl.AsyncInterfaces" />
-    <PackageReference Include="Genbox.FastEnum" PrivateAssets="all" ExcludeAssets="runtime" />
+    <PackageReference Include="FluentValidation" Version="11.12.0" />
+    <PackageReference Include="Genbox.FastEnum" Version="1.1.0" PrivateAssets="all" ExcludeAssets="runtime" />
+    <PackageReference Include="Genbox.HttpBuilders" Version="1.1.0" />
+    <PackageReference Include="Microsoft.Bcl.AsyncInterfaces" Version="10.0.16" />
+    <PackageReference Include="System.IO.Hashing" Version="10.0.16" />
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\SimpleS3.Core.Common\SimpleS3.Core.Common.csproj" />
+    <ProjectReference Include="../SimpleS3.Core.Common/SimpleS3.Core.Common.csproj" />
   </ItemGroup>
 
   <ItemGroup>
-    <InternalsVisibleTo Include="$(AssemblyNamePrefix)SimpleS3.ProviderTests" />
-    <InternalsVisibleTo Include="$(AssemblyNamePrefix)SimpleS3.Extensions.AmazonS3.Tests" />
-    <InternalsVisibleTo Include="$(AssemblyNamePrefix)SimpleS3.Utility.Shared" />
+    <InternalsVisibleTo Include="Genbox.SimpleS3.Extensions.AmazonS3.Tests" />
+    <InternalsVisibleTo Include="Genbox.SimpleS3.ProviderTests" />
+    <InternalsVisibleTo Include="Genbox.SimpleS3.Utility.Shared" />
   </ItemGroup>
 
 </Project>
