@@ -39,7 +39,7 @@ public class DeleteObjectsTests : TestBase
         Assert.Equal(resources[1].ObjectKey, errorObj.ObjectKey);
         Assert.Equal(resources[1].VersionId, errorObj.VersionId);
         Assert.Equal(ErrorCode.NoSuchVersion, errorObj.Code);
-        Assert.NotEmpty(errorObj.Message);
+        Assert.False(string.IsNullOrEmpty(errorObj.Message));
         Assert.Equal(404, (await client.HeadObjectAsync(bucket, "first", token: TestContext.Current.CancellationToken)).StatusCode);
         Assert.Equal(200, (await client.HeadObjectAsync(bucket, "second", token: TestContext.Current.CancellationToken)).StatusCode);
     });

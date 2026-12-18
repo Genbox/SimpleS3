@@ -43,7 +43,7 @@ public class ListMultipartUploadsTests : TestBase
                 Assert.False(first.IsTruncated);
                 Assert.Equal(1000, first.MaxUploads);
                 Assert.Equal(key, first.NextKeyMarker);
-                Assert.Empty(first.NextUploadIdMarker);
+                Assert.Equal(string.Empty, first.NextUploadIdMarker);
                 Assert.Equal(2, first.Uploads.Count);
                 Assert.All(first.Uploads, upload => Assert.Equal(key, upload.ObjectKey));
                 Assert.True(uploadIds.ToHashSet(StringComparer.Ordinal).SetEquals(first.Uploads.Select(upload => upload.UploadId)));

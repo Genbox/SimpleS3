@@ -359,7 +359,10 @@ public class ListingChecksumMetadataTests : TestBase
         Assert.True(get.IsSuccess, $"GET version {version}: {get.StatusCode} {get.Error?.Code}");
         Assert.Equal(expectedData, await get.Content.AsDataAsync(token: token));
         if (expectedAuditMetadata != null)
+        {
+            Assert.NotNull(get.Metadata);
             Assert.Equal(expectedAuditMetadata, get.Metadata["audit"]);
+        }
         Assert.Multiple(() => Assert.Equal(uploadAlgorithm, head.ChecksumAlgorithm),
             () => Assert.Equal(uploadChecksum, head.Checksum),
             () => Assert.Equal(ChecksumType.FullObject, head.ChecksumType),
