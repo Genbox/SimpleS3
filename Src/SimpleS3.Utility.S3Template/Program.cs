@@ -12,24 +12,16 @@ internal static class Program
         { DataType.ResponseMarshal, ("Internals/Marshallers/Responses/%Type%s/", "ResponseMarshal.cs") }
     };
 
-    private static readonly string _requestTemplate = File.ReadAllText("Templates/RequestTemplate.txt");
-    private static readonly string _requestMarshalTemplate = File.ReadAllText("Templates/RequestMarshalTemplate.txt");
-    private static readonly string _responseTemplate = File.ReadAllText("Templates/ResponseTemplate.txt");
-    private static readonly string _responseMarshalTemplate = File.ReadAllText("Templates/ResponseMarshalTemplate.txt");
+    private static readonly string _requestTemplate = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Templates", "RequestTemplate.txt"));
+    private static readonly string _requestMarshalTemplate = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Templates", "RequestMarshalTemplate.txt"));
+    private static readonly string _responseTemplate = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Templates", "ResponseTemplate.txt"));
+    private static readonly string _responseMarshalTemplate = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Templates", "ResponseMarshalTemplate.txt"));
 
     private static void Main(string[] args)
     {
-        //This is here so you can run the utility from Visual Studio
-        if (args.Length == 0)
+        if (args.Length != 2)
         {
-            args = new string[2];
-            args[0] = "Api.txt";
-            args[1] = "C:/Temp/";
-        }
-
-        if (args.Length < 2)
-        {
-            Console.WriteLine(@"Usage: S3Template.exe api.txt c:\temp\");
+            Console.WriteLine("Usage: SimpleS3.Utility.S3Template <api file> <output directory>");
             return;
         }
 
