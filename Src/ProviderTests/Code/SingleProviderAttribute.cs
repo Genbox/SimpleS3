@@ -25,6 +25,10 @@ internal sealed class SingleProviderAttribute(S3Provider provider) : DataAttribu
             data.Add(provider, bucket, client);
         }
 
+        // xUnit fails a theory without rows, so a provider without a profile gets a skipped row.
+        if (ProviderSetup.Instance.MissingProviders.Contains(provider))
+            data.Add(new TheoryDataRow<S3Provider, string, ISimpleClient>(provider, string.Empty, null!) { Skip = ProviderSetup.GetMissingProfileReason(provider) });
+
         return ValueTask.FromResult<IReadOnlyCollection<ITheoryDataRow>>(data);
     }
 

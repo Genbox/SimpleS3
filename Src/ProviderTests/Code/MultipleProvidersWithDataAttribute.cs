@@ -28,6 +28,15 @@ internal sealed class MultipleProvidersWithDataAttribute(S3Provider providers, p
             }
         }
 
+        // xUnit fails a theory without rows, so a provider without a profile gets skipped rows.
+        foreach (S3Provider provider in ProviderSetup.Instance.MissingProviders)
+        {
+            string reason = providers.HasFlag(provider) ? ProviderSetup.GetMissingProfileReason(provider) : "Not selected for this scenario";
+
+            foreach (object o in otherData)
+                data.Add(new TheoryDataRow<S3Provider, string, ISimpleClient, object>(provider, string.Empty, null!, o) { Skip = reason });
+        }
+
         return ValueTask.FromResult<IReadOnlyCollection<ITheoryDataRow>>(data);
     }
 

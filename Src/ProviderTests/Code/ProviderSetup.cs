@@ -26,6 +26,11 @@ internal sealed class ProviderSetup : IDisposable
     public static ProviderSetup Instance { get; } = new ProviderSetup();
     public IList<(S3Provider, IProfile, ISimpleClient)> Clients { get; } = new List<(S3Provider, IProfile, ISimpleClient)>();
 
+    /// <summary>Providers without a TestSetup profile. Their test rows are skipped instead of left out.</summary>
+    public IList<S3Provider> MissingProviders { get; } = new List<S3Provider>();
+
+    public static string GetMissingProfileReason(S3Provider provider) => $"No TestSetup-{provider} profile. Create it with SimpleS3.Utility.TestSetup.";
+
     public void Dispose()
     {
         foreach (ServiceProvider serviceProvider in serviceProviders)
@@ -57,6 +62,9 @@ internal sealed class ProviderSetup : IDisposable
             Clients.Add((provider, profile, services.GetRequiredService<ISimpleClient>()));
         }
         else
+        {
+            MissingProviders.Add(provider);
             services.Dispose();
+        }
     }
 }
