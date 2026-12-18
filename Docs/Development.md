@@ -47,7 +47,7 @@ Review the passed, failed, and skipped counts and the skip reasons. A successful
 
 ### Request/response auditing
 
-Provider clients use `Code/AuditingNetworkDriver.cs` to capture network exchanges. Files are written beneath `NetworkAudit/<run>/<provider>/<sequence>-<response-type>/` in the test output directory.
+Provider clients use `Src/SimpleS3.ProviderTests/Code/AuditingNetworkDriver.cs` to capture network exchanges. Files are written beneath `NetworkAudit/<run>/<provider>/<sequence>-<response-type>/` in the test output directory.
 
 Each exchange contains `request.json` (UTC timestamp, method, exact signed URL, headers), `response.json` (UTC timestamp, status code, headers), and raw `request.body` / `response.body` files when content streams exist. Transport failures are recorded in `error.txt`.
 
