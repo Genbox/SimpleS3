@@ -96,7 +96,7 @@ internal static class GenericRequestMapper
         if (req is IHasRange hasRange && !disabledFor(typeof(IHasRange)) && hasRange.Range.HasData())
         {
             if (hasRange.Range.Build() is not { Length: > 0 } range)
-                throw new ArgumentException("The configured range does not contain a usable byte range.");
+                throw new ArgumentException("The configured range does not contain a usable byte range.", nameof(req));
             req.SetHeader(HttpHeaders.Range, range);
         }
 
