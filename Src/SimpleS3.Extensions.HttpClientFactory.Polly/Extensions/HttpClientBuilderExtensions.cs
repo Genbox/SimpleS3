@@ -2,6 +2,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Net;
 using Genbox.SimpleS3.Core.Abstracts.Wrappers;
 using Genbox.SimpleS3.Core.Common.Extensions;
+using Genbox.SimpleS3.Core.Common.Validation;
 using Genbox.SimpleS3.Extensions.HttpClientFactory.Polly.Internal;
 using Genbox.SimpleS3.Extensions.HttpClientFactory.Polly.Retry;
 using JetBrains.Annotations;
@@ -25,6 +26,8 @@ public static class HttpClientBuilderExtensions
     /// <summary>Provides the <c>UseRetryAndTimeout</c> API.</summary>
     public static IHttpClientBuilder UseRetryAndTimeout(this IHttpClientBuilder builder, int retries, TimeSpan timeout)
     {
+        Validator.RequireNotNull(builder);
+
         builder.Services.Configure<PollyConfig>(builder.Name, x =>
         {
             x.Timeout = timeout;
@@ -37,6 +40,8 @@ public static class HttpClientBuilderExtensions
     /// <summary>Provides the <c>UseRetryAndTimeout</c> API.</summary>
     public static IHttpClientBuilder UseRetryAndTimeout(this IHttpClientBuilder builder, Action<PollyConfig> configure)
     {
+        Validator.RequireNotNull(builder);
+
         builder.Services.Configure(builder.Name, configure);
         return builder.UseRetryAndTimeout();
     }
@@ -44,6 +49,8 @@ public static class HttpClientBuilderExtensions
     /// <summary>Provides the <c>UseRetryAndTimeout</c> API.</summary>
     public static IHttpClientBuilder UseRetryAndTimeout(this IHttpClientBuilder builder)
     {
+        Validator.RequireNotNull(builder);
+
         //Add IRequestStreamWrapper if it does not already exist. We need to add it such that it is combined with other IRequestStreamWrapper
         builder.Services.AddSingleton<IRequestStreamWrapper>(provider => ActivatorUtilities.CreateInstance<RetryableBufferingStreamWrapper>(provider, builder.Name));
 

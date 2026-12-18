@@ -3,6 +3,7 @@ using Genbox.SimpleS3.Core.Abstracts.Provider;
 using Genbox.SimpleS3.Core.Abstracts.Region;
 using Genbox.SimpleS3.Core.Common.Extensions;
 using Genbox.SimpleS3.Core.Common.Helpers;
+using Genbox.SimpleS3.Core.Common.Validation;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 
@@ -17,6 +18,8 @@ public static class CoreBuilderExtensions
     /// <summary>Provides the <c>UseAmazonS3</c> API.</summary>
     public static ICoreBuilder UseAmazonS3(this ICoreBuilder clientBuilder, Action<AmazonS3Config, IServiceProvider> config)
     {
+        Validator.RequireNotNull(clientBuilder);
+
         clientBuilder.Services.Configure(config);
 
         return clientBuilder.UseAmazonS3();
@@ -25,6 +28,8 @@ public static class CoreBuilderExtensions
     /// <summary>Provides the <c>UseAmazonS3</c> API.</summary>
     public static ICoreBuilder UseAmazonS3(this ICoreBuilder clientBuilder)
     {
+        Validator.RequireNotNull(clientBuilder);
+
         clientBuilder.Services.AddSingleton<IRegionData, AmazonS3RegionData>();
         clientBuilder.Services.AddSingleton<IInputValidator, AmazonS3InputValidator>();
 

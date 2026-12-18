@@ -30,7 +30,11 @@ public static class UtilityHelper
 {
     public static string GetProfileName(S3Provider provider) => "TestSetup-" + provider;
 
-    public static string GetTestBucket(IProfile profile) => "testbucket-" + profile.KeyId[..8].ToLowerInvariant();
+    public static string GetTestBucket(IProfile profile)
+    {
+        _ = profile ?? throw new ArgumentNullException(nameof(profile));
+        return "testbucket-" + profile.KeyId[..8].ToLowerInvariant();
+    }
 
     public static string GetTemporaryBucket() => "tempbucket-" + Guid.NewGuid();
 
@@ -38,6 +42,8 @@ public static class UtilityHelper
 
     public static bool IsTemporaryBucket(string bucketName)
     {
+        _ = bucketName ?? throw new ArgumentNullException(nameof(bucketName));
+
         const string prefix = "tempbucket-";
         return bucketName.StartsWith(prefix, StringComparison.OrdinalIgnoreCase) && Guid.TryParseExact(bucketName[prefix.Length..], "D", out _);
     }
@@ -327,6 +333,7 @@ public static class UtilityHelper
 
     public static async Task<(Exception? Failure, bool Deferred)> TryDeleteTemporaryBucketAsync(S3Provider provider, ISimpleClient client, string bucket, int maxAttempts = 6, bool useUrlEncodedListings = false, CancellationToken token = default)
     {
+        _ = client ?? throw new ArgumentNullException(nameof(client));
         ArgumentOutOfRangeException.ThrowIfLessThan(maxAttempts, 1);
 
         if (!IsTemporaryBucket(bucket))

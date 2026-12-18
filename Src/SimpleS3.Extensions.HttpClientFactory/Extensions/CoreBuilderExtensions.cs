@@ -5,6 +5,7 @@ using Genbox.SimpleS3.Core.Abstracts;
 using Genbox.SimpleS3.Core.Abstracts.Request;
 using Genbox.SimpleS3.Core.Common.Extensions;
 using Genbox.SimpleS3.Core.Common.Misc;
+using Genbox.SimpleS3.Core.Common.Validation;
 using Genbox.SimpleS3.Extensions.HttpClientFactory.Internal;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Http;
@@ -18,6 +19,8 @@ public static class CoreBuilderExtensions
     /// <summary>Provides the <c>UseHttpClientFactory</c> API.</summary>
     public static IHttpClientBuilder UseHttpClientFactory(this ICoreBuilder clientBuilder, Action<HttpClientFactoryConfig, IServiceProvider> config)
     {
+        Validator.RequireNotNull(clientBuilder);
+
         clientBuilder.Services.Configure(clientBuilder.Name, config);
         return clientBuilder.UseHttpClientFactory();
     }
@@ -25,6 +28,8 @@ public static class CoreBuilderExtensions
     /// <summary>Provides the <c>UseHttpClientFactory</c> API.</summary>
     public static IHttpClientBuilder UseHttpClientFactory(this ICoreBuilder clientBuilder, Action<HttpClientFactoryConfig> config)
     {
+        Validator.RequireNotNull(clientBuilder);
+
         clientBuilder.Services.Configure(clientBuilder.Name, config);
         return clientBuilder.UseHttpClientFactory();
     }
@@ -32,6 +37,8 @@ public static class CoreBuilderExtensions
     /// <summary>Provides the <c>UseHttpClientFactory</c> API.</summary>
     public static IHttpClientBuilder UseHttpClientFactory(this ICoreBuilder clientBuilder)
     {
+        Validator.RequireNotNull(clientBuilder);
+
         CustomHttpClientFactoryBuilder builder = new CustomHttpClientFactoryBuilder(clientBuilder.Services, clientBuilder.Name);
 
         //Add HttpClientFactory and friends. Register it only for HttpClientFactoryNetworkDriver.

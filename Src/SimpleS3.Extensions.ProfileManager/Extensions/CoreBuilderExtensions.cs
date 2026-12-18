@@ -1,5 +1,6 @@
 using Genbox.SimpleS3.Core.Abstracts;
 using Genbox.SimpleS3.Core.Abstracts.Authentication;
+using Genbox.SimpleS3.Core.Common.Validation;
 using Genbox.SimpleS3.Extensions.ProfileManager.Abstracts;
 using Genbox.SimpleS3.Extensions.ProfileManager.Internal;
 using Genbox.SimpleS3.Extensions.ProfileManager.Internal.DataProtection;
@@ -16,6 +17,8 @@ public static class CoreBuilderExtensions
     /// <summary>Adds a profile manager that is configured to use the disk for storage and key=value lines for serialization</summary>
     public static IProfileManagerBuilder UseProfileManager(this ICoreBuilder builder, Action<DiskStorageOptions>? config = null)
     {
+        Validator.RequireNotNull(builder);
+
         builder.Services.AddDataProtection(options => options.ApplicationDiscriminator = "SimpleS3");
         builder.Services.TryAddSingleton<IAccessKeyProtector, DataProtectionKeyProtector>();
         builder.Services.TryAddSingleton<IProfileManager, ProfileManager>();

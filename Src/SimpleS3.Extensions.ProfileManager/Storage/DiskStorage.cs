@@ -1,4 +1,5 @@
 using Genbox.SimpleS3.Core.Common.Exceptions;
+using Genbox.SimpleS3.Core.Common.Validation;
 using Genbox.SimpleS3.Extensions.ProfileManager.Abstracts;
 using Microsoft.Extensions.Options;
 
@@ -12,6 +13,8 @@ public class DiskStorage(IOptions<DiskStorageOptions> options) : IStorage
     /// <summary>Provides the <c>Get</c> API.</summary>
     public byte[]? Get(string name)
     {
+        Validator.RequireNotNull(name);
+
         string path = GetProfilePath(name);
 
         if (!File.Exists(path))
@@ -23,6 +26,8 @@ public class DiskStorage(IOptions<DiskStorageOptions> options) : IStorage
     /// <summary>Provides the <c>Put</c> API.</summary>
     public string Put(string name, byte[] data, bool forceOverwrite = false)
     {
+        Validator.RequireNotNull(name);
+
         string path = GetProfilePath(name);
 
         if (!Directory.Exists(_options.ProfileLocation))

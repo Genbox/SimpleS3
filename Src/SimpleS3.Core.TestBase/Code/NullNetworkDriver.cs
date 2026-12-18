@@ -19,6 +19,8 @@ public class NullNetworkDriver : INetworkDriver
     [SuppressMessage("IDisposableAnalyzers.Correctness", "IDISP004:Don't ignore created IDisposable", Justification = "The returned ContentStream owns and disposes the memory stream.")]
     public Task<HttpResponse> SendRequestAsync<T>(IRequest request, string url, Stream? requestStream, CancellationToken token = default) where T : IResponse
     {
+        _ = request ?? throw new ArgumentNullException(nameof(request));
+
         LastUrl = url;
         LastHeaders = new Dictionary<string, string>(request.Headers, StringComparer.OrdinalIgnoreCase);
         LastMethod = request.Method;

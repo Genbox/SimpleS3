@@ -3,6 +3,7 @@ using Genbox.SimpleS3.Core.Abstracts.Provider;
 using Genbox.SimpleS3.Core.Abstracts.Region;
 using Genbox.SimpleS3.Core.Common.Extensions;
 using Genbox.SimpleS3.Core.Common.Helpers;
+using Genbox.SimpleS3.Core.Common.Validation;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 
@@ -17,6 +18,8 @@ public static class CoreBuilderExtensions
     /// <summary>Provides the <c>UseBackBlazeB2</c> API.</summary>
     public static ICoreBuilder UseBackBlazeB2(this ICoreBuilder clientBuilder, Action<BackBlazeB2Config, IServiceProvider> config)
     {
+        Validator.RequireNotNull(clientBuilder);
+
         clientBuilder.Services.Configure(config);
         return clientBuilder.UseBackBlazeB2();
     }
@@ -24,6 +27,8 @@ public static class CoreBuilderExtensions
     /// <summary>Provides the <c>UseBackBlazeB2</c> API.</summary>
     public static ICoreBuilder UseBackBlazeB2(this ICoreBuilder clientBuilder)
     {
+        Validator.RequireNotNull(clientBuilder);
+
         clientBuilder.Services.AddSingleton<IRegionData, BackblazeB2RegionData>();
         clientBuilder.Services.AddSingleton<IInputValidator, BackblazeB2InputValidator>();
 

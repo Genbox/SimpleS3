@@ -2,6 +2,7 @@ using System.Diagnostics.CodeAnalysis;
 using Genbox.SimpleS3.Core.Abstracts.Request;
 using Genbox.SimpleS3.Core.Abstracts.Response;
 using Genbox.SimpleS3.Core.Common.Internals;
+using Genbox.SimpleS3.Core.Common.Validation;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 
@@ -21,6 +22,8 @@ public sealed partial class HttpClientNetworkDriver(IOptionsMonitor<HttpClientCo
     [SuppressMessage("IDisposableAnalyzers.Correctness", "IDISP001:Dispose created", Justification = "Transport response ownership is transferred to the returned response content.")]
     public async Task<HttpResponse> SendRequestAsync<T>(IRequest request, string url, Stream? requestStream, CancellationToken token = default) where T : IResponse
     {
+        Validator.RequireNotNull(request);
+
         HttpResponseMessage httpResponse;
 
         using (HttpRequestMessage httpRequest = HttpMessageMapper.CreateRequest(request, url, requestStream, _config.HttpVersion))

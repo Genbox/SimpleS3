@@ -3,6 +3,7 @@ using Genbox.SimpleS3.Core.Abstracts.Provider;
 using Genbox.SimpleS3.Core.Abstracts.Region;
 using Genbox.SimpleS3.Core.Common.Extensions;
 using Genbox.SimpleS3.Core.Common.Helpers;
+using Genbox.SimpleS3.Core.Common.Validation;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 
@@ -17,6 +18,8 @@ public static class CoreBuilderExtensions
     /// <summary>Provides the <c>UseGoogleCloudStorage</c> API.</summary>
     public static ICoreBuilder UseGoogleCloudStorage(this ICoreBuilder clientBuilder, Action<GoogleCloudStorageConfig, IServiceProvider> config)
     {
+        Validator.RequireNotNull(clientBuilder);
+
         clientBuilder.Services.Configure(config);
         return clientBuilder.UseGoogleCloudStorage();
     }
@@ -24,6 +27,8 @@ public static class CoreBuilderExtensions
     /// <summary>Provides the <c>UseGoogleCloudStorage</c> API.</summary>
     public static ICoreBuilder UseGoogleCloudStorage(this ICoreBuilder clientBuilder)
     {
+        Validator.RequireNotNull(clientBuilder);
+
         clientBuilder.Services.AddSingleton<IRegionData, GoogleCloudStorageRegionData>();
         clientBuilder.Services.AddSingleton<IInputValidator, GoogleCloudStorageInputValidator>();
 

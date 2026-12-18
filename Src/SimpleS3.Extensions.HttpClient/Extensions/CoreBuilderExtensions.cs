@@ -4,6 +4,7 @@ using Genbox.SimpleS3.Core.Abstracts;
 using Genbox.SimpleS3.Core.Abstracts.Request;
 using Genbox.SimpleS3.Core.Common.Extensions;
 using Genbox.SimpleS3.Core.Common.Misc;
+using Genbox.SimpleS3.Core.Common.Validation;
 using Genbox.SimpleS3.Extensions.HttpClient.Internal;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
@@ -16,6 +17,8 @@ public static class CoreBuilderExtensions
     /// <summary>Provides the <c>UseHttpClient</c> API.</summary>
     public static IHttpClientBuilder UseHttpClient(this ICoreBuilder clientBuilder, Action<HttpClientConfig, IServiceProvider> config)
     {
+        Validator.RequireNotNull(clientBuilder);
+
         clientBuilder.Services.Configure(clientBuilder.Name, config);
         return clientBuilder.UseHttpClient();
     }
@@ -23,6 +26,8 @@ public static class CoreBuilderExtensions
     /// <summary>Provides the <c>UseHttpClient</c> API.</summary>
     public static IHttpClientBuilder UseHttpClient(this ICoreBuilder clientBuilder, Action<HttpClientConfig> config)
     {
+        Validator.RequireNotNull(clientBuilder);
+
         clientBuilder.Services.Configure(clientBuilder.Name, config);
         return clientBuilder.UseHttpClient();
     }
@@ -30,6 +35,8 @@ public static class CoreBuilderExtensions
     /// <summary>Provides the <c>UseHttpClient</c> API.</summary>
     public static IHttpClientBuilder UseHttpClient(this ICoreBuilder clientBuilder)
     {
+        Validator.RequireNotNull(clientBuilder);
+
         CustomHttpClientBuilder builder = new CustomHttpClientBuilder(clientBuilder.Services, clientBuilder.Name);
 
         builder.Services.Configure<HttpBuilderActions>(clientBuilder.Name, x =>

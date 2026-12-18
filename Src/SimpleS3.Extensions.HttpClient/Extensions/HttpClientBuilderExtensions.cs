@@ -1,4 +1,5 @@
 using System.Net;
+using Genbox.SimpleS3.Core.Common.Validation;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Genbox.SimpleS3.Extensions.HttpClient.Extensions;
@@ -9,6 +10,8 @@ public static class HttpClientBuilderExtensions
     /// <summary>Provides the <c>UseProxy</c> API.</summary>
     public static IHttpClientBuilder UseProxy(this IHttpClientBuilder builder, Func<IServiceProvider, IWebProxy> proxyFactory)
     {
+        Validator.RequireNotNull(builder);
+
         builder.Services.Configure<HttpBuilderActions>(builder.Name, actions =>
         {
             actions.HttpHandlerActions.Add((provider, baseHandler) =>

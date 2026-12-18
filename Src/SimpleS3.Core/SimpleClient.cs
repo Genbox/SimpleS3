@@ -4,6 +4,7 @@ using Genbox.SimpleS3.Core.Abstracts.Enums;
 using Genbox.SimpleS3.Core.Abstracts.Request;
 using Genbox.SimpleS3.Core.Abstracts.Response;
 using Genbox.SimpleS3.Core.Abstracts.Transfer;
+using Genbox.SimpleS3.Core.Common.Validation;
 using Genbox.SimpleS3.Core.Enums;
 using Genbox.SimpleS3.Core.Network.Requests.Buckets;
 using Genbox.SimpleS3.Core.Network.Requests.Multipart;
@@ -37,7 +38,17 @@ public class SimpleClient : ISimpleClient
     }
 
     /// <summary>Initializes a derived client from an existing client graph.</summary>
-    protected SimpleClient(SimpleClient client) : this(client._objectClient, client._bucketClient, client._multipartClient, client._multipartTransfer, client._transfer, client._signedClient) {}
+    protected SimpleClient(SimpleClient client)
+    {
+        Validator.RequireNotNull(client);
+
+        _objectClient = client._objectClient;
+        _bucketClient = client._bucketClient;
+        _multipartClient = client._multipartClient;
+        _multipartTransfer = client._multipartTransfer;
+        _transfer = client._transfer;
+        _signedClient = client._signedClient;
+    }
 
     /// <summary>Provides the <c>GetBucketLoggingAsync</c> API.</summary>
     public virtual Task<GetBucketLoggingResponse> GetBucketLoggingAsync(string bucketName, Action<GetBucketLoggingRequest>? config = null, CancellationToken token = default) => _bucketClient.GetBucketLoggingAsync(bucketName, config, token);

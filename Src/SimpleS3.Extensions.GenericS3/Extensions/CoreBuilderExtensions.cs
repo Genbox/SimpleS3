@@ -4,6 +4,7 @@ using Genbox.SimpleS3.Core.Abstracts.Region;
 using Genbox.SimpleS3.Core.Common.Extensions;
 using Genbox.SimpleS3.Core.Common.Helpers;
 using Genbox.SimpleS3.Core.Common.Internals;
+using Genbox.SimpleS3.Core.Common.Validation;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Options;
@@ -19,6 +20,8 @@ public static class CoreBuilderExtensions
     /// <summary>Provides the <c>UseGenericS3</c> API.</summary>
     public static ICoreBuilder UseGenericS3(this ICoreBuilder clientBuilder, Action<GenericS3Config, IServiceProvider> config)
     {
+        Validator.RequireNotNull(clientBuilder);
+
         clientBuilder.Services.Configure(config);
 
         return clientBuilder.UseGenericS3();
@@ -27,6 +30,8 @@ public static class CoreBuilderExtensions
     /// <summary>Provides the <c>UseGenericS3</c> API.</summary>
     public static ICoreBuilder UseGenericS3(this ICoreBuilder clientBuilder)
     {
+        Validator.RequireNotNull(clientBuilder);
+
         clientBuilder.Services.AddSingleton<IRegionData, GenericS3RegionData>();
 
         ServiceDescriptor? fallback = clientBuilder.Services.FirstOrDefault(x => x.ServiceType == typeof(IInputValidator) && x.ImplementationType == typeof(NullInputValidator));

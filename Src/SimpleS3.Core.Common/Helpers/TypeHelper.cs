@@ -1,4 +1,5 @@
 using System.Reflection;
+using Genbox.SimpleS3.Core.Common.Validation;
 
 namespace Genbox.SimpleS3.Core.Common.Helpers;
 
@@ -11,10 +12,22 @@ public static class TypeHelper
     /// <summary>Provides the <c>GetInstanceTypesInheritedFrom</c> API.</summary>
     public static IEnumerable<Type> GetInstanceTypesInheritedFrom(Type type, Assembly? assembly = null)
     {
-        if (assembly == null)
-            assembly = type.Assembly;
+        Validator.RequireNotNull(type);
 
-        foreach (Type exportedType in GetTypesInheritedFrom(type, assembly))
+        return GetInstanceTypesInheritedFromIterator(type, assembly ?? type.Assembly);
+    }
+
+    /// <summary>Provides the <c>GetTypesInheritedFrom</c> API.</summary>
+    public static IEnumerable<Type> GetTypesInheritedFrom(Type type, Assembly? assembly = null)
+    {
+        Validator.RequireNotNull(type);
+
+        return GetTypesInheritedFromIterator(type, assembly ?? type.Assembly);
+    }
+
+    private static IEnumerable<Type> GetInstanceTypesInheritedFromIterator(Type type, Assembly assembly)
+    {
+        foreach (Type exportedType in GetTypesInheritedFromIterator(type, assembly))
         {
             if (!exportedType.IsClass)
                 continue;
@@ -29,12 +42,8 @@ public static class TypeHelper
         }
     }
 
-    /// <summary>Provides the <c>GetTypesInheritedFrom</c> API.</summary>
-    public static IEnumerable<Type> GetTypesInheritedFrom(Type type, Assembly? assembly = null)
+    private static IEnumerable<Type> GetTypesInheritedFromIterator(Type type, Assembly assembly)
     {
-        if (assembly == null)
-            assembly = type.Assembly;
-
         foreach (Type exportedType in assembly.GetTypes())
         {
             //Skip the type itself - we only want types that inherit from the type
