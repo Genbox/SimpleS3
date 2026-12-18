@@ -1,0 +1,21 @@
+SimpleS3 third-party notices
+
+Original project code is MIT-licensed (LICENSE.txt). The test data below is
+used only by the test projects and is not included in any package.
+
+AWS Signature Version 4 Test Suite
+==================================
+Files: Src/SimpleS3.Extensions.AmazonS3.Tests/Resources/get, get-query,
+get-query-order, get-query-reserved, get-query-utf8, get-reserved and get-utf8.
+get-query-casing is authored locally and is not part of the suite.
+Source: https://github.com/aws/aws-sdk-ruby (mirror of the suite)
+Revision: bd48cba199239009d01efeeede387328c0c1442f.
+Source path: gems/aws-sigv4/spec/suite/. The upstream case names are listed in
+Src/SimpleS3.Extensions.AmazonS3.Tests/Resources/README.md.
+Changes: renamed directories and files; contents unchanged apart from line endings.
+Licensed under the Apache License, Version 2.0; see Licenses/Apache-2.0.txt.
+
+NOTICE:
+
+AWS Signature Version 4 Test Suite
+Copyright 2016 Amazon.com, Inc. or its affiliates. All Rights Reserved.
