@@ -51,6 +51,7 @@ public static class ObjectClientExtensions
     {
         Validator.RequireNotNull(client);
         Validator.RequireNotNull(bucketName);
+        Validator.RequireNotNull(objectKeys);
 
         return client.DeleteObjectsAsync(bucketName, objectKeys.Select(x => new S3DeleteInfo(x)), config, token);
     }
