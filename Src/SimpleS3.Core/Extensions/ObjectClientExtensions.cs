@@ -90,7 +90,7 @@ public static class ObjectClientExtensions
             {
                 configure?.Invoke(req);
                 EnsureNoDelimiter(req.Delimiter);
-                if (!string.IsNullOrEmpty(req.ContinuationToken))
+                if (req.ContinuationToken is { Length: > 0 })
                     seenTokens.Add(req.ContinuationToken);
             }, prefetchCancellation.Token);
 
@@ -114,7 +114,7 @@ public static class ObjectClientExtensions
                     string? cToken = response.NextContinuationToken;
 
                     // S3-007: Continuation tokens are opaque and must be replayed byte-for-byte.
-                    if (string.IsNullOrEmpty(cToken) || !seenTokens.Add(cToken))
+                    if (cToken is not { Length: > 0 } || !seenTokens.Add(cToken))
                         throw new InvalidOperationException("Object listing returned a missing or non-progressing continuation token.");
 
                     responseTask = client.ListObjectsAsync(bucketName, req =>
@@ -198,7 +198,7 @@ public static class ObjectClientExtensions
             {
                 configure?.Invoke(req);
                 EnsureNoDelimiter(req.Delimiter);
-                if (!string.IsNullOrEmpty(req.KeyMarker))
+                if (req.KeyMarker is { Length: > 0 })
                     seenMarkers.Add((req.KeyMarker, req.VersionIdMarker));
             }, prefetchCancellation.Token);
 
@@ -222,7 +222,7 @@ public static class ObjectClientExtensions
                     string? keyMarker = response.NextKeyMarker;
                     string? versionIdMarker = response.NextVersionIdMarker;
 
-                    if (string.IsNullOrEmpty(keyMarker) || !seenMarkers.Add((keyMarker, versionIdMarker)))
+                    if (keyMarker is not { Length: > 0 } || !seenMarkers.Add((keyMarker, versionIdMarker)))
                         throw new InvalidOperationException("Object version listing returned missing or non-progressing markers.");
 
                     responseTask = client.ListObjectVersionsAsync(bucketName, req =>
@@ -337,7 +337,7 @@ public static class ObjectClientExtensions
             responseTask = client.ListObjectsAsync(bucketName, request =>
             {
                 configure?.Invoke(request);
-                if (!string.IsNullOrEmpty(request.ContinuationToken))
+                if (request.ContinuationToken is { Length: > 0 })
                     seenTokens.Add(request.ContinuationToken);
             }, prefetchCancellation.Token);
 
@@ -361,7 +361,7 @@ public static class ObjectClientExtensions
                     string? cToken = response.NextContinuationToken;
 
                     // S3-007: Continuation tokens are opaque and must be replayed byte-for-byte.
-                    if (string.IsNullOrEmpty(cToken) || !seenTokens.Add(cToken))
+                    if (cToken is not { Length: > 0 } || !seenTokens.Add(cToken))
                         throw new InvalidOperationException("Object listing returned a missing or non-progressing continuation token.");
 
                     responseTask = client.ListObjectsAsync(bucketName, req =>
@@ -412,7 +412,7 @@ public static class ObjectClientExtensions
             responseTask = client.ListObjectVersionsAsync(bucketName, req =>
             {
                 configure?.Invoke(req);
-                if (!string.IsNullOrEmpty(req.KeyMarker))
+                if (req.KeyMarker is { Length: > 0 })
                     seenMarkers.Add((req.KeyMarker, req.VersionIdMarker));
             }, prefetchCancellation.Token);
 
@@ -436,7 +436,7 @@ public static class ObjectClientExtensions
                     string? keyMarker = response.NextKeyMarker;
                     string? versionIdMarker = response.NextVersionIdMarker;
 
-                    if (string.IsNullOrEmpty(keyMarker) || !seenMarkers.Add((keyMarker, versionIdMarker)))
+                    if (keyMarker is not { Length: > 0 } || !seenMarkers.Add((keyMarker, versionIdMarker)))
                         throw new InvalidOperationException("Object version listing returned missing or non-progressing markers.");
 
                     responseTask = client.ListObjectVersionsAsync(bucketName, req =>
@@ -487,7 +487,7 @@ public static class ObjectClientExtensions
                 {
                     currentKeyMarker = req.KeyMarker;
                     currentVersionIdMarker = req.VersionIdMarker;
-                    if (!string.IsNullOrEmpty(currentKeyMarker))
+                    if (currentKeyMarker is { Length: > 0 })
                         seenMarkers.Add((currentKeyMarker, currentVersionIdMarker));
                 }
                 else
@@ -512,7 +512,7 @@ public static class ObjectClientExtensions
 
             keyMarker = response.NextKeyMarker;
             versionIdMarker = response.NextVersionIdMarker;
-            if (string.IsNullOrEmpty(keyMarker) || !seenMarkers.Add((keyMarker, versionIdMarker)))
+            if (keyMarker is not { Length: > 0 } || !seenMarkers.Add((keyMarker, versionIdMarker)))
                 throw new InvalidOperationException("Object version listing returned missing or non-progressing markers.");
         }
     }
