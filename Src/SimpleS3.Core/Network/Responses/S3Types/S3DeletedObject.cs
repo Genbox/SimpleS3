@@ -1,10 +1,9 @@
-using Genbox.SimpleS3.Core.Common.Marshal;
 using Genbox.SimpleS3.Core.Network.Responses.Interfaces;
 
 namespace Genbox.SimpleS3.Core.Network.Responses.S3Types;
 
 /// <summary>Provides the <c>S3DeletedObject</c> API.</summary>
-public class S3DeletedObject : IHasDeleteMarker, IHasVersionId, IHasObjectKey
+public class S3DeletedObject : IHasDeleteMarker, IHasVersionId
 {
     internal S3DeletedObject(string? objectKey, string? versionId, bool isDeleteMarker, string? deleteMarkerVersionId)
     {

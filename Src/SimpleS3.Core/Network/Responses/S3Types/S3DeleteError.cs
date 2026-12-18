@@ -1,11 +1,10 @@
 using Genbox.SimpleS3.Core.Abstracts.Enums;
-using Genbox.SimpleS3.Core.Common.Marshal;
 using Genbox.SimpleS3.Core.Network.Responses.Interfaces;
 
 namespace Genbox.SimpleS3.Core.Network.Responses.S3Types;
 
 /// <summary>Provides the <c>S3DeleteError</c> API.</summary>
-public class S3DeleteError : IHasVersionId, IHasObjectKey
+public class S3DeleteError : IHasVersionId
 {
     /// <summary>Creates an error returned for an individual object in a bulk delete.</summary>
     public S3DeleteError(string? objectKey, ErrorCode code, string? message, string? versionId)

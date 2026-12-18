@@ -54,10 +54,10 @@ public class ListPartsResponse : BaseResponse, IHasRequestCharged, IHasAbort, IH
     public string? AbortRuleId { get; internal set; }
 
     /// <summary>Name of the bucket to which the multipart upload was initiated.</summary>
-    public string? BucketName { get; internal set; }
+    public string BucketName { get; internal set; } = null!;
 
     /// <summary>Object key for which the multipart upload was initiated.</summary>
-    public string? ObjectKey { get; internal set; }
+    public string ObjectKey { get; internal set; } = null!;
 
     /// <summary>Provides the <c>RequestCharged</c> API.</summary>
     public bool RequestCharged { get; internal set; }
@@ -72,5 +72,5 @@ public class ListPartsResponse : BaseResponse, IHasRequestCharged, IHasAbort, IH
     public EncodingType EncodingType { get; internal set; }
 
     /// <summary>Provides the <c>UploadId</c> API.</summary>
-    public string? UploadId { get; internal set; }
+    public string UploadId { get; internal set; } = null!;
 }
