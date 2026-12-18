@@ -55,6 +55,7 @@ internal static class GenericRequestMapper
         {
             req.SetHeader(HttpHeaders.ContentDisposition, hasContentProps.ContentDisposition);
             req.SetHeader(HttpHeaders.ContentEncoding, hasContentProps.ContentEncoding);
+            req.SetHeader(HttpHeaders.ContentLanguage, hasContentProps.ContentLanguage);
             req.SetHeader(HttpHeaders.ContentType, hasContentProps.ContentType);
         }
 

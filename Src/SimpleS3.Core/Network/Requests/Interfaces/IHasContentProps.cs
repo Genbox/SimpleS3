@@ -16,6 +16,9 @@ public interface IHasContentProps
     /// </summary>
     ContentEncodingBuilder ContentEncoding { get; }
 
+    /// <summary>Specifies the natural languages of the intended audience for the object.</summary>
+    ContentLanguageBuilder ContentLanguage { get; }
+
     /// <summary>A standard MIME type describing the format of the contents.</summary>
     ContentTypeBuilder ContentType { get; }
 }

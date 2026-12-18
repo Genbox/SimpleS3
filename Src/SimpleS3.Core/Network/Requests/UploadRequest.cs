@@ -31,6 +31,9 @@ public abstract class UploadRequest : BaseRequest, IHasContentProps, IHasExpires
     /// <summary>Provides the <c>ContentEncoding</c> API.</summary>
     public ContentEncodingBuilder ContentEncoding { get => _settings.ContentEncoding; internal set => _settings.ContentEncoding = value; }
 
+    /// <summary>Provides the <c>ContentLanguage</c> API.</summary>
+    public ContentLanguageBuilder ContentLanguage { get => _settings.ContentLanguage; internal set => _settings.ContentLanguage = value; }
+
     /// <summary>Provides the <c>ContentType</c> API.</summary>
     public ContentTypeBuilder ContentType { get => _settings.ContentType; internal set => _settings.ContentType = value; }
 

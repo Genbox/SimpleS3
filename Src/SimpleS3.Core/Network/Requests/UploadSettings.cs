@@ -16,6 +16,7 @@ internal sealed class UploadSettings
         CacheControl = new CacheControlBuilder();
         ContentDisposition = new ContentDispositionBuilder();
         ContentEncoding = new ContentEncodingBuilder();
+        ContentLanguage = new ContentLanguageBuilder();
         ContentType = new ContentTypeBuilder();
         AclGrantRead = new AclBuilder();
         AclGrantReadAcp = new AclBuilder();
@@ -43,6 +44,8 @@ internal sealed class UploadSettings
     public ContentDispositionBuilder ContentDisposition { get; set; }
 
     public ContentEncodingBuilder ContentEncoding { get; set; }
+
+    public ContentLanguageBuilder ContentLanguage { get; set; }
 
     public ContentTypeBuilder ContentType { get; set; }
 
@@ -110,6 +113,7 @@ internal sealed class UploadSettings
         CacheControl.Reset();
         ContentDisposition.Reset();
         ContentEncoding.Reset();
+        ContentLanguage.Reset();
         ContentType.Reset();
         AclGrantRead.Reset();
         AclGrantReadAcp.Reset();
