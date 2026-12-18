@@ -7,7 +7,7 @@ Seven of the eight cases in this directory come from the AWS Signature Version 4
 - Source path: `gems/aws-sigv4/spec/suite/`
 - License: Apache-2.0. See [Licenses/Apache-2.0.txt](../../../Licenses/Apache-2.0.txt) and [THIRD-PARTY-NOTICES.txt](../../../THIRD-PARTY-NOTICES.txt).
 
-The `.req`, `.creq` and `.sts` files are identical to the upstream files apart from line endings. Only the directory and file names were changed:
+The `.req`, `.creq` and `.sts` files are identical to the upstream files. Only the directory and file names were changed:
 
 | Local                | Upstream                           |
 |----------------------|------------------------------------|

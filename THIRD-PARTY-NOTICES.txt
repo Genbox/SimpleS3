@@ -12,7 +12,7 @@ Source: https://github.com/aws/aws-sdk-ruby (mirror of the suite)
 Revision: bd48cba199239009d01efeeede387328c0c1442f.
 Source path: gems/aws-sigv4/spec/suite/. The upstream case names are listed in
 Src/SimpleS3.Extensions.AmazonS3.Tests/Resources/README.md.
-Changes: renamed directories and files; contents unchanged apart from line endings.
+Changes: renamed directories and files; contents unchanged.
 Licensed under the Apache License, Version 2.0; see Licenses/Apache-2.0.txt.
 
 NOTICE:
