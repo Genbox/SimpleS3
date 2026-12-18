@@ -20,7 +20,7 @@ internal static class ValueHelper
 
         return format switch
         {
-            // S3-017: S3 timestamp formats carrying Z/GMT are parsed and normalized as UTC.
+            // S3 timestamp formats carrying Z/GMT are parsed and normalized as UTC.
             DateTimeFormat.Iso8601Date => DateTimeOffset.TryParseExact(value, DateTimeFormats.Iso8601Date, DateTimeFormatInfo.InvariantInfo, DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal, out DateTimeOffset result) ? result : DateTimeOffset.MinValue,
             DateTimeFormat.Iso8601DateTime => DateTimeOffset.TryParseExact(value, DateTimeFormats.Iso8601DateTime, DateTimeFormatInfo.InvariantInfo, DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal, out DateTimeOffset result) ? result : DateTimeOffset.MinValue,
             DateTimeFormat.Iso8601DateTimeExt => DateTimeOffset.TryParseExact(value, DateTimeFormats.Iso8601DateTimeExtendedWithOffset, DateTimeFormatInfo.InvariantInfo, DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal, out DateTimeOffset result) ? result : DateTimeOffset.MinValue,
@@ -50,7 +50,7 @@ internal static class ValueHelper
 
     public static string DateToString(DateTime date, DateTimeFormat format) => format switch
     {
-        // S3-017: Formats with a literal Z/GMT must be generated from UTC values.
+        // Formats with a literal Z/GMT must be generated from UTC values.
         DateTimeFormat.Iso8601Date => date.ToUniversalTime().ToString(DateTimeFormats.Iso8601Date, DateTimeFormatInfo.InvariantInfo),
         DateTimeFormat.Iso8601DateTime => date.ToUniversalTime().ToString(DateTimeFormats.Iso8601DateTime, DateTimeFormatInfo.InvariantInfo),
         DateTimeFormat.Iso8601DateTimeExt => date.ToUniversalTime().ToString(DateTimeFormats.Iso8601DateTimeExtended, DateTimeFormatInfo.InvariantInfo),

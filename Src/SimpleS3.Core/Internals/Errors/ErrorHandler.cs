@@ -21,7 +21,7 @@ internal static class ErrorHandler
     {
         Dictionary<string, string> lookup = new Dictionary<string, string>(StringComparer.Ordinal);
 
-        // S3-002: Embedded HTTP-200 errors may already be positioned on the Error root.
+        // Embedded HTTP-200 errors may already be positioned on the Error root.
         if (xmlReader.NodeType != XmlNodeType.Element || xmlReader.LocalName != "Error")
             XmlHelper.ReadToDescendant(xmlReader, "Error");
 

@@ -32,13 +32,13 @@ public static class MultipartClientExtensions
             string? currentUploadIdMarker = uploadIdMarker;
             response = await client.ListMultipartUploadsAsync(bucketName, req =>
             {
-                // DPR-036: S3 multipart pagination requires both key-marker and upload-id-marker.
+                // S3 multipart pagination requires both key-marker and upload-id-marker.
                 req.KeyMarker = currentKeyMarker;
                 req.UploadIdMarker = currentUploadIdMarker;
                 config?.Invoke(req);
             }, token);
 
-            // DPR-036: Do not silently enumerate uploads from failed pages.
+            // Do not silently enumerate uploads from failed pages.
             if (!response.IsSuccess)
                 throw new S3RequestException(response, $"Unable to list multipart uploads in bucket '{bucketName}");
 

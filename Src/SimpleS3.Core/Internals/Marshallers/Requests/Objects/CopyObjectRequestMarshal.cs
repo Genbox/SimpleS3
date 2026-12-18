@@ -15,7 +15,7 @@ internal sealed class CopyObjectRequestMarshal : IRequestMarshal<CopyObjectReque
     {
         string copySource = '/' + UrlHelper.UrlEncode(request.SourceBucketName) + '/' + UrlHelper.UrlPathEncode(request.SourceObjectKey);
 
-        // S3-003: A copy version identifies the source and is part of x-amz-copy-source.
+        // A copy version identifies the source and is part of x-amz-copy-source.
         if (request.VersionId != null)
             copySource += "?versionId=" + UrlHelper.UrlEncode(request.VersionId);
 

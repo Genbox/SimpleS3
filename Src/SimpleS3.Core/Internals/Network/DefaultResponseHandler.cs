@@ -76,7 +76,7 @@ public partial class DefaultResponseHandler : IResponseHandler
             response.ResponseId = headers.GetOptionalValue(AmzHeaders.XAmzId2);
             response.RequestId = headers.GetOptionalValue(AmzHeaders.XAmzRequestId);
 
-            // S3-001: HTTP success is strictly the inclusive 200-299 range.
+            // HTTP success is strictly the inclusive 200-299 range.
             response.IsSuccess = statusCode >= 200 && statusCode < 300;
 
             bool transfersContentOwnership = response.IsSuccess && response is IHasContent;

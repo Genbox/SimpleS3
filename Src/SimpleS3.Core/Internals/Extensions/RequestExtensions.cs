@@ -38,7 +38,7 @@ internal static class RequestExtensions
         switch (format)
         {
             case DateTimeFormat.Iso8601DateTime:
-                // S3-017: Literal-Z request timestamps must represent UTC.
+                // Literal-Z request timestamps must represent UTC.
                 request.SetHeader(key, date.Value.ToUniversalTime().ToString(DateTimeFormats.Iso8601DateTime, DateTimeFormatInfo.InvariantInfo));
                 break;
             case DateTimeFormat.Iso8601DateTimeExt:

@@ -32,7 +32,7 @@ public static class UrlHelper
         string[] pathSegments = input.Split('/');
         return string.Join("/", pathSegments.Select(segment =>
         {
-            // S3-010: Dot-only key segments must remain escaped so transport cannot retarget the request.
+            // Dot-only key segments must remain escaped so transport cannot retarget the request.
             if (segment is "." or "..")
                 return string.Concat(segment.Select(_ => "%2E"));
 
@@ -47,7 +47,7 @@ public static class UrlHelper
     [SuppressMessage("Major Code Smell", "S3011", Justification = "The reflected method is private code in this type and only closes over the runtime UriCreationOptions value type.")]
     private static Func<string, Uri> CreateUriFactory()
     {
-        // S3-010: Resolve the runtime-specific option from the same core library as Uri.
+        // Resolve the runtime-specific option from the same core library as Uri.
         Type? optionsType = typeof(Uri).Assembly.GetType("System.UriCreationOptions");
         MethodInfo? method = typeof(Uri).GetMethods().FirstOrDefault(x =>
         {
@@ -90,7 +90,7 @@ public static class UrlHelper
 
     private static Uri CreateNormalizedUriWithSafetyCheck(string url)
     {
-        // S3-010: Older Uri implementations cannot represent these paths exactly; never retarget silently.
+        // Older Uri implementations cannot represent these paths exactly; never retarget silently.
         if (ContainsEscapedDotSegment(url))
             throw new PlatformNotSupportedException("This runtime cannot send an S3 key containing a dot-only path segment without URI normalization.");
 

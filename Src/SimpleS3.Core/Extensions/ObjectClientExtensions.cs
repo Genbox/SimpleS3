@@ -119,7 +119,7 @@ public static class ObjectClientExtensions
                 {
                     string? cToken = response.NextContinuationToken;
 
-                    // S3-007: Continuation tokens are opaque and must be replayed byte-for-byte.
+                    // Continuation tokens are opaque and must be replayed byte-for-byte.
                     if (cToken is not { Length: > 0 } || !seenTokens.Add(cToken))
                         throw new InvalidOperationException("Object listing returned a missing or non-progressing continuation token.");
 
@@ -236,7 +236,7 @@ public static class ObjectClientExtensions
                         configure?.Invoke(req);
                         EnsureNoDelimiter(req.Delimiter);
 
-                        // DPR-037: Version listings must advance both key-marker and version-id-marker.
+                        // Version listings must advance both key-marker and version-id-marker.
                         req.KeyMarker = keyMarker;
                         req.VersionIdMarker = versionIdMarker;
                     }, prefetchCancellation.Token);
@@ -366,7 +366,7 @@ public static class ObjectClientExtensions
                 {
                     string? cToken = response.NextContinuationToken;
 
-                    // S3-007: Continuation tokens are opaque and must be replayed byte-for-byte.
+                    // Continuation tokens are opaque and must be replayed byte-for-byte.
                     if (cToken is not { Length: > 0 } || !seenTokens.Add(cToken))
                         throw new InvalidOperationException("Object listing returned a missing or non-progressing continuation token.");
 
@@ -449,7 +449,7 @@ public static class ObjectClientExtensions
                     {
                         configure?.Invoke(req);
 
-                        // DPR-037: Version listings must advance both key-marker and version-id-marker.
+                        // Version listings must advance both key-marker and version-id-marker.
                         req.KeyMarker = keyMarker;
                         req.VersionIdMarker = versionIdMarker;
                     }, prefetchCancellation.Token);

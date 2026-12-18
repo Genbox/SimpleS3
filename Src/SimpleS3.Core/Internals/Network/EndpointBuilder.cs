@@ -45,7 +45,7 @@ internal class EndpointBuilder(IOptions<SimpleS3Config> config) : IEndpointBuild
 
     private static EndpointData GetEndpointData(string endpoint, string? bucket, string regionCode, string provider, bool useTls, NamingMode namingMode)
     {
-        // S3-012: AWS China regions use the amazonaws.com.cn DNS partition.
+        // AWS China regions use the amazonaws.com.cn DNS partition.
         if (provider == "AmazonS3" && regionCode.StartsWith("cn-", StringComparison.OrdinalIgnoreCase) && endpoint.EndsWith("amazonaws.com", StringComparison.Ordinal))
             endpoint += ".cn";
 

@@ -111,7 +111,7 @@ internal sealed class FastXmlWriter
             else if (attribute && c == '"')
                 _sb.Append("&quot;");
 
-            // S3-014: XML parsers normalize literal CR, so preserve it as a character reference.
+            // XML parsers normalize literal CR, so preserve it as a character reference.
             else if (c == '\r')
                 _sb.Append("&#13;");
             else if (attribute && c == '\n')
