@@ -11,19 +11,8 @@ internal sealed class GetBucketTaggingResponseMarshal : IResponseMarshal<GetBuck
     public void MarshalResponse(SimpleS3Config config, GetBucketTaggingResponse response, IDictionary<string, string> headers, ContentStream responseStream)
     {
         using XmlReader xmlReader = XmlHelper.CreateReader(responseStream);
-        xmlReader.ReadToDescendant("TagSet");
 
-        while (xmlReader.Read())
-        {
-            if (!xmlReader.IsStartElement() || xmlReader.Name != "Tag")
-                continue;
-
-            //Read the next token
-            xmlReader.Read();
-
-            string key = xmlReader.ReadElementContentAsString();
-            string value = xmlReader.ReadElementContentAsString();
-            response.Tags.Add(key, value);
-        }
+        if (XmlHelper.ReadToDescendant(xmlReader, "TagSet"))
+            ParserHelper.ParseTagSet(xmlReader, response.Tags);
     }
 }

@@ -14,17 +14,8 @@ internal sealed class GetObjectTaggingResponseMarshal : IResponseMarshal<GetObje
         response.RequestCharged = headers.ContainsKey(AmzHeaders.XAmzRequestCharged);
 
         using XmlReader reader = XmlHelper.CreateReader(responseStream);
-        reader.ReadToDescendant("TagSet");
 
-        while (reader.Read())
-        {
-            if (!reader.IsStartElement() || reader.Name != "Tag")
-                continue;
-
-            reader.Read();
-            string key = reader.ReadElementContentAsString();
-            string value = reader.ReadElementContentAsString();
-            response.Tags.Add(key, value);
-        }
+        if (XmlHelper.ReadToDescendant(reader, "TagSet"))
+            ParserHelper.ParseTagSet(reader, response.Tags);
     }
 }

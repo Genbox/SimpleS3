@@ -141,6 +141,36 @@ internal static class ParserHelper
         return new S3Identity(id ?? string.Empty, string.IsNullOrEmpty(displayName) ? null : displayName);
     }
 
+    public static void ParseTagSet(XmlReader reader, IDictionary<string, string> tags)
+    {
+        foreach (string name in XmlHelper.ReadChildren(reader))
+        {
+            if (name != "Tag")
+                continue;
+
+            string? key = null;
+            string? value = null;
+
+            foreach (string field in XmlHelper.ReadChildren(reader))
+            {
+                switch (field)
+                {
+                    case "Key":
+                        key = reader.ReadString();
+                        break;
+                    case "Value":
+                        value = reader.ReadString();
+                        break;
+                }
+            }
+
+            if (key == null)
+                throw new InvalidOperationException("Missing required values");
+
+            tags.Add(key, value ?? string.Empty);
+        }
+    }
+
     public static S3RestoreStatus ParseRestoreStatus(XmlReader reader)
     {
         S3RestoreStatus result = new S3RestoreStatus();
