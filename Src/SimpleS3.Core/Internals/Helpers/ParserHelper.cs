@@ -11,9 +11,19 @@ namespace Genbox.SimpleS3.Core.Internals.Helpers;
 internal static class ParserHelper
 {
     // S3-compatible servers such as MinIO send these values empty when they have no value for them.
-    public static StorageClass ParseStorageClass(string value) => string.IsNullOrWhiteSpace(value) ? StorageClass.Unknown : Core.Enums.Enums.StorageClass.Parse(value, StorageClassFormat.DisplayName);
+    // Services add values over time. One unrecognized value must not make the rest of the response unreadable.
+    public static StorageClass ParseStorageClass(string value) => Core.Enums.Enums.StorageClass.TryParse(value, out StorageClass result, StorageClassFormat.DisplayName) ? result : StorageClass.Unknown;
 
-    public static ChecksumAlgorithm ParseChecksumAlgorithm(string value) => string.IsNullOrWhiteSpace(value) ? ChecksumAlgorithm.Unknown : Core.Enums.Enums.ChecksumAlgorithm.Parse(value, ChecksumAlgorithmFormat.DisplayName, StringComparison.OrdinalIgnoreCase);
+    // Configurations are read, edited and written back, so an unrecognized value must fail instead of being dropped.
+    public static StorageClass ParseConfiguredStorageClass(string value) => string.IsNullOrWhiteSpace(value) ? StorageClass.Unknown : Core.Enums.Enums.StorageClass.Parse(value, StorageClassFormat.DisplayName);
+
+    public static SseAlgorithm ParseSseAlgorithm(string value) => Core.Enums.Enums.SseAlgorithm.TryParse(value, out SseAlgorithm result, SseAlgorithmFormat.DisplayName) ? result : SseAlgorithm.Unknown;
+
+    public static ReplicationStatus ParseReplicationStatus(string value) => Core.Enums.Enums.ReplicationStatus.TryParse(value, out ReplicationStatus result, ReplicationStatusFormat.DisplayName) ? result : ReplicationStatus.Unknown;
+
+    public static ArchiveStatus ParseArchiveStatus(string value) => Core.Enums.Enums.ArchiveStatus.TryParse(value, out ArchiveStatus result, ArchiveStatusFormat.DisplayName) ? result : ArchiveStatus.Unknown;
+
+    public static ChecksumAlgorithm ParseChecksumAlgorithm(string value) => Core.Enums.Enums.ChecksumAlgorithm.TryParse(value, out ChecksumAlgorithm result, ChecksumAlgorithmFormat.DisplayName, StringComparison.OrdinalIgnoreCase) ? result : ChecksumAlgorithm.Unknown;
 
     public static void AddChecksumAlgorithm(ICollection<ChecksumAlgorithm> algorithms, string value)
     {
@@ -23,7 +33,7 @@ internal static class ParserHelper
             algorithms.Add(algorithm);
     }
 
-    public static ChecksumType ParseChecksumType(string value) => string.IsNullOrWhiteSpace(value) ? ChecksumType.Unknown : Core.Enums.Enums.ChecksumType.Parse(value, ChecksumTypeFormat.DisplayName);
+    public static ChecksumType ParseChecksumType(string value) => Core.Enums.Enums.ChecksumType.TryParse(value, out ChecksumType result, ChecksumTypeFormat.DisplayName) ? result : ChecksumType.Unknown;
 
     public static (bool inProgress, DateTimeOffset? expiresOn) ParseRestoreHeader(string? header)
     {

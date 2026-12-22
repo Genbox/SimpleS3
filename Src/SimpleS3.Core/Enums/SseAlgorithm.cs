@@ -29,5 +29,9 @@ public enum SseAlgorithm
 
     /// <summary>Server-side encryption used by AWS Backup.</summary>
     [Display(Name = "aws:backup")]
-    AwsBackup
+    AwsBackup,
+
+    /// <summary>Server-side encryption used by Amazon FSx.</summary>
+    [Display(Name = "aws:fsx")]
+    AwsFsx
 }

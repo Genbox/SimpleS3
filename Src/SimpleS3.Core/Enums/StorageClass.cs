@@ -196,5 +196,37 @@ public enum StorageClass
     /// </list>
     /// </summary>
     [Display(Name = "DEEP_ARCHIVE")]
-    DeepArchive
+    DeepArchive,
+
+    /// <summary>S3 Glacier Instant Retrieval is for rarely accessed archive data that still needs millisecond retrieval.</summary>
+    [Display(Name = "GLACIER_IR")]
+    GlacierInstantRetrieval,
+
+    /// <summary>S3 Express One Zone stores data in a single Availability Zone for the lowest latency. It is used by directory buckets.</summary>
+    [Display(Name = "EXPRESS_ONEZONE")]
+    ExpressOneZone,
+
+    /// <summary>Storage class of objects on S3 on Outposts.</summary>
+    [Display(Name = "OUTPOSTS")]
+    Outposts,
+
+    /// <summary>Storage class of objects on AWS Snow devices.</summary>
+    [Display(Name = "SNOW")]
+    Snow,
+
+    /// <summary>Storage class of objects stored in Amazon FSx for NetApp ONTAP.</summary>
+    [Display(Name = "FSX_ONTAP")]
+    FsxOntap,
+
+    /// <summary>Storage class of objects stored in Amazon FSx for OpenZFS.</summary>
+    [Display(Name = "FSX_OPENZFS")]
+    FsxOpenZfs,
+
+    /// <summary>Warm storage used by AWS Backup.</summary>
+    [Display(Name = "AWS_BACKUP_WARM")]
+    AwsBackupWarm,
+
+    /// <summary>Low-cost warm storage used by AWS Backup.</summary>
+    [Display(Name = "AWS_BACKUP_LOW_COST_WARM")]
+    AwsBackupLowCostWarm
 }

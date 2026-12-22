@@ -29,10 +29,10 @@ internal sealed class HeadObjectResponseMarshal : IHeaderResponseMarshal<HeadObj
         response.ExpiresOn = headers.GetHeaderNullableDate(HttpHeaders.Expires, DateTimeFormat.Rfc1123);
 
         if (headers.TryGetHeader(AmzHeaders.XAmzReplicationStatus, out string? status))
-            response.ReplicationStatus = Core.Enums.Enums.ReplicationStatus.Parse(status, ReplicationStatusFormat.DisplayName);
+            response.ReplicationStatus = ParserHelper.ParseReplicationStatus(status);
 
         if (headers.TryGetHeader(AmzHeaders.XAmzSse, out string? sseHeader))
-            response.SseAlgorithm = Core.Enums.Enums.SseAlgorithm.Parse(sseHeader, SseAlgorithmFormat.DisplayName);
+            response.SseAlgorithm = ParserHelper.ParseSseAlgorithm(sseHeader);
 
         response.SseKmsKeyId = headers.GetOptionalValue(AmzHeaders.XAmzSseAwsKmsKeyId);
         response.BucketKeyEnabled = headers.GetHeaderNullableBool(AmzHeaders.XAmzSseBucketKeyEnabled);
@@ -54,7 +54,7 @@ internal sealed class HeadObjectResponseMarshal : IHeaderResponseMarshal<HeadObj
         response.Restore = headers.GetOptionalValue(AmzHeaders.XAmzRestore);
         (response.RestoreInProgress, response.RestoreExpiresOn) = ParserHelper.ParseRestoreHeader(response.Restore);
         if (headers.TryGetHeader(AmzHeaders.XAmzArchiveStatus, out string? archiveStatus))
-            response.ArchiveStatus = Core.Enums.Enums.ArchiveStatus.Parse(archiveStatus, ArchiveStatusFormat.DisplayName);
+            response.ArchiveStatus = ParserHelper.ParseArchiveStatus(archiveStatus);
         response.TagCount = headers.GetHeaderInt(AmzHeaders.XAmzTaggingCount);
         response.WebsiteRedirectLocation = headers.GetOptionalValue(AmzHeaders.XAmzWebsiteRedirectLocation);
 

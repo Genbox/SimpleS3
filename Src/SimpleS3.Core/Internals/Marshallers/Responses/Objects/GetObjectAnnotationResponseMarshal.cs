@@ -4,6 +4,7 @@ using Genbox.SimpleS3.Core.Common.Misc;
 using Genbox.SimpleS3.Core.Enums;
 using Genbox.SimpleS3.Core.Internals.Enums;
 using Genbox.SimpleS3.Core.Internals.Extensions;
+using Genbox.SimpleS3.Core.Internals.Helpers;
 using Genbox.SimpleS3.Core.Network.Responses.Objects;
 
 namespace Genbox.SimpleS3.Core.Internals.Marshallers.Responses.Objects;
@@ -23,7 +24,7 @@ internal sealed class GetObjectAnnotationResponseMarshal : IResponseMarshal<GetO
         response.LastModified = headers.GetHeaderNullableDate(HttpHeaders.LastModified, DateTimeFormat.Rfc1123);
         response.RequestCharged = headers.ContainsKey(AmzHeaders.XAmzRequestCharged);
         if (headers.TryGetHeader(AmzHeaders.XAmzReplicationStatus, out string? replicationStatus))
-            response.ReplicationStatus = Core.Enums.Enums.ReplicationStatus.Parse(replicationStatus, ReplicationStatusFormat.DisplayName);
+            response.ReplicationStatus = ParserHelper.ParseReplicationStatus(replicationStatus);
         response.Content = responseStream;
     }
 }

@@ -18,7 +18,7 @@ internal sealed class UploadPartCopyResponseMarshal : IResponseMarshal<UploadPar
         response.RequestCharged = headers.ContainsKey(AmzHeaders.XAmzRequestCharged);
 
         if (headers.TryGetHeader(AmzHeaders.XAmzSse, out string? sseHeader))
-            response.SseAlgorithm = Core.Enums.Enums.SseAlgorithm.Parse(sseHeader, SseAlgorithmFormat.DisplayName);
+            response.SseAlgorithm = ParserHelper.ParseSseAlgorithm(sseHeader);
 
         response.SseKmsKeyId = headers.GetOptionalValue(AmzHeaders.XAmzSseAwsKmsKeyId);
         response.BucketKeyEnabled = headers.GetHeaderNullableBool(AmzHeaders.XAmzSseBucketKeyEnabled);

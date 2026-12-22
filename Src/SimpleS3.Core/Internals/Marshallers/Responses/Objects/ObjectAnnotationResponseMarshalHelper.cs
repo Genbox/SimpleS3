@@ -11,7 +11,7 @@ internal static class ObjectAnnotationResponseMarshalHelper
     {
         SseAlgorithm sseAlgorithm = SseAlgorithm.Unknown;
         if (headers.TryGetHeader(AmzHeaders.XAmzSse, out string? sseHeader))
-            sseAlgorithm = Core.Enums.Enums.SseAlgorithm.Parse(sseHeader, SseAlgorithmFormat.DisplayName);
+            sseAlgorithm = ParserHelper.ParseSseAlgorithm(sseHeader);
 
         ChecksumType checksumType = ChecksumType.Unknown;
         if (headers.TryGetHeader(AmzHeaders.XAmzChecksumType, out string? checksumTypeHeader))

@@ -278,7 +278,7 @@ internal sealed class GetBucketLifecycleConfigurationResponseMarshal : IResponse
                     nonCurrentDays = ValueHelper.ParseInt(xmlReader.ReadString());
                     break;
                 case "StorageClass":
-                    storageClass = ParserHelper.ParseStorageClass(xmlReader.ReadString());
+                    storageClass = ParserHelper.ParseConfiguredStorageClass(xmlReader.ReadString());
                     break;
             }
         }
@@ -306,7 +306,7 @@ internal sealed class GetBucketLifecycleConfigurationResponseMarshal : IResponse
                     days = ValueHelper.ParseInt(xmlReader.ReadString());
                     break;
                 case "StorageClass":
-                    storageClass = ParserHelper.ParseStorageClass(xmlReader.ReadString());
+                    storageClass = ParserHelper.ParseConfiguredStorageClass(xmlReader.ReadString());
                     break;
             }
         }

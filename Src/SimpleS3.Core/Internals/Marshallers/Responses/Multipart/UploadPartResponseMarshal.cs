@@ -18,7 +18,7 @@ internal sealed class UploadPartResponseMarshal : IHeaderResponseMarshal<UploadP
             response.StorageClass = ParserHelper.ParseStorageClass(storageClass);
 
         if (headers.TryGetHeader(AmzHeaders.XAmzSse, out string? sseHeader))
-            response.SseAlgorithm = Core.Enums.Enums.SseAlgorithm.Parse(sseHeader, SseAlgorithmFormat.DisplayName);
+            response.SseAlgorithm = ParserHelper.ParseSseAlgorithm(sseHeader);
 
         response.SseKmsKeyId = headers.GetOptionalValue(AmzHeaders.XAmzSseAwsKmsKeyId);
         response.BucketKeyEnabled = headers.GetHeaderNullableBool(AmzHeaders.XAmzSseBucketKeyEnabled);
