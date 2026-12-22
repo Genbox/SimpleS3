@@ -79,7 +79,9 @@ internal sealed class DeleteObjectsResponseMarshal : IResponseMarshal<DeleteObje
                     versionId = xmlReader.ReadString();
                     break;
                 case "Code":
-                    code = Abstracts.Enums.Enums.ErrorCode.Parse(xmlReader.ReadString());
+                    // The deletes have already run, so an unrecognized code must not discard the result.
+                    if (!Abstracts.Enums.Enums.ErrorCode.TryParse(xmlReader.ReadString(), out code))
+                        code = ErrorCode.Unknown;
                     break;
                 case "Message":
                     message = xmlReader.ReadString();
