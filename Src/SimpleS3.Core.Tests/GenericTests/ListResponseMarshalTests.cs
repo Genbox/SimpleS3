@@ -15,6 +15,24 @@ namespace Genbox.SimpleS3.Core.Tests.GenericTests;
 public class ListResponseMarshalTests
 {
     [Fact]
+    public void UrlEncodedKeyMarkersDecodePlusAsSpace()
+    {
+        const string markers = "<EncodingType>url</EncodingType><KeyMarker>a+b%2Bc</KeyMarker><NextKeyMarker>d+e%2Bf</NextKeyMarker>";
+
+        using ContentStream versionContent = CreateContent($"<ListVersionsResult>{markers}</ListVersionsResult>");
+        ListObjectVersionsResponse versions = new ListObjectVersionsResponse();
+        new ListObjectVersionsResponseMarshal().MarshalResponse(CreateConfig(), versions, new Dictionary<string, string>(StringComparer.Ordinal), versionContent);
+        Assert.Equal("a b+c", versions.KeyMarker);
+        Assert.Equal("d e+f", versions.NextKeyMarker);
+
+        using ContentStream uploadContent = CreateContent($"<ListMultipartUploadsResult>{markers}</ListMultipartUploadsResult>");
+        ListMultipartUploadsResponse uploads = new ListMultipartUploadsResponse();
+        new ListMultipartUploadsResponseMarshal().MarshalResponse(CreateConfig(), uploads, new Dictionary<string, string>(StringComparer.Ordinal), uploadContent);
+        Assert.Equal("a b+c", uploads.KeyMarker);
+        Assert.Equal("d e+f", uploads.NextKeyMarker);
+    }
+
+    [Fact]
     public void ListObjectsDecodesCommonPrefixes()
     {
         const string xml = """

@@ -65,10 +65,11 @@ internal sealed class ListMultipartUploadsResponseMarshal : IResponseMarshal<Lis
 
         if (response.EncodingType == EncodingType.Url)
         {
+            // S3 encodes a space as +, which Uri.UnescapeDataString leaves alone.
             if (response.KeyMarker != null)
-                response.KeyMarker = Uri.UnescapeDataString(response.KeyMarker);
+                response.KeyMarker = WebUtility.UrlDecode(response.KeyMarker);
             if (response.NextKeyMarker != null)
-                response.NextKeyMarker = Uri.UnescapeDataString(response.NextKeyMarker);
+                response.NextKeyMarker = WebUtility.UrlDecode(response.NextKeyMarker);
         }
 
         if (config.AutoUrlDecodeResponses && response.EncodingType == EncodingType.Url)

@@ -71,8 +71,9 @@ internal sealed class ListObjectVersionsResponseMarshal : IResponseMarshal<ListO
 
         if (response.EncodingType == EncodingType.Url)
         {
-            response.KeyMarker = response.KeyMarker == null ? null : Uri.UnescapeDataString(response.KeyMarker);
-            response.NextKeyMarker = response.NextKeyMarker == null ? null : Uri.UnescapeDataString(response.NextKeyMarker);
+            // S3 encodes a space as +, which Uri.UnescapeDataString leaves alone.
+            response.KeyMarker = response.KeyMarker == null ? null : WebUtility.UrlDecode(response.KeyMarker);
+            response.NextKeyMarker = response.NextKeyMarker == null ? null : WebUtility.UrlDecode(response.NextKeyMarker);
         }
 
         if (config.AutoUrlDecodeResponses && response.EncodingType == EncodingType.Url)
