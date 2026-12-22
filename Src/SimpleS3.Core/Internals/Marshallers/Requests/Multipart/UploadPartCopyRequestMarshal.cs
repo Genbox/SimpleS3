@@ -13,7 +13,12 @@ internal sealed class UploadPartCopyRequestMarshal : IRequestMarshal<UploadPartC
 {
     public Stream? MarshalRequest(UploadPartCopyRequest request, SimpleS3Config config)
     {
-        request.SetHeader(AmzHeaders.XAmzCopySource, '/' + UrlHelper.UrlEncode(request.SourceBucketName) + '/' + UrlHelper.UrlPathEncode(request.SourceObjectKey));
+        string copySource = '/' + UrlHelper.UrlEncode(request.SourceBucketName) + '/' + UrlHelper.UrlPathEncode(request.SourceObjectKey);
+
+        if (request.SourceVersionId != null)
+            copySource += "?versionId=" + UrlHelper.UrlEncode(request.SourceVersionId);
+
+        request.SetHeader(AmzHeaders.XAmzCopySource, copySource);
         request.SetOptionalHeader(AmzHeaders.XAmzSourceExpectedBucketOwner, request.ExpectedSourceBucketOwner);
         request.SetHeader(AmzHeaders.XAmzCopySourceIfMatch, request.CopySourceIfETagMatch);
         request.SetHeader(AmzHeaders.XAmzCopySourceIfNoneMatch, request.CopySourceIfETagNotMatch);

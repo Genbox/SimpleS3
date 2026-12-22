@@ -49,6 +49,9 @@ public sealed class UploadPartCopyRequest : BaseRequest, IHasBucketName, IHasObj
     /// <summary>Provides the <c>SourceObjectKey</c> API.</summary>
     public string SourceObjectKey { get; private set; } = null!;
 
+    /// <summary>The version of the source object to copy. The current version is copied when it is not set.</summary>
+    public string? SourceVersionId { get; set; }
+
     /// <summary>Provides the <c>SourceSseCustomerAlgorithm</c> API.</summary>
     public SseCustomerAlgorithm SourceSseCustomerAlgorithm { get; set; }
 
@@ -136,6 +139,7 @@ public sealed class UploadPartCopyRequest : BaseRequest, IHasBucketName, IHasObj
         ExpectedSourceBucketOwner = null;
         SourceBucketName = null!;
         SourceObjectKey = null!;
+        SourceVersionId = null;
         BucketName = null!;
         ObjectKey = null!;
         UploadId = null!;

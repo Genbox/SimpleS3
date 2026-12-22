@@ -1371,6 +1371,8 @@ Genbox.SimpleS3.Core.Network.Requests.Multipart.UploadPartCopyRequest.SourceSseC
 Genbox.SimpleS3.Core.Network.Requests.Multipart.UploadPartCopyRequest.SourceSseCustomerKey.set -> void
 Genbox.SimpleS3.Core.Network.Requests.Multipart.UploadPartCopyRequest.SourceSseCustomerKeyMd5.get -> byte[]?
 Genbox.SimpleS3.Core.Network.Requests.Multipart.UploadPartCopyRequest.SourceSseCustomerKeyMd5.set -> void
+Genbox.SimpleS3.Core.Network.Requests.Multipart.UploadPartCopyRequest.SourceVersionId.get -> string?
+Genbox.SimpleS3.Core.Network.Requests.Multipart.UploadPartCopyRequest.SourceVersionId.set -> void
 Genbox.SimpleS3.Core.Network.Requests.Multipart.UploadPartCopyRequest.SseCustomerAlgorithm.get -> Genbox.SimpleS3.Core.Enums.SseCustomerAlgorithm
 Genbox.SimpleS3.Core.Network.Requests.Multipart.UploadPartCopyRequest.SseCustomerAlgorithm.set -> void
 Genbox.SimpleS3.Core.Network.Requests.Multipart.UploadPartCopyRequest.SseCustomerKey.get -> byte[]?
