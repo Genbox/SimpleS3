@@ -22,6 +22,24 @@ public class ObjectHeaderValueTests
         Assert.Equal(expected, putResponse.StorageClass);
     }
 
+    [Theory]
+    [InlineData("0")]
+    [InlineData("-1")]
+    [InlineData("")]
+    [InlineData("Thu, 01 Jan 2032 00:00:00 +0000")]
+    public void InvalidExpiresIsNotReportedAsDate(string value)
+    {
+        Dictionary<string, string> headers = CreateHeaders("expires", value);
+        PutObjectResponse putResponse = new PutObjectResponse();
+        new PutObjectResponseMarshal().MarshalResponse(new SimpleS3Config(), putResponse, headers);
+
+        Assert.Null(MapHead(headers).ExpiresOn);
+        Assert.Null(putResponse.ExpiresOn);
+    }
+
+    [Fact]
+    public void ValidExpiresIsParsed() => Assert.Equal(new DateTimeOffset(2032, 1, 1, 0, 0, 0, TimeSpan.Zero), MapHead(CreateHeaders("expires", "Thu, 01 Jan 2032 00:00:00 GMT")).ExpiresOn);
+
     private static HeadObjectResponse MapHead(Dictionary<string, string> headers)
     {
         HeadObjectResponse response = new HeadObjectResponse();

@@ -17,16 +17,22 @@ internal static class ValueHelper
     public static DateTimeOffset ParseDate(string? value, DateTimeFormat format)
     {
         Validator.RequireNotNullOrWhiteSpace(value);
+        return TryParseDate(value, format, out DateTimeOffset result) ? result : DateTimeOffset.MinValue;
+    }
 
-        return format switch
+    public static bool TryParseDate(string? value, DateTimeFormat format, out DateTimeOffset result)
+    {
+        string pattern = format switch
         {
-            // S3 timestamp formats carrying Z/GMT are parsed and normalized as UTC.
-            DateTimeFormat.Iso8601Date => DateTimeOffset.TryParseExact(value, DateTimeFormats.Iso8601Date, DateTimeFormatInfo.InvariantInfo, DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal, out DateTimeOffset result) ? result : DateTimeOffset.MinValue,
-            DateTimeFormat.Iso8601DateTime => DateTimeOffset.TryParseExact(value, DateTimeFormats.Iso8601DateTime, DateTimeFormatInfo.InvariantInfo, DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal, out DateTimeOffset result) ? result : DateTimeOffset.MinValue,
-            DateTimeFormat.Iso8601DateTimeExt => DateTimeOffset.TryParseExact(value, DateTimeFormats.Iso8601DateTimeExtendedWithOffset, DateTimeFormatInfo.InvariantInfo, DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal, out DateTimeOffset result) ? result : DateTimeOffset.MinValue,
-            DateTimeFormat.Rfc1123 => DateTimeOffset.TryParseExact(value, DateTimeFormats.Rfc1123, DateTimeFormatInfo.InvariantInfo, DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal, out DateTimeOffset result) ? result : DateTimeOffset.MinValue,
+            DateTimeFormat.Iso8601Date => DateTimeFormats.Iso8601Date,
+            DateTimeFormat.Iso8601DateTime => DateTimeFormats.Iso8601DateTime,
+            DateTimeFormat.Iso8601DateTimeExt => DateTimeFormats.Iso8601DateTimeExtendedWithOffset,
+            DateTimeFormat.Rfc1123 => DateTimeFormats.Rfc1123,
             _ => throw new ArgumentOutOfRangeException(nameof(format), format, null)
         };
+
+        // S3 timestamp formats carrying Z/GMT are parsed and normalized as UTC.
+        return DateTimeOffset.TryParseExact(value, pattern, DateTimeFormatInfo.InvariantInfo, DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal, out result);
     }
 
     public static byte[]? ParseByteArray(string? value, BinaryEncoding encoding)
