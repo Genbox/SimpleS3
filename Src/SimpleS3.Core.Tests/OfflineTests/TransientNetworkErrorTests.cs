@@ -1,3 +1,5 @@
+using System.Text;
+using System.Text.RegularExpressions;
 using Genbox.SimpleS3.Core.Abstracts;
 using Genbox.SimpleS3.Core.Network.Responses.Objects;
 using Genbox.SimpleS3.Core.TestBase;
@@ -49,8 +51,12 @@ public class TransientNetworkErrorTests(ITestOutputHelper helper) : OfflineTestB
         Assert.True(response.IsSuccess);
         Assert.True(_handler.RequestCounter >= 2);
         Assert.All(_handler.ContentLengths, length => Assert.True(length > 0));
-        Assert.All(_handler.RequestBodies, body => Assert.Equal(_handler.RequestBodies[0], body));
+
+        // Each attempt is signed again, so only the signatures may differ.
+        Assert.All(_handler.RequestBodies, body => Assert.Equal(WithoutSignatures(_handler.RequestBodies[0]), WithoutSignatures(body)));
     }
+
+    private static string WithoutSignatures(byte[] body) => Regex.Replace(Encoding.Latin1.GetString(body), "chunk-signature=[0-9a-f]{64}", string.Empty, RegexOptions.None, TimeSpan.FromSeconds(5));
 
     protected override void Dispose(bool disposing)
     {

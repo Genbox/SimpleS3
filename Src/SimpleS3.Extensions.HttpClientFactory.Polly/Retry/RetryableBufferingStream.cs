@@ -34,10 +34,28 @@ internal sealed class RetryableBufferingStream : Stream
         {
             ThrowIfBufferingFailed();
 
+            if (!_buffered && TryGetSourceLength(out long length))
+                return length;
+
             if (!_buffered)
                 ReadSource();
 
             return _bufferStream.Length;
+        }
+    }
+
+    // Reading the source just to learn its length would block, and some sources only allow asynchronous reads.
+    private bool TryGetSourceLength(out long length)
+    {
+        try
+        {
+            length = _underlyingStream.Length - _underlyingStream.Position;
+            return true;
+        }
+        catch (NotSupportedException)
+        {
+            length = 0;
+            return false;
         }
     }
 

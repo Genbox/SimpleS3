@@ -128,7 +128,7 @@ public class RequestPreparationCleanupTests
             PayloadSignatureMode = SignatureMode.Unsigned
         });
         HeaderAuthorizationBuilder auth = new HeaderAuthorizationBuilder(options, new ScopeBuilder(options), new FailingSigner(), NullLogger<HeaderAuthorizationBuilder>.Instance);
-        return new DefaultRequestHandler(options, validator, marshaller, new UnusedResponseHandler(), auth, new EndpointBuilder(options), NullLogger<DefaultRequestHandler>.Instance, wrappers, transforms);
+        return new DefaultRequestHandler(options, validator, marshaller, new UnusedResponseHandler(), auth, new EndpointBuilder(options), NullLogger<DefaultRequestHandler>.Instance, wrappers, transforms, new FailingSigner());
     }
 
     private sealed class TrackingStream : MemoryStream

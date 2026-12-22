@@ -36,7 +36,6 @@ internal sealed class ChunkedStream : Stream
     private readonly long _originalStreamPosition;
     private readonly IRequest _request;
     private readonly IRequestTrailers? _requestTrailers;
-    private readonly byte[] _seedSignature;
     private readonly ITrailerSignatureBuilder? _trailerSigBuilder;
     private readonly IReadOnlyDictionary<string, string> _trailers;
     private int _bufferLength = -1;
@@ -46,6 +45,7 @@ internal sealed class ChunkedStream : Stream
     private bool _outputBufferIsTerminatingChunk;
     private long _position;
     private byte[] _previousSignature;
+    private byte[] _seedSignature;
     private byte[]? _trailerBuffer;
     private int _trailerBufferPosition;
     private bool _trailingHeadersConsumed;
@@ -89,6 +89,13 @@ internal sealed class ChunkedStream : Stream
     }
 
     private static IReadOnlyDictionary<string, string> EmptyTrailers { get; } = new Dictionary<string, string>(0, StringComparer.Ordinal);
+
+    /// <summary>Starts the signature chain from a new seed. The stream must be read from the beginning afterwards.</summary>
+    internal void SetSeedSignature(byte[] seedSignature)
+    {
+        _seedSignature = seedSignature;
+        _previousSignature = seedSignature;
+    }
 
     public override void Flush()
     {

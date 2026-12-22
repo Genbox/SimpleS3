@@ -34,8 +34,9 @@ internal sealed partial class DefaultRequestHandler : IRequestHandler
     private readonly IRequestWrapper[] _requestWrappers;
     private readonly IRequestValidatorFactory _requestValidator;
     private readonly IResponseHandler _responseHandler;
+    private readonly ISignatureBuilder _signatureBuilder;
 
-    public DefaultRequestHandler(IOptions<SimpleS3Config> options, IRequestValidatorFactory validator, IMarshalFactory marshaller, IResponseHandler responseHandler, HeaderAuthorizationBuilder authBuilder, IEndpointBuilder endpointBuilder, ILogger<DefaultRequestHandler> logger, IEnumerable<IRequestStreamWrapper> requestStreamWrappers, IEnumerable<IRequestWrapper> requestWrappers)
+    public DefaultRequestHandler(IOptions<SimpleS3Config> options, IRequestValidatorFactory validator, IMarshalFactory marshaller, IResponseHandler responseHandler, HeaderAuthorizationBuilder authBuilder, IEndpointBuilder endpointBuilder, ILogger<DefaultRequestHandler> logger, IEnumerable<IRequestStreamWrapper> requestStreamWrappers, IEnumerable<IRequestWrapper> requestWrappers, ISignatureBuilder signatureBuilder)
     {
         Validator.RequireNotNull(options);
         Validator.RequireNotNull(validator);
@@ -52,7 +53,10 @@ internal sealed partial class DefaultRequestHandler : IRequestHandler
         _marshaller = marshaller;
         _logger = logger;
 
-        _requestStreamWrappers = requestStreamWrappers.ToArray();
+        _signatureBuilder = signatureBuilder;
+
+        // Chunk signatures must be created last. Buffering signed chunks for a retry would make them impossible to sign again.
+        _requestStreamWrappers = requestStreamWrappers.OrderBy(x => x is ChunkedContentRequestStreamWrapper).ToArray();
         _requestWrappers = requestWrappers.ToArray();
     }
 
@@ -81,10 +85,7 @@ internal sealed partial class DefaultRequestHandler : IRequestHandler
             if (request is BaseRequest preparedRequest)
                 preparedRequest.CanonicalPath = canonicalPath;
 
-            request.SetHeader(AmzHeaders.XAmzDate, request.Timestamp, DateTimeFormat.Iso8601DateTime);
-
-            if (_config.Credentials is ISessionAccessKey sessionCredentials)
-                request.SetHeader(AmzHeaders.XAmzSecurityToken, sessionCredentials.SessionToken);
+            SetSigningHeaders(request);
 
             streams.WrapTransport(request, _requestStreamWrappers);
             ChecksumHelper.ApplyContentChecksum(request, streams.Current);
@@ -103,7 +104,12 @@ internal sealed partial class DefaultRequestHandler : IRequestHandler
 
             //We add the authorization header here because we need ALL other headers to be present when we do
             if (_config.Credentials != null)
+            {
                 _authBuilder.BuildAuthorization(request, SigningConstants.S3Service);
+
+                if (request is BaseRequest signedRequest)
+                    signedRequest.Resign = () => Resign(signedRequest, streams.Current);
+            }
 
             url = RequestHelper.AppendQueryParameters(baseUrl, request);
         }
@@ -127,7 +133,30 @@ internal sealed partial class DefaultRequestHandler : IRequestHandler
         }
         finally
         {
+            if (request is BaseRequest baseRequest)
+                baseRequest.Resign = null;
+
             streams.Dispose();
         }
+    }
+
+    private void Resign(BaseRequest request, Stream? stream)
+    {
+        // A retry can happen long after the first attempt, and S3 rejects signatures that are more than 15 minutes old.
+        request.Timestamp = DateTimeOffset.UtcNow;
+        SetSigningHeaders(request);
+
+        if (stream is ChunkedStream chunkedStream)
+            chunkedStream.SetSeedSignature(_signatureBuilder.CreateSignature(request, SigningConstants.S3Service));
+
+        _authBuilder.BuildAuthorization(request, SigningConstants.S3Service);
+    }
+
+    private void SetSigningHeaders(IRequest request)
+    {
+        request.SetHeader(AmzHeaders.XAmzDate, request.Timestamp, DateTimeFormat.Iso8601DateTime);
+
+        if (_config.Credentials is ISessionAccessKey sessionCredentials)
+            request.SetHeader(AmzHeaders.XAmzSecurityToken, sessionCredentials.SessionToken);
     }
 }

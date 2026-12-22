@@ -16,6 +16,9 @@ internal static class HttpMessageMapper
     private static readonly Version _httpVersion2 = new Version("2.0");
     private static readonly Version _httpVersion3 = new Version("3.0");
 
+    private const string ResignProperty = "Genbox.SimpleS3.Resign";
+    private static readonly string[] _signatureHeaders = [HttpHeaders.Authorization, AmzHeaders.XAmzDate, AmzHeaders.XAmzSecurityToken];
+
     private static readonly HashSet<string> _contentHeaders = new HashSet<string>(StringComparer.Ordinal)
     {
         HttpHeaders.ContentDisposition,
@@ -47,7 +50,30 @@ internal static class HttpMessageMapper
         foreach (KeyValuePair<string, string> header in request.Headers)
             AddHeader(httpRequest, header.Key, header.Value);
 
+        if (request is IResignableRequest { Resign: { } resign })
+            httpRequest.Properties[ResignProperty] = () => ResignMessage(httpRequest, request, resign);
+
         return httpRequest;
+    }
+
+    /// <summary>Renews the signature of a message that is about to be sent again. Messages without a renewable signature are left alone.</summary>
+    internal static void Resign(HttpRequestMessage httpRequest)
+    {
+        if (httpRequest.Properties.TryGetValue(ResignProperty, out object? value) && value is Action resign)
+            resign();
+    }
+
+    private static void ResignMessage(HttpRequestMessage httpRequest, IRequest request, Action resign)
+    {
+        resign();
+
+        foreach (string name in _signatureHeaders)
+        {
+            httpRequest.Headers.Remove(name);
+
+            if (request.Headers.TryGetValue(name, out string? value))
+                httpRequest.Headers.TryAddWithoutValidation(name, value);
+        }
     }
 
     /// <summary>Takes ownership of the HTTP response. It is disposed with the returned content, or here when there is none.</summary>

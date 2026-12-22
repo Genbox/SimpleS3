@@ -1,4 +1,5 @@
 using System.Diagnostics.CodeAnalysis;
+using Genbox.SimpleS3.Core.Common.Internals;
 using Polly;
 
 namespace Genbox.SimpleS3.Extensions.HttpClientFactory.Polly.Internal;
@@ -8,7 +9,19 @@ internal sealed class PollyHttpMessageHandler(IAsyncPolicy<HttpResponseMessage> 
     private readonly IAsyncPolicy<HttpResponseMessage> _policy = policy ?? throw new ArgumentNullException(nameof(policy));
 
     [SuppressMessage("IDisposableAnalyzers.Correctness", "IDISP001:Dispose created", Justification = "The request content owns its stream.")]
-    protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) => await _policy.ExecuteAsync((_, ct) => SendCoreAsync(request, ct), new Context(), cancellationToken);
+    protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+    {
+        bool sent = false;
+
+        return await _policy.ExecuteAsync((_, ct) =>
+        {
+            if (sent)
+                HttpMessageMapper.Resign(request);
+
+            sent = true;
+            return SendCoreAsync(request, ct);
+        }, new Context(), cancellationToken);
+    }
 
     private Task<HttpResponseMessage> SendCoreAsync(HttpRequestMessage request, CancellationToken token) => base.SendAsync(request, token);
 }
