@@ -25,7 +25,7 @@ public sealed class SignedUrlTests : IDisposable
 
     public SignedUrlTests()
     {
-        //See https://docs.aws.amazon.com/AmazonS3/latest/API/sigv4-query-string-auth.html
+        //See https://docs.aws.amazon.com/AmazonS3/latest/developerguide/sigv4-query-string-auth.html
 
         ServiceCollection services = new ServiceCollection();
         services.AddLogging();

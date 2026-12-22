@@ -58,7 +58,7 @@ public sealed class ChunkedSignatureTests : IDisposable
     [Fact]
     public void AmazonTestSuite()
     {
-        //Test is based on the test example at the bottom here: https://docs.aws.amazon.com/AmazonS3/latest/API/sigv4-streaming.html
+        //Test is based on the test example at the bottom here: https://docs.aws.amazon.com/AmazonS3/latest/developerguide/sigv4-streaming.html
 
         const string expectedSeedCr = "PUT\n" +
                                       "/examplebucket/chunkObject.txt\n" +
@@ -113,7 +113,7 @@ public sealed class ChunkedSignatureTests : IDisposable
             //Now we test the actual chunks
 
             byte[] file = new byte[65 * 1024]; //65 KB file
-            file[0] = (byte)'a';
+            Array.Fill(file, (byte)'a');
 
             const int chunkSize = 64 * 1024; //64 KB
 
@@ -130,12 +130,12 @@ public sealed class ChunkedSignatureTests : IDisposable
                                             "20130524/us-east-1/s3/aws4_request\n" +
                                             "4f232c4386841ef735655705268965c44a0e4690baa4adea153f7db9fa80a0a9\n" +
                                             "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\n" +
-                                            "d0fe33322334859574bfb4317205bf24106998f97d06a3a3c0e097d41db4c62f"; //"bf718b6f653bebc184e1479f1935b8da974d701b893afcf49e701f3e2f9f9c5a";
+                                            "bf718b6f653bebc184e1479f1935b8da974d701b893afcf49e701f3e2f9f9c5a";
 
             string firstActualSts = _chunkedSigBuilder.CreateStringToSign(_testDate, scope, seedSignature, first, 0, first.Length);
             Assert.Equal(firstExpectedSts, firstActualSts);
 
-            const string firstExpectedSig = "fe2879c55c032fbc6821af6fc8aac3c4b44939027344d8dceaa0aff08fe9ec43"; // "ad80c730a21e5b8d04586a2213dd63b9a0e99e0e2307b0ade35a65485a288648";
+            const string firstExpectedSig = "ad80c730a21e5b8d04586a2213dd63b9a0e99e0e2307b0ade35a65485a288648";
             string firstActualSig = _chunkedSigBuilder.CreateSignature(_testDate, firstActualSts).HexEncode();
             Assert.Equal(firstExpectedSig, firstActualSig);
 
@@ -145,14 +145,14 @@ public sealed class ChunkedSignatureTests : IDisposable
             const string secondExpectedSts = "AWS4-HMAC-SHA256-PAYLOAD\n" +
                                              "20130524T000000Z\n" +
                                              "20130524/us-east-1/s3/aws4_request\n" +
-                                             "fe2879c55c032fbc6821af6fc8aac3c4b44939027344d8dceaa0aff08fe9ec43\n" + //"ad80c730a21e5b8d04586a2213dd63b9a0e99e0e2307b0ade35a65485a288648\n" +
+                                             "ad80c730a21e5b8d04586a2213dd63b9a0e99e0e2307b0ade35a65485a288648\n" +
                                              "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\n" +
-                                             "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef"; //"2edc986847e209b4016e141a6dc8716d3207350f416969382d431539bf292e4a";
+                                             "2edc986847e209b4016e141a6dc8716d3207350f416969382d431539bf292e4a";
 
             string secondActualSts = _chunkedSigBuilder.CreateStringToSign(_testDate, scope, firstActualSig.HexDecode(), second, 0, second.Length);
             Assert.Equal(secondExpectedSts, secondActualSts);
 
-            const string secondExpectedSig = "970a9d34c5f01ef4f095b4516b9d8f34e8685df90024915ee8fd14278d361b00"; //"0055627c9e194cb4542bae2aa5492e3c1575bbb81b612b7d234b86a503ef5497";
+            const string secondExpectedSig = "0055627c9e194cb4542bae2aa5492e3c1575bbb81b612b7d234b86a503ef5497";
             string secondActualSig = _chunkedSigBuilder.CreateSignature(_testDate, secondActualSts).HexEncode();
             Assert.Equal(secondExpectedSig, secondActualSig);
 
@@ -161,14 +161,14 @@ public sealed class ChunkedSignatureTests : IDisposable
             const string thirdExpectedSts = "AWS4-HMAC-SHA256-PAYLOAD\n" +
                                             "20130524T000000Z\n" +
                                             "20130524/us-east-1/s3/aws4_request\n" +
-                                            "970a9d34c5f01ef4f095b4516b9d8f34e8685df90024915ee8fd14278d361b00\n" + //"0055627c9e194cb4542bae2aa5492e3c1575bbb81b612b7d234b86a503ef5497\n" +
+                                            "0055627c9e194cb4542bae2aa5492e3c1575bbb81b612b7d234b86a503ef5497\n" +
                                             "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\n" +
                                             "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";
 
             string thirdActualSts = _chunkedSigBuilder.CreateStringToSign(_testDate, scope, secondActualSig.HexDecode(), third, 0, third.Length);
             Assert.Equal(thirdExpectedSts, thirdActualSts);
 
-            const string thirdExpectedSig = "433b9e5990bba9945ee26d418d377ae25cbf2a7db3e2d508a2b84e31e3c2d655"; //"b6c6ea8a5354eaf15b3cb7646744f4275b71ea724fed81ceb9323e279d449df9";
+            const string thirdExpectedSig = "b6c6ea8a5354eaf15b3cb7646744f4275b71ea724fed81ceb9323e279d449df9";
             string thirdActualSig = _chunkedSigBuilder.CreateSignature(_testDate, thirdActualSts).HexEncode();
             Assert.Equal(thirdExpectedSig, thirdActualSig);
         }
