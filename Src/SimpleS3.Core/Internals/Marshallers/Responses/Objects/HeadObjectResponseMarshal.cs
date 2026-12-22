@@ -55,7 +55,7 @@ internal sealed class HeadObjectResponseMarshal : IHeaderResponseMarshal<HeadObj
         response.WebsiteRedirectLocation = headers.GetOptionalValue(AmzHeaders.XAmzWebsiteRedirectLocation);
 
         if (headers.TryGetHeader(AmzHeaders.XAmzObjectLockMode, out string? lockMode))
-            response.LockMode = Core.Enums.Enums.LockMode.Parse(lockMode, LockModeFormat.DisplayName);
+            response.LockMode = ParserHelper.ParseLockMode(lockMode);
 
         response.LockRetainUntil = headers.GetHeaderNullableDate(AmzHeaders.XAmzObjectLockRetainUntilDate, DateTimeFormat.Iso8601DateTimeExt);
         response.LockLegalHold = headers.GetOptionalValue(AmzHeaders.XAmzObjectLockLegalHold) == "ON";

@@ -19,6 +19,8 @@ internal static class ParserHelper
 
     public static SseAlgorithm ParseSseAlgorithm(string value) => Core.Enums.Enums.SseAlgorithm.TryParse(value, out SseAlgorithm result, SseAlgorithmFormat.DisplayName) ? result : SseAlgorithm.Unknown;
 
+    public static LockMode ParseLockMode(string value) => Core.Enums.Enums.LockMode.TryParse(value, out LockMode result, LockModeFormat.DisplayName) ? result : LockMode.Unknown;
+
     public static ReplicationStatus ParseReplicationStatus(string value) => Core.Enums.Enums.ReplicationStatus.TryParse(value, out ReplicationStatus result, ReplicationStatusFormat.DisplayName) ? result : ReplicationStatus.Unknown;
 
     public static ArchiveStatus ParseArchiveStatus(string value) => Core.Enums.Enums.ArchiveStatus.TryParse(value, out ArchiveStatus result, ArchiveStatusFormat.DisplayName) ? result : ArchiveStatus.Unknown;

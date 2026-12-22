@@ -28,7 +28,7 @@ internal sealed class GetObjectRetentionResponseMarshal : IResponseMarshal<GetOb
             switch (reader.LocalName)
             {
                 case "Mode":
-                    response.LockMode = Core.Enums.Enums.LockMode.Parse(reader.ReadElementContentAsString(), LockModeFormat.DisplayName);
+                    response.LockMode = ParserHelper.ParseLockMode(reader.ReadElementContentAsString());
                     break;
                 case "RetainUntilDate":
                     response.LockRetainUntil = ValueHelper.ParseDate(reader.ReadElementContentAsString(), DateTimeFormat.Iso8601DateTimeExt);

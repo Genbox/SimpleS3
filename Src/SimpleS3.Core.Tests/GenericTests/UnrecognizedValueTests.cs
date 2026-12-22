@@ -35,6 +35,7 @@ public class UnrecognizedValueTests
     {
         Assert.Equal(SseAlgorithm.AwsFsx, ParserHelper.ParseSseAlgorithm("aws:fsx"));
         Assert.Equal(SseAlgorithm.Unknown, ParserHelper.ParseSseAlgorithm("aws:future"));
+        Assert.Equal(LockMode.Unknown, ParserHelper.ParseLockMode("FUTURE"));
         Assert.Equal(ReplicationStatus.Unknown, ParserHelper.ParseReplicationStatus("FUTURE"));
         Assert.Equal(ArchiveStatus.Unknown, ParserHelper.ParseArchiveStatus("FUTURE"));
         Assert.Equal(ChecksumAlgorithm.Unknown, ParserHelper.ParseChecksumAlgorithm("FUTURE"));
