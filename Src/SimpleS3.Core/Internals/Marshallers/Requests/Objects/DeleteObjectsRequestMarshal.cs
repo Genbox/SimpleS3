@@ -16,7 +16,8 @@ internal sealed class DeleteObjectsRequestMarshal : IRequestMarshal<DeleteObject
     {
         request.SetQueryParameter(AmzParameters.Delete, string.Empty);
 
-        FastXmlWriter xml = new FastXmlWriter(512);
+        // Object keys can contain characters that XML discourages. Such objects must still be possible to delete.
+        FastXmlWriter xml = new FastXmlWriter(512, discouragedChars: XmlCharMode.EntityEncode);
         xml.WriteStartElement("Delete");
 
         if (request.Quiet)
