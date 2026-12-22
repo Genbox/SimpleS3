@@ -2,6 +2,7 @@ using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using System.Net;
 using System.Reflection;
+using System.Text;
 using Genbox.SimpleS3.Core.Abstracts.Wrappers;
 using Genbox.SimpleS3.Extensions.HttpClientFactory.Polly.Extensions;
 using Genbox.SimpleS3.Extensions.HttpClientFactory.Polly.Internal;
@@ -65,6 +66,43 @@ public class PollyHttpMessageHandlerTests
         Assert.True(handler.ResponseContents[0].IsDisposed);
         Assert.False(handler.ResponseContents[1].IsDisposed);
         Assert.True(stopwatch.Elapsed < TimeSpan.FromSeconds(1), $"Retry delay took {stopwatch.Elapsed}.");
+    }
+
+    [Theory]
+    [InlineData("RequestTimeout", 2)]
+    [InlineData("InvalidArgument", 1)]
+    public async Task BadRequestIsRetriedOnlyForRequestTimeout(string code, int expectedCalls)
+    {
+        string xml = $"<Error><Code>{code}</Code><Message>details</Message></Error>";
+        ServiceCollection services = new ServiceCollection();
+        using BadRequestHandler handler = new BadRequestHandler(xml);
+        services.AddHttpClient("custom")
+                .ConfigurePrimaryHttpMessageHandler(() => handler)
+                .UseRetryAndTimeout(config =>
+                {
+                    config.Retries = 1;
+                    config.RetryMode = RetryMode.NoDelay;
+                });
+        await using ServiceProvider provider = services.BuildServiceProvider();
+        using HttpClient client = provider.GetRequiredService<IHttpClientFactory>().CreateClient("custom");
+
+        using HttpResponseMessage response = await client.GetAsync(new Uri("https://example.com"), TestContext.Current.CancellationToken);
+
+        Assert.Equal(expectedCalls, handler.Calls);
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        Assert.Equal("application/xml", response.Content.Headers.ContentType!.MediaType);
+        Assert.Equal(xml, await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken));
+    }
+
+    private sealed class BadRequestHandler(string xml) : HttpMessageHandler
+    {
+        public int Calls { get; private set; }
+
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        {
+            Calls++;
+            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.BadRequest) { Content = new StringContent(xml, Encoding.UTF8, "application/xml") });
+        }
     }
 
     private sealed class TestHttpClientBuilder(IServiceCollection services, string name) : IHttpClientBuilder

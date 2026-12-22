@@ -32,7 +32,7 @@ The registration examples are alternatives; choose one. Import `Genbox.SimpleS3.
 
 ### What the policy covers
 
-The default policy retries transport `IOException` and `HttpRequestException`, Polly timeouts, HTTP 408, and HTTP 5xx responses. Retryable responses are disposed before the delay, and seekable request content is rewound to its original position before replay. Each retry is signed again with a new timestamp. `Retries` counts additional attempts after the first send.
+The default policy retries transport `IOException` and `HttpRequestException`, Polly timeouts, HTTP 408, HTTP 400 with the S3 error code `RequestTimeout`, and HTTP 5xx responses. Retryable responses are disposed before the delay, and seekable request content is rewound to its original position before replay. Each retry is signed again with a new timestamp. `Retries` counts additional attempts after the first send.
 
 POST requests and requests containing `x-amz-request-token` use the timeout-only policy. They are not automatically replayed. Setting `Retries = 0` also disables retries for other requests while retaining the timeout.
 

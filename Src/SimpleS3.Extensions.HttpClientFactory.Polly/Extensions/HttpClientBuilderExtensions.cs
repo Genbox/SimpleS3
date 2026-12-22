@@ -19,7 +19,7 @@ namespace Genbox.SimpleS3.Extensions.HttpClientFactory.Polly.Extensions;
 [PublicAPI]
 public static class HttpClientBuilderExtensions
 {
-    private static readonly Func<HttpResponseMessage, bool> _statusCodes = resp => (int)resp.StatusCode >= (int)HttpStatusCode.InternalServerError || resp.StatusCode == HttpStatusCode.RequestTimeout;
+    private static readonly Func<HttpResponseMessage, bool> _transientResponses = resp => (int)resp.StatusCode >= (int)HttpStatusCode.InternalServerError || resp.StatusCode == HttpStatusCode.RequestTimeout || resp.Content is BufferedErrorContent { IsRequestTimeout: true };
     [SuppressMessage("Security", "S2245", Justification = "Retry jitter is non-security-sensitive; Random avoids unnecessary cryptographic allocation.")]
     private static readonly Random _rng = new Random();
 
@@ -66,7 +66,7 @@ public static class HttpClientBuilderExtensions
                                                        .Handle<IOException>() // Handle network errors
                                                        .Or<HttpRequestException>() // Handle other HttpClient errors
                                                        .Or<TimeoutRejectedException>() // Handle Polly timeouts
-                                                       .OrResult(_statusCodes); // Handle transient-error status codes
+                                                       .OrResult(_transientResponses); // Handle transient-error responses
 
                 //When we use Polly, we don't want to use HttpClient's weird timeout
                 x.HttpClientActions.Add(client => client.Timeout = TimeSpan.FromHours(100));

@@ -23,5 +23,19 @@ internal sealed class PollyHttpMessageHandler(IAsyncPolicy<HttpResponseMessage> 
         }, new Context(), cancellationToken);
     }
 
-    private Task<HttpResponseMessage> SendCoreAsync(HttpRequestMessage request, CancellationToken token) => base.SendAsync(request, token);
+    private async Task<HttpResponseMessage> SendCoreAsync(HttpRequestMessage request, CancellationToken token)
+    {
+        HttpResponseMessage response = await base.SendAsync(request, token);
+
+        try
+        {
+            await BufferedErrorContent.BufferAsync(response, token);
+            return response;
+        }
+        catch
+        {
+            response.Dispose();
+            throw;
+        }
+    }
 }
