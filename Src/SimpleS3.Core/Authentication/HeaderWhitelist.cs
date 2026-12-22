@@ -29,14 +29,31 @@ public static class HeaderWhitelist
         return Whitelist.Contains(header);
     }
 
-    internal static IEnumerable<KeyValuePair<string, string>> FilterHeaders(IEnumerable<KeyValuePair<string, string>> headers)
+    // S3 ignores these when they are only in the query of a presigned URL, so the signature must require the recipient to send them.
+    private static readonly HashSet<string> _presignedHeaders = new HashSet<string>(StringComparer.Ordinal)
+    {
+        HttpHeaders.CacheControl,
+        HttpHeaders.ContentDisposition,
+        HttpHeaders.ContentEncoding,
+        HttpHeaders.ContentLanguage,
+        HttpHeaders.Expires,
+        HttpHeaders.IfMatch,
+        HttpHeaders.IfModifiedSince,
+        HttpHeaders.IfNoneMatch,
+        HttpHeaders.IfUnmodifiedSince,
+        HttpHeaders.Range
+    };
+
+    internal static bool ShouldSignPresignedHeader(string header) => _presignedHeaders.Contains(header) || ShouldSignHeader(header);
+
+    internal static IEnumerable<KeyValuePair<string, string>> FilterHeaders(IEnumerable<KeyValuePair<string, string>> headers, bool presigned = false)
     {
         // SigV4 sorts the lowercase names by character code. OrdinalIgnoreCase compares uppercase, which puts _ after letters.
         foreach (KeyValuePair<string, string> item in headers.OrderBy(x => x.Key.ToLowerInvariant(), StringComparer.Ordinal))
         {
             string loweredKey = item.Key.ToLowerInvariant();
 
-            if (ShouldSignHeader(loweredKey))
+            if (presigned ? ShouldSignPresignedHeader(loweredKey) : ShouldSignHeader(loweredKey))
                 yield return new KeyValuePair<string, string>(loweredKey, item.Value);
         }
     }

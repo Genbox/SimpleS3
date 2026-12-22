@@ -1,3 +1,4 @@
+using Genbox.HttpBuilders.Enums;
 using Genbox.SimpleS3.Core.Abstracts.Enums;
 using Genbox.SimpleS3.Core.Common.Authentication;
 using Genbox.SimpleS3.Core.Common.Helpers;
@@ -55,6 +56,23 @@ public class PresignedHeaderTests
         Assert.Equal(string.Empty, driver.LastHeaders["x-amz-meta-empty"]);
         Assert.False(driver.LastHeaders.ContainsKey("host"));
         Assert.False(driver.LastHeaders.ContainsKey("X-Amz-Signature"));
+    }
+
+    [Fact]
+    public async Task ConditionalAndContentHeadersAreSignedAndRestored()
+    {
+        NullNetworkDriver driver = new NullNetworkDriver();
+        using GenericS3Client client = CreateClient(driver);
+        PutObjectRequest request = new PutObjectRequest("bucket", "key", null);
+        request.IfNoneMatch = "*";
+        request.ContentDisposition.Set(ContentDispositionType.Attachment, "file.txt");
+        string url = client.SignRequest(request, TimeSpan.FromMinutes(1));
+
+        await client.SendSignedRequestAsync<PutObjectResponse>(url, HttpMethodType.PUT, Stream.Null, token: TestContext.Current.CancellationToken);
+
+        Assert.Contains("X-Amz-SignedHeaders=content-disposition%3Bhost%3Bif-none-match", url, StringComparison.Ordinal);
+        Assert.Equal("*", driver.LastHeaders!["if-none-match"]);
+        Assert.Equal(request.Headers["content-disposition"], driver.LastHeaders["content-disposition"]);
     }
 
     [Fact]

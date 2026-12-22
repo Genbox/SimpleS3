@@ -87,7 +87,7 @@ internal sealed partial class DefaultSignedRequestHandler : ISignedRequestHandle
 
             if (_config.Credentials is ISessionAccessKey sessionCredentials)
                 request.SetQueryParameter(AmzParameters.XAmzSecurityToken, sessionCredentials.SessionToken);
-            request.SetQueryParameter(AmzParameters.XAmzSignedHeaders, string.Join(";", HeaderWhitelist.FilterHeaders(request.Headers).Select(x => x.Key)));
+            request.SetQueryParameter(AmzParameters.XAmzSignedHeaders, string.Join(";", HeaderWhitelist.FilterHeaders(request.Headers, true).Select(x => x.Key)));
 
             //Copy all headers to query parameters
             foreach (KeyValuePair<string, string> header in request.Headers)
@@ -134,7 +134,7 @@ internal sealed partial class DefaultSignedRequestHandler : ISignedRequestHandle
         foreach (string header in signedHeaders.Split(';'))
         {
             string name = header.ToLowerInvariant();
-            if (name != HttpHeaders.Host && HeaderWhitelist.ShouldSignHeader(name) && parameters.TryGetValue(name, out string? value))
+            if (name != HttpHeaders.Host && HeaderWhitelist.ShouldSignPresignedHeader(name) && parameters.TryGetValue(name, out string? value))
                 request.SetHeader(name, value);
         }
     }

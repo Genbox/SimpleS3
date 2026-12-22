@@ -50,7 +50,7 @@ internal sealed partial class SignatureBuilder(ISigningKeyBuilder keyBuilder, IS
         string url = (request as BaseRequest)?.CanonicalPath ?? RequestHelper.ResolveTarget(endpointBuilder, _options, request).CanonicalPath;
 
         string payloadSignature = enablePayloadSignature ? request.Headers[AmzHeaders.XAmzContentSha256] : "UNSIGNED-PAYLOAD";
-        string canonicalRequest = CreateCanonicalRequest(request.RequestId, url, request.Method, request.Headers, request.QueryParameters, payloadSignature);
+        string canonicalRequest = CreateCanonicalRequest(request.RequestId, url, request.Method, request.Headers, request.QueryParameters, payloadSignature, !enablePayloadSignature);
         string stringToSign = CreateStringToSign(request.Timestamp, scopeBuilder.CreateScope(service, request.Timestamp), canonicalRequest);
         byte[] signature = CreateSignature(request.Timestamp, stringToSign, service);
 
@@ -84,7 +84,7 @@ internal sealed partial class SignatureBuilder(ISigningKeyBuilder keyBuilder, IS
         }
     }
 
-    internal string CreateCanonicalRequest(Guid requestId, string url, HttpMethodType method, IReadOnlyDictionary<string, string> headers, IReadOnlyDictionary<string, string> query, string contentHash)
+    internal string CreateCanonicalRequest(Guid requestId, string url, HttpMethodType method, IReadOnlyDictionary<string, string> headers, IReadOnlyDictionary<string, string> query, string contentHash, bool presigned = false)
     {
         CreatingCanonicalRequest(requestId);
 
@@ -102,7 +102,7 @@ internal sealed partial class SignatureBuilder(ISigningKeyBuilder keyBuilder, IS
         sb.Append(CanonicalizeQueryParameters(query)).Append(SigningConstants.Newline);
 
         //Headers needs to be ordered by key
-        OrderedDictionary<string, string> orderedHeaders = new OrderedDictionary<string, string>(HeaderWhitelist.FilterHeaders(headers));
+        OrderedDictionary<string, string> orderedHeaders = new OrderedDictionary<string, string>(HeaderWhitelist.FilterHeaders(headers, presigned));
 
         sb.Append(CanonicalizeHeaders(orderedHeaders)).Append(SigningConstants.Newline);
         sb.Append(CanonicalizeHeaderNames(orderedHeaders)).Append(SigningConstants.Newline);
