@@ -15,7 +15,7 @@ internal sealed class UploadPartResponseMarshal : IHeaderResponseMarshal<UploadP
     {
         response.ETag = headers.GetRequiredValue(HttpHeaders.ETag);
         if (headers.TryGetHeader(AmzHeaders.XAmzStorageClass, out string? storageClass))
-            response.StorageClass = Core.Enums.Enums.StorageClass.Parse(storageClass, StorageClassFormat.DisplayName);
+            response.StorageClass = ParserHelper.ParseStorageClass(storageClass);
 
         if (headers.TryGetHeader(AmzHeaders.XAmzSse, out string? sseHeader))
             response.SseAlgorithm = Core.Enums.Enums.SseAlgorithm.Parse(sseHeader, SseAlgorithmFormat.DisplayName);

@@ -110,21 +110,21 @@ internal sealed class ListMultipartUploadsResponseMarshal : IResponseMarshal<Lis
                     owner = ParserHelper.ParseOwner(xmlReader);
                     break;
                 case "StorageClass":
-                    storageClass = Core.Enums.Enums.StorageClass.Parse(xmlReader.ReadString(), StorageClassFormat.DisplayName);
+                    storageClass = ParserHelper.ParseStorageClass(xmlReader.ReadString());
                     break;
                 case "Initiated":
                     initiated = ValueHelper.ParseDate(xmlReader.ReadString(), DateTimeFormat.Iso8601DateTimeExt);
                     break;
                 case "ChecksumAlgorithm":
-                    checksumAlgorithm = Core.Enums.Enums.ChecksumAlgorithm.Parse(xmlReader.ReadString(), ChecksumAlgorithmFormat.DisplayName);
+                    checksumAlgorithm = ParserHelper.ParseChecksumAlgorithm(xmlReader.ReadString());
                     break;
                 case "ChecksumType":
-                    checksumType = Core.Enums.Enums.ChecksumType.Parse(xmlReader.ReadString(), ChecksumTypeFormat.DisplayName);
+                    checksumType = ParserHelper.ParseChecksumType(xmlReader.ReadString());
                     break;
             }
         }
 
-        if (key == null || uploadId == null || storageClass == StorageClass.Unknown || initiated == null)
+        if (key == null || uploadId == null || initiated == null)
             throw new InvalidOperationException("Missing required values");
 
         response.Uploads.Add(new S3Upload(key, uploadId, initiator, owner, storageClass, initiated.Value, checksumAlgorithm, checksumType));

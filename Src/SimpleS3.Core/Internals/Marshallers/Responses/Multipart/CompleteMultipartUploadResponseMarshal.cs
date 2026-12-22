@@ -67,7 +67,7 @@ internal sealed class CompleteMultipartUploadResponseMarshal : IResponseMarshal<
                     response.ETag = xmlReader.ReadString();
                     break;
                 case "ChecksumType":
-                    response.ChecksumType = Core.Enums.Enums.ChecksumType.Parse(xmlReader.ReadString(), ChecksumTypeFormat.DisplayName);
+                    response.ChecksumType = ParserHelper.ParseChecksumType(xmlReader.ReadString());
                     break;
             }
         }

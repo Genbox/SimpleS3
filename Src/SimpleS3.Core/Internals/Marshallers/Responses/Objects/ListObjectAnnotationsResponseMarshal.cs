@@ -84,7 +84,7 @@ internal sealed class ListObjectAnnotationsResponseMarshal : IResponseMarshal<Li
                     eTag = reader.ReadString();
                     break;
                 case "ChecksumAlgorithm":
-                    checksumAlgorithms.Add(Core.Enums.Enums.ChecksumAlgorithm.Parse(reader.ReadString(), ChecksumAlgorithmFormat.DisplayName));
+                    ParserHelper.AddChecksumAlgorithm(checksumAlgorithms, reader.ReadString());
                     break;
                 case "ReplicationStatus":
                     replicationStatus = Core.Enums.Enums.ReplicationStatus.Parse(reader.ReadString(), ReplicationStatusFormat.DisplayName);

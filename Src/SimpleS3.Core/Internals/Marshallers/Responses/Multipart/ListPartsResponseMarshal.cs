@@ -40,7 +40,7 @@ internal sealed class ListPartsResponseMarshal : IResponseMarshal<ListPartsRespo
                     response.EncodingType = Core.Enums.Enums.EncodingType.Parse(xmlReader.ReadString(), EncodingTypeFormat.DisplayName);
                     break;
                 case "StorageClass":
-                    response.StorageClass = Core.Enums.Enums.StorageClass.Parse(xmlReader.ReadString(), StorageClassFormat.DisplayName);
+                    response.StorageClass = ParserHelper.ParseStorageClass(xmlReader.ReadString());
                     break;
                 case "PartNumberMarker":
                     response.PartNumberMarker = ValueHelper.ParseInt(xmlReader.ReadString());
@@ -61,10 +61,10 @@ internal sealed class ListPartsResponseMarshal : IResponseMarshal<ListPartsRespo
                     response.Initiator = ParserHelper.ParseOwner(xmlReader, "Initiator");
                     break;
                 case "ChecksumAlgorithm":
-                    response.ChecksumAlgorithm = Core.Enums.Enums.ChecksumAlgorithm.Parse(xmlReader.ReadString(), ChecksumAlgorithmFormat.DisplayName);
+                    response.ChecksumAlgorithm = ParserHelper.ParseChecksumAlgorithm(xmlReader.ReadString());
                     break;
                 case "ChecksumType":
-                    response.ChecksumType = Core.Enums.Enums.ChecksumType.Parse(xmlReader.ReadString(), ChecksumTypeFormat.DisplayName);
+                    response.ChecksumType = ParserHelper.ParseChecksumType(xmlReader.ReadString());
                     break;
                 case "Part":
                     ParsePart(response, xmlReader);

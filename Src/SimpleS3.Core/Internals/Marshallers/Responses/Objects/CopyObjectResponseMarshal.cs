@@ -66,7 +66,7 @@ internal sealed class CopyObjectResponseMarshal : IResponseMarshal<CopyObjectRes
                     response.LastModified = ValueHelper.ParseDate(xmlReader.ReadString(), DateTimeFormat.Iso8601DateTimeExt);
                     break;
                 case "ChecksumType":
-                    response.ChecksumType = Core.Enums.Enums.ChecksumType.Parse(xmlReader.ReadString(), ChecksumTypeFormat.DisplayName);
+                    response.ChecksumType = ParserHelper.ParseChecksumType(xmlReader.ReadString());
                     break;
             }
         }

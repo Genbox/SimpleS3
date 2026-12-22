@@ -15,7 +15,7 @@ internal static class ObjectAnnotationResponseMarshalHelper
 
         ChecksumType checksumType = ChecksumType.Unknown;
         if (headers.TryGetHeader(AmzHeaders.XAmzChecksumType, out string? checksumTypeHeader))
-            checksumType = Core.Enums.Enums.ChecksumType.Parse(checksumTypeHeader, ChecksumTypeFormat.DisplayName);
+            checksumType = ParserHelper.ParseChecksumType(checksumTypeHeader);
 
         (ChecksumAlgorithm algorithm, byte[]? checksum) = ChecksumHelper.ReadHeaders(headers);
 

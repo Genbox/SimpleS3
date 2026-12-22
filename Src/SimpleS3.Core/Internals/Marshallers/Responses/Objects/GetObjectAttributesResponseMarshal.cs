@@ -39,7 +39,7 @@ internal sealed class GetObjectAttributesResponseMarshal : IResponseMarshal<GetO
                     ParseObjectParts(response, xmlReader);
                     break;
                 case "StorageClass":
-                    response.StorageClass = Core.Enums.Enums.StorageClass.Parse(xmlReader.ReadString(), StorageClassFormat.DisplayName);
+                    response.StorageClass = ParserHelper.ParseStorageClass(xmlReader.ReadString());
                     break;
                 case "ObjectSize":
                     response.ObjectSize = ValueHelper.ParseLong(xmlReader.ReadString());
@@ -87,7 +87,7 @@ internal sealed class GetObjectAttributesResponseMarshal : IResponseMarshal<GetO
                     response.ChecksumXxHash128 = ParseObjectChecksum(xmlReader.ReadString(), ref composite);
                     break;
                 case "ChecksumType":
-                    response.ChecksumType = Core.Enums.Enums.ChecksumType.Parse(xmlReader.ReadString(), ChecksumTypeFormat.DisplayName);
+                    response.ChecksumType = ParserHelper.ParseChecksumType(xmlReader.ReadString());
                     break;
             }
         }

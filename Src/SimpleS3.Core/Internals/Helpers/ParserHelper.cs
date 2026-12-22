@@ -10,6 +10,21 @@ namespace Genbox.SimpleS3.Core.Internals.Helpers;
 
 internal static class ParserHelper
 {
+    // S3-compatible servers such as MinIO send these values empty when they have no value for them.
+    public static StorageClass ParseStorageClass(string value) => string.IsNullOrWhiteSpace(value) ? StorageClass.Unknown : Core.Enums.Enums.StorageClass.Parse(value, StorageClassFormat.DisplayName);
+
+    public static ChecksumAlgorithm ParseChecksumAlgorithm(string value) => string.IsNullOrWhiteSpace(value) ? ChecksumAlgorithm.Unknown : Core.Enums.Enums.ChecksumAlgorithm.Parse(value, ChecksumAlgorithmFormat.DisplayName, StringComparison.OrdinalIgnoreCase);
+
+    public static void AddChecksumAlgorithm(ICollection<ChecksumAlgorithm> algorithms, string value)
+    {
+        ChecksumAlgorithm algorithm = ParseChecksumAlgorithm(value);
+
+        if (algorithm != ChecksumAlgorithm.Unknown)
+            algorithms.Add(algorithm);
+    }
+
+    public static ChecksumType ParseChecksumType(string value) => string.IsNullOrWhiteSpace(value) ? ChecksumType.Unknown : Core.Enums.Enums.ChecksumType.Parse(value, ChecksumTypeFormat.DisplayName);
+
     public static (bool inProgress, DateTimeOffset? expiresOn) ParseRestoreHeader(string? header)
     {
         if (header == null || !TryParseQuotedParameters(header, out Dictionary<string, string> values))

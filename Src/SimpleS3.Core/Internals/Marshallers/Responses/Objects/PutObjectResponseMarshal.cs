@@ -15,7 +15,7 @@ internal sealed class PutObjectResponseMarshal : IHeaderResponseMarshal<PutObjec
     {
         response.Size = headers.GetHeaderNullableLong(AmzHeaders.XAmzObjectSize);
         if (headers.TryGetHeader(AmzHeaders.XAmzStorageClass, out string? storageClass))
-            response.StorageClass = Core.Enums.Enums.StorageClass.Parse(storageClass, StorageClassFormat.DisplayName);
+            response.StorageClass = ParserHelper.ParseStorageClass(storageClass);
 
         //It should default to standard
         if (response.StorageClass == StorageClass.Unknown)
@@ -45,7 +45,7 @@ internal sealed class PutObjectResponseMarshal : IHeaderResponseMarshal<PutObjec
         }
 
         if (headers.TryGetHeader(AmzHeaders.XAmzChecksumType, out string? checksumType))
-            response.ChecksumType = Core.Enums.Enums.ChecksumType.Parse(checksumType, ChecksumTypeFormat.DisplayName);
+            response.ChecksumType = ParserHelper.ParseChecksumType(checksumType);
 
         (response.ChecksumAlgorithm, response.Checksum) = ChecksumHelper.ReadHeaders(headers);
     }

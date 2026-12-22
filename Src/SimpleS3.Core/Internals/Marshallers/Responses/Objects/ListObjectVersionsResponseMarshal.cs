@@ -139,16 +139,16 @@ internal sealed class ListObjectVersionsResponseMarshal : IResponseMarshal<ListO
                     size = ValueHelper.ParseLong(xmlReader.ReadString());
                     break;
                 case "StorageClass":
-                    storageClass = Core.Enums.Enums.StorageClass.Parse(xmlReader.ReadString(), StorageClassFormat.DisplayName);
+                    storageClass = ParserHelper.ParseStorageClass(xmlReader.ReadString());
                     break;
                 case "Owner":
                     owner = ParserHelper.ParseOwner(xmlReader, requireId: false);
                     break;
                 case "ChecksumAlgorithm":
-                    checksumAlgorithms.Add(Core.Enums.Enums.ChecksumAlgorithm.Parse(xmlReader.ReadString(), ChecksumAlgorithmFormat.DisplayName));
+                    ParserHelper.AddChecksumAlgorithm(checksumAlgorithms, xmlReader.ReadString());
                     break;
                 case "ChecksumType":
-                    checksumType = Core.Enums.Enums.ChecksumType.Parse(xmlReader.ReadString(), ChecksumTypeFormat.DisplayName);
+                    checksumType = ParserHelper.ParseChecksumType(xmlReader.ReadString());
                     break;
                 case "RestoreStatus":
                     restoreStatus = ParserHelper.ParseRestoreStatus(xmlReader);

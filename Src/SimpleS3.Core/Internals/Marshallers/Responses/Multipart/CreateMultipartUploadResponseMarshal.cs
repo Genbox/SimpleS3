@@ -31,10 +31,10 @@ internal sealed class CreateMultipartUploadResponseMarshal : IResponseMarshal<Cr
         response.RequestCharged = headers.ContainsKey(AmzHeaders.XAmzRequestCharged);
 
         if (headers.TryGetHeader(AmzHeaders.XAmzChecksumType, out string? checksumType))
-            response.ChecksumType = Core.Enums.Enums.ChecksumType.Parse(checksumType, ChecksumTypeFormat.DisplayName);
+            response.ChecksumType = ParserHelper.ParseChecksumType(checksumType);
 
         if (headers.TryGetHeader(AmzHeaders.XAmzChecksumAlgorithm, out string? checksumAlgorithm))
-            response.ChecksumAlgorithm = Core.Enums.Enums.ChecksumAlgorithm.Parse(checksumAlgorithm, ChecksumAlgorithmFormat.DisplayName, StringComparison.OrdinalIgnoreCase);
+            response.ChecksumAlgorithm = ParserHelper.ParseChecksumAlgorithm(checksumAlgorithm);
 
         using XmlReader xmlReader = XmlHelper.CreateReader(responseStream);
         XmlHelper.ReadToDescendant(xmlReader, "InitiateMultipartUploadResult");
