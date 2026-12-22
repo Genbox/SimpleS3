@@ -73,7 +73,7 @@ internal static class AnalyticsConfigurationXml
         if (filter == null)
             return;
 
-        FilterHelper.Validate(filter, "Analytics", false);
+        FilterHelper.Validate(filter, "Analytics", false, false);
         writer.WriteStartElement("Filter");
 
         if (filter.AndConditions != null)

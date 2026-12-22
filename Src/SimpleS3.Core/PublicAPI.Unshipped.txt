@@ -1843,6 +1843,8 @@ Genbox.SimpleS3.Core.Network.Requests.S3Types.S3AnalyticsDataExport.Prefix.get -
 Genbox.SimpleS3.Core.Network.Requests.S3Types.S3AnalyticsDataExport.Prefix.set -> void
 Genbox.SimpleS3.Core.Network.Requests.S3Types.S3AnalyticsDataExport.S3AnalyticsDataExport() -> void
 Genbox.SimpleS3.Core.Network.Requests.S3Types.S3AndCondition
+Genbox.SimpleS3.Core.Network.Requests.S3Types.S3AndCondition.AccessPointArn.get -> string?
+Genbox.SimpleS3.Core.Network.Requests.S3Types.S3AndCondition.AccessPointArn.set -> void
 Genbox.SimpleS3.Core.Network.Requests.S3Types.S3AndCondition.ObjectSizeGreaterThan.get -> long?
 Genbox.SimpleS3.Core.Network.Requests.S3Types.S3AndCondition.ObjectSizeGreaterThan.set -> void
 Genbox.SimpleS3.Core.Network.Requests.S3Types.S3AndCondition.ObjectSizeLessThan.get -> long?
@@ -1889,6 +1891,8 @@ Genbox.SimpleS3.Core.Network.Requests.S3Types.S3Expiration.S3Expiration(System.D
 Genbox.SimpleS3.Core.Network.Requests.S3Types.S3Expiration.S3Expiration(bool expireDeleteMarker) -> void
 Genbox.SimpleS3.Core.Network.Requests.S3Types.S3Expiration.S3Expiration(int expireAfterDays) -> void
 Genbox.SimpleS3.Core.Network.Requests.S3Types.S3Filter
+Genbox.SimpleS3.Core.Network.Requests.S3Types.S3Filter.AccessPointArn.get -> string?
+Genbox.SimpleS3.Core.Network.Requests.S3Types.S3Filter.AccessPointArn.set -> void
 Genbox.SimpleS3.Core.Network.Requests.S3Types.S3Filter.AndConditions.get -> Genbox.SimpleS3.Core.Network.Requests.S3Types.S3AndCondition?
 Genbox.SimpleS3.Core.Network.Requests.S3Types.S3Filter.AndConditions.set -> void
 Genbox.SimpleS3.Core.Network.Requests.S3Types.S3Filter.ObjectSizeGreaterThan.get -> long?

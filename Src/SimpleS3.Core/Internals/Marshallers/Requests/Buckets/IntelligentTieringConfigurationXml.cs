@@ -71,7 +71,7 @@ internal static class IntelligentTieringConfigurationXml
     {
         if (filter == null)
             return;
-        FilterHelper.Validate(filter, "Intelligent tiering", false);
+        FilterHelper.Validate(filter, "Intelligent tiering", false, false);
         writer.WriteStartElement("Filter");
 
         if (filter.AndConditions != null)

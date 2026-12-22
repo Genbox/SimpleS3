@@ -42,7 +42,7 @@ internal static class MetricsConfigurationXml
         if (filter == null)
             return;
 
-        FilterHelper.Validate(filter, "Metrics", false);
+        FilterHelper.Validate(filter, "Metrics", false, true);
         writer.WriteStartElement("Filter");
 
         if (filter.AndConditions != null)
@@ -52,12 +52,16 @@ internal static class MetricsConfigurationXml
                 writer.WriteElement("Prefix", filter.AndConditions.Prefix);
             foreach (KeyValuePair<string, string> tag in filter.AndConditions.Tags)
                 WriteTag(writer, tag);
+            if (filter.AndConditions.AccessPointArn != null)
+                writer.WriteElement("AccessPointArn", filter.AndConditions.AccessPointArn);
             writer.WriteEndElement("And");
         }
         else if (filter.Prefix != null)
             writer.WriteElement("Prefix", filter.Prefix);
         else if (filter.Tag.HasValue)
             WriteTag(writer, filter.Tag.Value);
+        else if (filter.AccessPointArn != null)
+            writer.WriteElement("AccessPointArn", filter.AccessPointArn);
 
         writer.WriteEndElement("Filter");
     }
@@ -74,6 +78,7 @@ internal static class MetricsConfigurationXml
     {
         S3AndCondition? and = null;
         string? prefix = null;
+        string? accessPointArn = null;
         KeyValuePair<string, string>? tag = null;
         bool andRead = false;
         bool tagRead = false;
@@ -87,6 +92,8 @@ internal static class MetricsConfigurationXml
             }
             else if (name == "Prefix" && prefix == null)
                 prefix = reader.ReadString();
+            else if (name == "AccessPointArn" && accessPointArn == null)
+                accessPointArn = reader.ReadString();
             else if (name == "Tag" && !tagRead)
             {
                 tag = ParseTag(reader);
@@ -94,7 +101,7 @@ internal static class MetricsConfigurationXml
             }
         }
 
-        return and != null ? new S3Filter { AndConditions = and } : new S3Filter { Prefix = prefix, Tag = tag };
+        return and != null ? new S3Filter { AndConditions = and } : new S3Filter { Prefix = prefix, Tag = tag, AccessPointArn = accessPointArn };
     }
 
     private static S3AndCondition ParseAnd(XmlReader reader)
@@ -106,6 +113,7 @@ internal static class MetricsConfigurationXml
         {
             if (name == "Prefix" && prefix == null) prefix = reader.ReadString();
             else if (name == "Tag") condition.Tags.Add(ParseTag(reader));
+            else if (name == "AccessPointArn" && condition.AccessPointArn == null) condition.AccessPointArn = reader.ReadString();
         }
 
         condition.Prefix = prefix;

@@ -56,7 +56,7 @@ internal sealed class PutBucketLifecycleConfigurationRequestMarshal : IRequestMa
 
             if (rule.Filter != null)
             {
-                FilterHelper.Validate(rule.Filter, "Lifecycle", true);
+                FilterHelper.Validate(rule.Filter, "Lifecycle", true, false);
                 writer.WriteStartElement("Filter");
 
                 if (rule.Filter.Prefix != null)

@@ -14,4 +14,7 @@ public class S3AndCondition
 
     /// <summary>Exclusive maximum object size in bytes for a lifecycle rule.</summary>
     public long? ObjectSizeLessThan { get; set; }
+
+    /// <summary>ARN of the access point that requests must use. Only metrics configurations support it.</summary>
+    public string? AccessPointArn { get; set; }
 }
