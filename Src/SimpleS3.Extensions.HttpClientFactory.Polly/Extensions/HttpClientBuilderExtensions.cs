@@ -19,7 +19,7 @@ namespace Genbox.SimpleS3.Extensions.HttpClientFactory.Polly.Extensions;
 [PublicAPI]
 public static class HttpClientBuilderExtensions
 {
-    private static readonly Func<HttpResponseMessage, bool> _transientResponses = resp => (int)resp.StatusCode >= (int)HttpStatusCode.InternalServerError || resp.StatusCode == HttpStatusCode.RequestTimeout || resp.Content is BufferedErrorContent { IsRequestTimeout: true };
+    private static readonly Func<HttpResponseMessage, bool> _transientResponses = resp => (int)resp.StatusCode >= (int)HttpStatusCode.InternalServerError || resp.StatusCode == HttpStatusCode.RequestTimeout || resp.Content is BufferedErrorContent { IsTransient: true };
     [SuppressMessage("Security", "S2245", Justification = "Retry jitter is non-security-sensitive; Random avoids unnecessary cryptographic allocation.")]
     private static readonly Random _rng = new Random();
 

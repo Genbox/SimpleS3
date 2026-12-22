@@ -75,7 +75,7 @@ public class PollyHttpMessageHandlerTests
     {
         string xml = $"<Error><Code>{code}</Code><Message>details</Message></Error>";
         ServiceCollection services = new ServiceCollection();
-        using BadRequestHandler handler = new BadRequestHandler(xml);
+        using XmlHandler handler = new XmlHandler(HttpStatusCode.BadRequest, xml);
         services.AddHttpClient("custom")
                 .ConfigurePrimaryHttpMessageHandler(() => handler)
                 .UseRetryAndTimeout(config =>
@@ -94,14 +94,79 @@ public class PollyHttpMessageHandlerTests
         Assert.Equal(xml, await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken));
     }
 
-    private sealed class BadRequestHandler(string xml) : HttpMessageHandler
+    [Theory]
+    [InlineData("PUT", "key", true, "<Error><Code>InternalError</Code></Error>", 2)]
+    [InlineData("PUT", "key", true, "<?xml version=\"1.0\"?>\n  <Error><Code>SlowDown</Code></Error>", 2)]
+    [InlineData("PUT", "key", true, "<CopyObjectResult />", 1)]
+    [InlineData("PUT", "key", true, "not xml", 1)]
+    [InlineData("POST", "key?uploadId=id", false, "<Error><Code>InternalError</Code></Error>", 2)]
+    [InlineData("POST", "key?uploadId=id", false, "<CompleteMultipartUploadResult />", 1)]
+    [InlineData("GET", "key", false, "<Error><Code>InternalError</Code></Error>", 1)]
+    public async Task ErrorInSuccessfulResponseIsRetriedOnlyForCopyAndCompletion(string method, string path, bool copy, string xml, int expectedCalls)
+    {
+        ServiceCollection services = new ServiceCollection();
+        using XmlHandler handler = new XmlHandler(HttpStatusCode.OK, xml);
+        services.AddHttpClient("custom")
+                .ConfigurePrimaryHttpMessageHandler(() => handler)
+                .UseRetryAndTimeout(config =>
+                {
+                    config.Retries = 1;
+                    config.RetryMode = RetryMode.NoDelay;
+                });
+        await using ServiceProvider provider = services.BuildServiceProvider();
+        using HttpClient client = provider.GetRequiredService<IHttpClientFactory>().CreateClient("custom");
+        using HttpRequestMessage request = new HttpRequestMessage(new HttpMethod(method), "https://example.com/" + path);
+        if (copy)
+            request.Headers.Add("x-amz-copy-source", "/source/key");
+
+        using HttpResponseMessage response = await client.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, TestContext.Current.CancellationToken);
+
+        Assert.Equal(expectedCalls, handler.Calls);
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.Equal(xml, await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken));
+    }
+
+    [Fact]
+    public async Task CompletionBodyIsNotLimitedByAttemptTimeout()
+    {
+        ServiceCollection services = new ServiceCollection();
+        using XmlHandler handler = new XmlHandler(HttpStatusCode.OK, "<CompleteMultipartUploadResult />", TimeSpan.FromSeconds(1));
+        services.AddHttpClient("custom")
+                .ConfigurePrimaryHttpMessageHandler(() => handler)
+                .UseRetryAndTimeout(config =>
+                {
+                    config.Retries = 1;
+                    config.RetryMode = RetryMode.NoDelay;
+                    config.Timeout = TimeSpan.FromMilliseconds(200);
+                });
+        await using ServiceProvider provider = services.BuildServiceProvider();
+        using HttpClient client = provider.GetRequiredService<IHttpClientFactory>().CreateClient("custom");
+        using HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Post, "https://example.com/key?uploadId=id");
+
+        using HttpResponseMessage response = await client.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, TestContext.Current.CancellationToken);
+
+        Assert.Equal(1, handler.Calls);
+        Assert.Equal("<CompleteMultipartUploadResult />", await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken));
+    }
+
+    [SuppressMessage("IDisposableAnalyzers.Correctness", "IDISP004:Don't ignore created IDisposable", Justification = "The returned response owns the content and its stream.")]
+    private sealed class XmlHandler(HttpStatusCode status, string xml, TimeSpan bodyDelay = default) : HttpMessageHandler
     {
         public int Calls { get; private set; }
 
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
         {
             Calls++;
-            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.BadRequest) { Content = new StringContent(xml, Encoding.UTF8, "application/xml") });
+            return Task.FromResult(new HttpResponseMessage(status) { Content = bodyDelay == TimeSpan.Zero ? new StringContent(xml, Encoding.UTF8, "application/xml") : new StreamContent(new DelayedStream(Encoding.UTF8.GetBytes(xml), bodyDelay)) });
+        }
+    }
+
+    private sealed class DelayedStream(byte[] data, TimeSpan delay) : MemoryStream(data)
+    {
+        public override async Task CopyToAsync(Stream destination, int bufferSize, CancellationToken cancellationToken)
+        {
+            await Task.Delay(delay, cancellationToken);
+            await base.CopyToAsync(destination, bufferSize, cancellationToken);
         }
     }
 

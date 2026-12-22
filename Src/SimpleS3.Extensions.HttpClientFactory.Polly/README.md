@@ -32,11 +32,11 @@ The registration examples are alternatives; choose one. Import `Genbox.SimpleS3.
 
 ### What the policy covers
 
-The default policy retries transport `IOException` and `HttpRequestException`, Polly timeouts, HTTP 408, HTTP 400 with the S3 error code `RequestTimeout`, and HTTP 5xx responses. Retryable responses are disposed before the delay, and seekable request content is rewound to its original position before replay. Each retry is signed again with a new timestamp. `Retries` counts additional attempts after the first send.
+The default policy retries transport `IOException` and `HttpRequestException`, Polly timeouts, HTTP 408, HTTP 400 with the S3 error code `RequestTimeout`, HTTP 5xx responses, and S3 errors embedded in an HTTP 200 response to CopyObject, UploadPartCopy or CompleteMultipartUpload. Retryable responses are disposed before the delay, and seekable request content is rewound to its original position before replay. Each retry is signed again with a new timestamp. `Retries` counts additional attempts after the first send.
 
 The policy applies to all HTTP methods, including POST. If S3 processed a request but the response was lost, the retry sends the operation again. Set `Retries = 0` to disable retries while retaining the timeout.
 
-`Timeout` applies separately to each HTTP send attempt until response headers arrive. The transport uses `ResponseHeadersRead`: later response-body reads, synchronous XML parsing, and embedded S3 errors in an HTTP-success response are outside this policy. Retry delays are also outside each attempt's timeout. A ten-minute timeout therefore does not limit a whole download or a sequence of retries to ten minutes.
+`Timeout` applies separately to each HTTP send attempt until response headers arrive. The transport uses `ResponseHeadersRead`: later response-body reads and synchronous XML parsing are outside this timeout. Retry delays are also outside each attempt's timeout. A ten-minute timeout therefore does not limit a whole download or a sequence of retries to ten minutes.
 
 When consuming a response body, pass the same cancellation token to the operation and to the body-copy or read call. For example, with an existing client and destination stream:
 
