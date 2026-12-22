@@ -64,6 +64,17 @@ public class MultipartTransferTests
         Assert.Null(api.CreateRequest);
     }
 
+    [Theory]
+    [InlineData(null, 16777216, 16777216)]
+    [InlineData(0L, 16777216, 16777216)]
+    [InlineData(167772160000L, 16777216, 16777216)]
+    [InlineData(167772160001L, 16777216, 16777217)]
+    [InlineData(1099511627776L, 16777216, 109951163)]
+    public void PartSizeKeepsUploadWithinPartLimit(long? length, int partSize, int expected) => Assert.Equal(expected, MultipartTransfer.GetPartSize(length, partSize));
+
+    [Fact]
+    public void ContentTooLargeForBufferedPartsIsRejected() => Assert.Throws<NotSupportedException>(() => MultipartTransfer.GetPartSize(long.MaxValue, 16777216));
+
     [Fact]
     public async Task MultipartUploadNumbersChunksInSourceOrder()
     {

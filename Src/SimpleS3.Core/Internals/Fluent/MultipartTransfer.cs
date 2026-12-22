@@ -1,4 +1,5 @@
 using System.Diagnostics.CodeAnalysis;
+using System.Globalization;
 using System.Runtime.CompilerServices;
 using System.Runtime.ExceptionServices;
 using System.Security.Cryptography;
@@ -25,6 +26,8 @@ namespace Genbox.SimpleS3.Core.Internals.Fluent;
 
 internal class MultipartTransfer(IObjectClient objectClient, IMultipartClient multipartClient, IMultipartOperations multipartOperations, IEnumerable<IRequestWrapper> requestWrappers) : IMultipartTransfer
 {
+    private const int MaxParts = 10_000;
+
     public IAsyncEnumerable<GetObjectResponse> MultipartDownloadAsync(string bucketName, string objectKey, Stream output, int bufferSize = 16777216, int numParallelParts = 4, Action<GetObjectRequest>? config = null, CancellationToken token = default)
     {
         Validator.RequireNotNull(output);
@@ -58,6 +61,7 @@ internal class MultipartTransfer(IObjectClient objectClient, IMultipartClient mu
         if (data.CanSeek && data.Length - data.Position > partSize && partSize < 5 * 1024 * 1024)
             throw new ArgumentOutOfRangeException(nameof(partSize), "S3 multipart upload parts must be at least 5 MiB except for the final part.");
 
+        long? length = data.CanSeek ? data.Length - data.Position : null;
         using var streams = new RequestStreams(data);
         string bucket = req.BucketName;
         string objectKey = req.ObjectKey;
@@ -69,6 +73,7 @@ internal class MultipartTransfer(IObjectClient objectClient, IMultipartClient mu
         try
         {
             data = streams.Wrap(data, req, requestWrappers);
+            partSize = GetPartSize(data.CanSeek ? data.Length - data.Position : length, partSize);
 
             bool fullObjectChecksum = req.ChecksumType == ChecksumType.FullObject || (req.ChecksumType == ChecksumType.Unknown && req.ChecksumAlgorithm == ChecksumAlgorithm.Crc64Nvme);
             using HashAlgorithm? objectChecksum = fullObjectChecksum && req.ChecksumAlgorithm != ChecksumAlgorithm.Unknown ? ChecksumHashAlgorithm.Create(req.ChecksumAlgorithm) : null;
@@ -409,6 +414,23 @@ internal class MultipartTransfer(IObjectClient objectClient, IMultipartClient mu
         target.SseCustomerAlgorithm = source.SseCustomerAlgorithm;
         target.SseCustomerKey = key;
         target.SseCustomerKeyMd5 = source.SseCustomerKeyMd5;
+    }
+
+    /// <summary>Raises the part size when the content would otherwise need more parts than S3 allows.</summary>
+    internal static int GetPartSize(long? length, int partSize)
+    {
+        if (length == null)
+            return partSize;
+
+        long required = Math.DivRem(length.Value, MaxParts, out long remainder);
+        if (remainder != 0)
+            required++;
+
+        // Each part is buffered in one array, which cannot be larger than this.
+        if (required > 0x7FFFFFC7)
+            throw new NotSupportedException($"Content of {length.Value.ToString(NumberFormatInfo.InvariantInfo)} bytes cannot be uploaded in {MaxParts.ToString(NumberFormatInfo.InvariantInfo)} parts.");
+
+        return Math.Max(partSize, (int)required);
     }
 
     private static async IAsyncEnumerable<(int PartNumber, ArraySegment<byte> Bytes)> ReadChunksAsync(Stream data, int chunkSize, HashAlgorithm? objectChecksum, [EnumeratorCancellation]CancellationToken token = default)
