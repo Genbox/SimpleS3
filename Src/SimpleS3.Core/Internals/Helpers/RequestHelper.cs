@@ -4,6 +4,7 @@ using Genbox.SimpleS3.Core.Abstracts.Provider;
 using Genbox.SimpleS3.Core.Abstracts.Request;
 using Genbox.SimpleS3.Core.Common.Helpers;
 using Genbox.SimpleS3.Core.Common.Marshal;
+using Genbox.SimpleS3.Core.Internals.Network;
 
 namespace Genbox.SimpleS3.Core.Internals.Helpers;
 
@@ -19,7 +20,7 @@ internal static class RequestHelper
 
     private static string GetPath(SimpleS3Config config, IRequest request)
     {
-        string prefix = config.NamingMode == NamingMode.PathStyle && request is IHasBucketName bucket ? "/" + bucket.BucketName + "/" : "/";
+        string prefix = request is IHasBucketName bucket && EndpointBuilder.GetNamingMode(config, bucket.BucketName) == NamingMode.PathStyle ? "/" + bucket.BucketName + "/" : "/";
         return request is IHasObjectKey { ObjectKey: { } key } ? prefix + UrlHelper.UrlPathEncode(key) : prefix;
     }
 

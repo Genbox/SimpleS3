@@ -27,7 +27,7 @@ internal class EndpointBuilder(IOptions<SimpleS3Config> config) : IEndpointBuild
         string region = _config.RegionCode;
         string provider = _config.ProviderName;
         bool useTls = _config.UseTls;
-        NamingMode namingMode = _config.NamingMode;
+        NamingMode namingMode = GetNamingMode(_config, bucket);
 
         (string Endpoint, string? Bucket, string Region, string Provider, bool UseTls, NamingMode NamingMode) cacheKey = (endpoint, bucket, region, provider, useTls, namingMode);
 
@@ -41,6 +41,29 @@ internal class EndpointBuilder(IOptions<SimpleS3Config> config) : IEndpointBuild
             _endpointCache.Clear();
 
         return _endpointCache.GetOrAdd(cacheKey, created);
+    }
+
+    /// <summary>Gets the naming mode to use for a bucket. The endpoint and the request path must agree on it.</summary>
+    internal static NamingMode GetNamingMode(SimpleS3Config config, string? bucket)
+    {
+        if (config.NamingMode != NamingMode.VirtualHost || bucket == null || bucket.IndexOf('.') < 0)
+            return config.NamingMode;
+
+        // A wildcard certificate covers one label, so TLS fails when the bucket adds more labels to the host name.
+        string endpoint = config.Endpoint;
+        bool useTls = endpoint.StartsWith("https:", StringComparison.OrdinalIgnoreCase) || (config.UseTls && !endpoint.StartsWith("http:", StringComparison.OrdinalIgnoreCase));
+        return useTls && HasBucketTemplate(endpoint) ? NamingMode.PathStyle : NamingMode.VirtualHost;
+    }
+
+    private static bool HasBucketTemplate(string endpoint)
+    {
+        foreach (Match match in _templateRegex.Matches(endpoint))
+        {
+            if (match.Groups["val"].Value.Equals("bucket", StringComparison.OrdinalIgnoreCase))
+                return true;
+        }
+
+        return false;
     }
 
     private static EndpointData GetEndpointData(string endpoint, string? bucket, string regionCode, string provider, bool useTls, NamingMode namingMode)
