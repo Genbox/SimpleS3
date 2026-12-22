@@ -16,6 +16,9 @@ public abstract class UploadRequest : BaseRequest, IHasContentProps, IHasExpires
 
     internal bool CalculateContentMd5 { get => _settings.CalculateContentMd5; set => _settings.CalculateContentMd5 = value; }
 
+    // S3 rejects uploads with Object Lock headers unless they carry a checksum.
+    internal bool RequiresContentMd5 => CalculateContentMd5 || LockLegalHold.HasValue || LockMode != LockMode.Unknown;
+
     /// <summary>Specifies whether Amazon S3 should use an S3 Bucket Key for server-side encryption with AWS KMS.</summary>
     public bool? BucketKeyEnabled { get => _settings.BucketKeyEnabled; set => _settings.BucketKeyEnabled = value; }
 

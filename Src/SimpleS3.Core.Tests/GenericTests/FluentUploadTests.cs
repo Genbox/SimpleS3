@@ -51,6 +51,23 @@ public class FluentUploadTests
         Assert.Equal(Enumerable.Range(0, 32).Select(x => (byte)x), key);
     }
 
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task LegalHoldUploadCarriesContentMd5(bool legalHold)
+    {
+        byte[] data = [1, 2, 3, 4];
+        NullNetworkDriver driver = new NullNetworkDriver();
+        using GenericS3Client client = new GenericS3Client(new GenericS3Config(new StringAccessKey("synthetic-key", "synthetic-secret"), "https://objects.example.test", "region"), driver);
+        IUpload upload = client.CreateUpload("bucket", "object");
+        upload = legalHold ? upload.WithLegalHold() : upload.RemoveLegalHold();
+
+        await upload.UploadDataAsync(data, TestContext.Current.CancellationToken);
+
+        Assert.Equal(legalHold ? "ON" : "OFF", driver.LastHeaders!["x-amz-object-lock-legal-hold"]);
+        Assert.Equal(Convert.ToBase64String(CryptoHelper.Md5Hash(data)), driver.LastHeaders["content-md5"]);
+    }
+
     [Fact]
     [SuppressMessage("Usage", "SS059", Justification = "MemoryStream has no asynchronous cleanup.")]
     public async Task CalculateContentMd5HashesRemainingStreamAndRestoresPosition()

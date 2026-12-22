@@ -9,6 +9,7 @@ using Genbox.SimpleS3.Core.Abstracts.Request;
 using Genbox.SimpleS3.Core.Abstracts.Response;
 using Genbox.SimpleS3.Core.Common.Authentication;
 using Genbox.SimpleS3.Core.Common.Exceptions;
+using Genbox.SimpleS3.Core.Common.Helpers;
 using Genbox.SimpleS3.Core.Enums;
 using Genbox.SimpleS3.Core.Network.Requests.Multipart;
 using Genbox.SimpleS3.Core.Network.Responses.Multipart;
@@ -149,6 +150,28 @@ public class MultipartUploadWireTests
         byte[] checksum = new byte[4];
         BinaryPrimitives.WriteUInt32BigEndian(checksum, Crc32.HashToUInt32(bytes));
         return checksum;
+    }
+
+    [Theory]
+    [InlineData(LockMode.Governance, null)]
+    [InlineData(LockMode.Unknown, true)]
+    [InlineData(LockMode.Unknown, false)]
+    public async Task PartsOfLockedUploadsCarryContentMd5(LockMode mode, bool? legalHold)
+    {
+        RecordingDriver driver = new RecordingDriver();
+        using GenericS3Client client = CreateClient(driver);
+        byte[] bytes = [1, 2, 3];
+        await using MemoryStream data = new MemoryStream(bytes);
+
+        await client.MultipartUploadAsync("bucket", "key", data, config: req =>
+        {
+            req.LockMode = mode;
+            req.LockRetainUntil = mode == LockMode.Unknown ? null : DateTimeOffset.UtcNow.AddDays(1);
+            req.LockLegalHold = legalHold;
+        }, token: TestContext.Current.CancellationToken);
+
+        RecordedRequest part = Assert.Single(driver.Requests, x => x.Type == typeof(UploadPartRequest));
+        Assert.Equal(Convert.ToBase64String(CryptoHelper.Md5Hash(bytes)), part.Headers["content-md5"]);
     }
 
     private static GenericS3Client CreateClient(INetworkDriver driver)

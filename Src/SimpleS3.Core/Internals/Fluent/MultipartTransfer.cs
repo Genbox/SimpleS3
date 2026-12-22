@@ -95,7 +95,7 @@ internal class MultipartTransfer(IObjectClient objectClient, IMultipartClient mu
             IEnumerable<UploadPartResponse> responses = await ParallelHelper.ExecuteAsync(chunks, async (chunk, innerToken) =>
             {
                 (int currentPartNumber, ArraySegment<byte> bytes) = chunk;
-                byte[]? contentMd5 = req.CalculateContentMd5 ? CryptoHelper.Md5Hash(bytes.Array!, bytes.Offset, bytes.Count) : null;
+                byte[]? contentMd5 = req.RequiresContentMd5 ? CryptoHelper.Md5Hash(bytes.Array!, bytes.Offset, bytes.Count) : null;
                 byte[]? checksum = null;
                 if (req.ChecksumAlgorithm != ChecksumAlgorithm.Unknown)
                 {
