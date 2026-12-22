@@ -6,6 +6,8 @@ internal static class XmlHelper
 {
     private static readonly XmlReaderSettings _settings = new XmlReaderSettings
     {
+        // S3 returns object keys with control characters as references that XML 1.0 forbids, such as &#x1;.
+        CheckCharacters = false,
         DtdProcessing = DtdProcessing.Prohibit,
         XmlResolver = null
     };
