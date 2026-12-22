@@ -31,7 +31,8 @@ public static class HeaderWhitelist
 
     internal static IEnumerable<KeyValuePair<string, string>> FilterHeaders(IEnumerable<KeyValuePair<string, string>> headers)
     {
-        foreach (KeyValuePair<string, string> item in headers.OrderBy(x => x.Key, StringComparer.OrdinalIgnoreCase))
+        // SigV4 sorts the lowercase names by character code. OrdinalIgnoreCase compares uppercase, which puts _ after letters.
+        foreach (KeyValuePair<string, string> item in headers.OrderBy(x => x.Key.ToLowerInvariant(), StringComparer.Ordinal))
         {
             string loweredKey = item.Key.ToLowerInvariant();
 
