@@ -6,6 +6,7 @@ using Genbox.SimpleS3.Core.Common.Authentication;
 using Genbox.SimpleS3.Core.Common.Misc;
 using Genbox.SimpleS3.Core.Extensions;
 using Genbox.SimpleS3.Core.Internals.Authentication;
+using Genbox.SimpleS3.Core.Internals.Helpers;
 using Genbox.SimpleS3.Core.Internals.Network;
 using Genbox.SimpleS3.Core.Network.Requests.Objects;
 using Genbox.SimpleS3.Core.TestBase.Code;
@@ -38,6 +39,20 @@ public class EndpointPathSigningTests
 
         Assert.Equal(expandedEndpoint.GetEndpoint(request).Endpoint, templateEndpoint.GetEndpoint(request).Endpoint);
         Assert.Equal(Sign(expanded, request, payloadSignature), Sign(template, request, payloadSignature));
+    }
+
+    [Theory]
+    [InlineData(NamingMode.PathStyle, "/bucket/a/.././b")]
+    [InlineData(NamingMode.VirtualHost, "/a/.././b")]
+    public void DotSegmentsAreSentAndSignedUnencoded(NamingMode namingMode, string expected)
+    {
+        GenericS3Config config = CreateConfig("https://objects.example.test", namingMode);
+        EndpointBuilder builder = new EndpointBuilder(Options.Create<SimpleS3Config>(config));
+
+        (_, string url, string canonicalPath) = RequestHelper.ResolveTarget(builder, config, new GetObjectRequest("bucket", "a/.././b"));
+
+        Assert.Equal(expected, canonicalPath);
+        Assert.Equal("https://objects.example.test" + expected, url);
     }
 
     [Fact]

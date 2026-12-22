@@ -29,15 +29,8 @@ public static class UrlHelper
     /// <summary>Provides the <c>UrlPathEncode</c> API.</summary>
     public static string UrlPathEncode(string input)
     {
-        string[] pathSegments = input.Split('/');
-        return string.Join("/", pathSegments.Select(segment =>
-        {
-            // Dot-only key segments must remain escaped so transport cannot retarget the request.
-            if (segment is "." or "..")
-                return string.Concat(segment.Select(_ => "%2E"));
-
-            return UrlEncode(segment);
-        }));
+        // S3 signs the unencoded form of dot segments. CreateUriWithoutPathNormalization keeps Uri from resolving them.
+        return string.Join("/", input.Split('/').Select(UrlEncode));
     }
 
     /// <summary>Provides the <c>CreateUriWithoutPathNormalization</c> API.</summary>
@@ -91,13 +84,13 @@ public static class UrlHelper
     private static Uri CreateNormalizedUriWithSafetyCheck(string url)
     {
         // Older Uri implementations cannot represent these paths exactly; never retarget silently.
-        if (ContainsEscapedDotSegment(url))
+        if (ContainsDotSegment(url))
             throw new PlatformNotSupportedException("This runtime cannot send an S3 key containing a dot-only path segment without URI normalization.");
 
         return new Uri(url, UriKind.Absolute);
     }
 
-    private static bool ContainsEscapedDotSegment(string url)
+    internal static bool ContainsDotSegment(string url)
     {
         int authority = url.IndexOf("://", StringComparison.Ordinal);
         int pathStart = authority < 0 ? 0 : url.IndexOf('/', authority + 3);
@@ -110,7 +103,8 @@ public static class UrlHelper
 
         foreach (string segment in path.Split('/'))
         {
-            if (segment.Equals("%2E", StringComparison.OrdinalIgnoreCase) || segment.Equals("%2E%2E", StringComparison.OrdinalIgnoreCase))
+            // Uri resolves the escaped forms as well
+            if (segment.Replace("%2E", ".").Replace("%2e", ".") is "." or "..")
                 return true;
         }
 
