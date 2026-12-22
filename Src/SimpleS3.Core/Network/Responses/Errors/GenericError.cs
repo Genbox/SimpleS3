@@ -10,17 +10,21 @@ namespace Genbox.SimpleS3.Core.Network.Responses.Errors;
 public class GenericError : IError
 {
     /// <summary>Provides the <c>GenericError</c> API.</summary>
-    [SuppressMessage("Design", "CA1062", Justification = "Reading the required error fields rejects a null lookup before constructing the error data.")]
+    [SuppressMessage("Design", "CA1062", Justification = "Reading the error fields rejects a null lookup before constructing the error data.")]
     public GenericError(IDictionary<string, string> lookup)
     {
-        bool knownCode = Abstracts.Enums.Enums.ErrorCode.TryParse(lookup["Code"], out ErrorCode code);
+        lookup.TryGetValue("Code", out string? rawCode);
+        lookup.TryGetValue("Message", out string? message);
+
+        ErrorCode code = ErrorCode.Unknown;
+        bool knownCode = rawCode != null && Abstracts.Enums.Enums.ErrorCode.TryParse(rawCode, out code);
         Code = knownCode ? code : ErrorCode.Unknown;
-        Message = lookup["Message"];
+        Message = message ?? string.Empty;
 
         Data = new Dictionary<string, string>(lookup.Count, StringComparer.OrdinalIgnoreCase);
 
-        if (!knownCode)
-            Data.Add("Code", lookup["Code"]);
+        if (!knownCode && rawCode != null)
+            Data.Add("Code", rawCode);
 
         foreach (KeyValuePair<string, string> pair in lookup)
         {

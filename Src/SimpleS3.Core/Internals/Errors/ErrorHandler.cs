@@ -26,9 +26,13 @@ internal static class ErrorHandler
             XmlHelper.ReadToDescendant(xmlReader, "Error");
 
         foreach (string name in XmlHelper.ReadChildren(xmlReader))
-            lookup.Add(name, xmlReader.ReadString());
+        {
+            // Providers do not always follow the schema. A malformed error must still be reported as an error.
+            if (!lookup.ContainsKey(name))
+                lookup.Add(name, xmlReader.ReadString());
+        }
 
-        string code = lookup["Code"];
+        lookup.TryGetValue("Code", out string? code);
 
         return code switch
         {
