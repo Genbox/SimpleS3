@@ -44,12 +44,8 @@ internal sealed class HeadObjectResponseMarshal : IHeaderResponseMarshal<HeadObj
         response.IsDeleteMarker = headers.GetHeaderBool(AmzHeaders.XAmzDeleteMarker);
         response.VersionId = headers.GetOptionalValue(AmzHeaders.XAmzVersionId);
 
-        if (headers.TryGetHeader(AmzHeaders.XAmzStorageClass, out string? storageClass))
-            response.StorageClass = ParserHelper.ParseStorageClass(storageClass);
-
-        //It should default to standard
-        if (response.StorageClass == StorageClass.Unknown)
-            response.StorageClass = StorageClass.Standard;
+        // S3 only omits the storage class for STANDARD.
+        response.StorageClass = headers.TryGetHeader(AmzHeaders.XAmzStorageClass, out string? storageClass) && storageClass.Length > 0 ? ParserHelper.ParseStorageClass(storageClass) : StorageClass.Standard;
 
         response.Restore = headers.GetOptionalValue(AmzHeaders.XAmzRestore);
         (response.RestoreInProgress, response.RestoreExpiresOn) = ParserHelper.ParseRestoreHeader(response.Restore);

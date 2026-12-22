@@ -14,12 +14,8 @@ internal sealed class PutObjectResponseMarshal : IHeaderResponseMarshal<PutObjec
     public void MarshalResponse(SimpleS3Config config, PutObjectResponse response, IDictionary<string, string> headers)
     {
         response.Size = headers.GetHeaderNullableLong(AmzHeaders.XAmzObjectSize);
-        if (headers.TryGetHeader(AmzHeaders.XAmzStorageClass, out string? storageClass))
-            response.StorageClass = ParserHelper.ParseStorageClass(storageClass);
-
-        //It should default to standard
-        if (response.StorageClass == StorageClass.Unknown)
-            response.StorageClass = StorageClass.Standard;
+        // S3 only omits the storage class for STANDARD.
+        response.StorageClass = headers.TryGetHeader(AmzHeaders.XAmzStorageClass, out string? storageClass) && storageClass.Length > 0 ? ParserHelper.ParseStorageClass(storageClass) : StorageClass.Standard;
 
         response.ETag = headers.GetOptionalValue(HttpHeaders.ETag);
         response.ExpiresOn = headers.GetHeaderNullableDate(HttpHeaders.Expires, DateTimeFormat.Rfc1123);
