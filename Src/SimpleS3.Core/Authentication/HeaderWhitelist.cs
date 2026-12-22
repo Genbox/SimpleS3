@@ -22,7 +22,7 @@ public static class HeaderWhitelist
 
     private static bool DefaultHeaderCheck(string header)
     {
-        //Only amz headers: https://docs.aws.amazon.com/AmazonS3/latest/API/sig-v4-header-based-auth.html
+        //Only amz headers: https://docs.aws.amazon.com/AmazonS3/latest/developerguide/sig-v4-header-based-auth.html
         if (header.StartsWith(SigningConstants.AmazonHeaderPrefix, StringComparison.Ordinal))
             return true;
 

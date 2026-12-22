@@ -39,7 +39,7 @@ internal sealed class ChunkedContentRequestStreamWrapper : IRequestStreamWrapper
 
     public Stream Wrap(Stream input, IRequest request)
     {
-        //See https://docs.aws.amazon.com/AmazonS3/latest/API/sigv4-streaming.html
+        //See https://docs.aws.amazon.com/AmazonS3/latest/developerguide/sigv4-streaming.html
         long decodedContentLength;
 
         try

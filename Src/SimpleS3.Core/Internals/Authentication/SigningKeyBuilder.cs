@@ -33,7 +33,7 @@ internal sealed partial class SigningKeyBuilder : ISigningKeyBuilder
         Validator.RequireNotNull(_config.Credentials, "If we get to this point, we expect to have valid credentials");
         CreatingSigningKey(dateTime);
 
-        //https://docs.aws.amazon.com/AmazonS3/latest/API/sig-v4-header-based-auth.html
+        //https://docs.aws.amazon.com/AmazonS3/latest/developerguide/sig-v4-header-based-auth.html
         //Documentation says the key is valid for 7 days, but tests shows that is not true.
         string date = dateTime.ToString(DateTimeFormats.Iso8601Date, DateTimeFormatInfo.InvariantInfo);
         byte[] dateBytes = Encoding.UTF8.GetBytes(date);

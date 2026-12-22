@@ -106,7 +106,7 @@ internal sealed partial class ChunkedSignatureBuilder(ISigningKeyBuilder keyBuil
 
     private static string CanonicalizeHeaderValue(string value) => string.Join(" ", value.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
 
-    /// <summary>See https://docs.aws.amazon.com/AmazonS3/latest/API/sig-v4-header-based-auth.html Consists of: Hmac-Sha256(SigningKey, StringToSign)</summary>
+    /// <summary>See https://docs.aws.amazon.com/AmazonS3/latest/developerguide/sig-v4-header-based-auth.html Consists of: Hmac-Sha256(SigningKey, StringToSign)</summary>
     internal byte[] CreateSignature(DateTimeOffset date, string stringToSign)
     {
         byte[]? stringToSignBytes = null;

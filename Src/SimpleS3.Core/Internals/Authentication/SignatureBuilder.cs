@@ -20,7 +20,7 @@ namespace Genbox.SimpleS3.Core.Internals.Authentication;
 
 internal sealed partial class SignatureBuilder(ISigningKeyBuilder keyBuilder, IScopeBuilder scopeBuilder, IOptions<SimpleS3Config> options, ILogger<SignatureBuilder> logger, IEndpointBuilder endpointBuilder) : ISignatureBuilder
 {
-    //https://docs.aws.amazon.com/AmazonS3/latest/API/sig-v4-authenticating-requests.html
+    //https://docs.aws.amazon.com/AmazonS3/latest/developerguide/sig-v4-authenticating-requests.html
 
     //Header looks like this:
     // Authorization: AWS4-HMAC-SHA256 Credential=AKIAIOSFODNN7EXAMPLE/20130524/us-east-1/s3/aws4_request, SignedHeaders=host;range;x-amz-date, Signature=fe5f80f77d5fa3beca038a248ff027d0445342fe2855ddc963176630326f1024
@@ -62,7 +62,7 @@ internal sealed partial class SignatureBuilder(ISigningKeyBuilder keyBuilder, IS
         return signature;
     }
 
-    /// <summary>See https://docs.aws.amazon.com/AmazonS3/latest/API/sig-v4-header-based-auth.html Consists of: Hmac-Sha256(SigningKey, StringToSign)</summary>
+    /// <summary>See https://docs.aws.amazon.com/AmazonS3/latest/developerguide/sig-v4-header-based-auth.html Consists of: Hmac-Sha256(SigningKey, StringToSign)</summary>
     internal byte[] CreateSignature(DateTimeOffset date, string stringToSign, string service)
     {
         byte[]? stringToSignBytes = null;
@@ -145,7 +145,7 @@ internal sealed partial class SignatureBuilder(ISigningKeyBuilder keyBuilder, IS
         if (parameters.Count == 0)
             return string.Empty;
 
-        //Source: https://docs.aws.amazon.com/AmazonS3/latest/API/sig-v4-header-based-auth.html
+        //Source: https://docs.aws.amazon.com/AmazonS3/latest/developerguide/sig-v4-header-based-auth.html
         //1. You URI-encode name and values individually
         //2. You must also sort the parameters in the canonical query string alphabetically by key name.
         //3. The sorting occurs after encoding.
@@ -164,7 +164,7 @@ internal sealed partial class SignatureBuilder(ISigningKeyBuilder keyBuilder, IS
         if (headers.Count == 0)
             return string.Empty;
 
-        //Source: https://docs.aws.amazon.com/AmazonS3/latest/API/sig-v4-header-based-auth.html
+        //Source: https://docs.aws.amazon.com/AmazonS3/latest/developerguide/sig-v4-header-based-auth.html
         //1. Individual header name and value pairs are separated by the newline character ("\n")
         //2. Header names must be in lowercase.
         //3. You must sort the header names alphabetically
@@ -209,7 +209,7 @@ internal sealed partial class SignatureBuilder(ISigningKeyBuilder keyBuilder, IS
         if (headers.Count == 0)
             return string.Empty;
 
-        //Source: https://docs.aws.amazon.com/AmazonS3/latest/API/sig-v4-header-based-auth.html
+        //Source: https://docs.aws.amazon.com/AmazonS3/latest/developerguide/sig-v4-header-based-auth.html
         //1. Alphabetically sorted, semicolon-separated list of lowercase request header names
 
         StringBuilder sb = StringBuilderPool.Shared.Rent(50);
