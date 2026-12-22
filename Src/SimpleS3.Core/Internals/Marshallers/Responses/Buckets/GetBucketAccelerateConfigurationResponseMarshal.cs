@@ -12,10 +12,16 @@ internal sealed class GetBucketAccelerateConfigurationResponseMarshal : IRespons
     public void MarshalResponse(SimpleS3Config config, GetBucketAccelerateConfigurationResponse response, IDictionary<string, string> headers, ContentStream responseStream)
     {
         using XmlReader xmlReader = XmlHelper.CreateReader(responseStream);
-        XmlHelper.ReadToDescendant(xmlReader, "AccelerateConfiguration");
 
-        if (xmlReader.Read())
-            response.AccelerateEnabled = xmlReader.ReadElementContentAsString() == "Enabled";
+        // The status is absent when acceleration has never been configured on the bucket.
+        if (XmlHelper.ReadToDescendant(xmlReader, "AccelerateConfiguration"))
+        {
+            foreach (string name in XmlHelper.ReadChildren(xmlReader))
+            {
+                if (name == "Status")
+                    response.AccelerateEnabled = xmlReader.ReadString() == "Enabled";
+            }
+        }
 
         response.RequestCharged = headers.ContainsKey(AmzHeaders.XAmzRequestCharged);
     }
